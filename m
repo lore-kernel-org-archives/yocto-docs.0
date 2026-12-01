@@ -1,117 +1,199 @@
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.39024.1796063692175006411
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13164.1796138580236156049
  for <docs@lists.yoctoproject.org>;
- Mon, 30 Nov 2026 10:34:52 -0800
+ Tue, 01 Dec 2026 07:23:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=s2l9hJQG;
- spf=pass (domain: konsulko.com, ip: 209.85.214.176, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f041f88577so58533455ad.1
-        for <docs@lists.yoctoproject.org>; Mon, 30 Nov 2026 10:34:52 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=IdqklVZJ;
+ spf=pass (domain: gmail.com, ip: 209.85.210.41, mailfrom: twoerner@gmail.com)
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862aca1ed4dso4555235a34.0
+        for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 07:23:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796063691; x=1796668491; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=roN66aJ/I/vgGH5zLi5Qs0bLjuI1mDRgmW70CNIn7As=;
-        b=s2l9hJQGPIo7RB2/kQGUM4uOWWEU6+rzHcA/3S9VvTnCwkbvGj4jrXBpZVIWiw9QJW
-         SWze62Y9VOkbdkaqZ4C1POU0t7T4Ffn2isHwqikKrUysVNY4BUQqlq07iEX2AE3eehuo
-         axn8b3sBb4Bz7n4ilVNE/BtxDtwvGbP01WtB0=
+        d=gmail.com; s=20260707; t=1796138579; x=1796743379; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5GYrB5NkyOVrhBnfpd6CWq/+fjcXi8HT92Z34iHqwlA=;
+        b=IdqklVZJrM1XvasHv3fd8lTgdoOuWNZqC8wda2PVdofBYxaLMLiwCdaFlr0hl5qo0+
+         1W1KyTg4G++1KrLPQB1m/wGsCBRuE1r4trbuEU89EAIoRKmshmiPjLDS3FISsFPZfDEm
+         p7lHAUr/pfbjlggWoaWoTA30oEGHjaSoIbZyJwowidqU1ZRyrfkUq45M+tM62dTQrKSY
+         WvcIzpe2FsgzZJ1m+Vu75LJNLN7lg7MdaHjBNjYNFIIMgOgD1li9UPGbqvuS8gJiEUwP
+         sY0Hsnwyj/qqmEWbzznsXqQCBobzjQKqCwiyNcnda8IWVLjwv9o+gmuwl1GKWv+yTBSO
+         5DKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063691; x=1796668491;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=roN66aJ/I/vgGH5zLi5Qs0bLjuI1mDRgmW70CNIn7As=;
-        b=0AOzOrOPtg1Ne8Nc7bRLXPADhKwbEFjVsSGnMenq6fbUG1yMGIEXAJYa0QHWPYFOSg
-         scPPj4KyZ792x+Dqpp8G5by2mhfgHID1N3PyiXD2m2CYEtre3o9jgJcbJhj+GzMO7YJX
-         KLw/OUN6lpSNJ1+9j6Htj2BcaHVVVxUQI97W6WpZJ/Zz0O5eBuCvHYhhNCFyIG910hvs
-         lchskktRB1nZ2MDrNW6rOIsHx8eFUca/ZD++zwoW7/rLa/hECNZGZAfY1+wTtoxSQ7aH
-         UU4evbcN7WN5mnBAMomEX9Rec6W81reRf3MlmEtjZGkQLD+fBNLMhnwRBWPmcKKoQAPg
-         NyRQ==
-X-Gm-Message-State: APuU4Z8FJAKRjUSF+tOxT9uASofpfZEc0sxaxmmvegLDS0FDcJVL6Qnd
-	yQMFXVAYIlyHNv0IQUz7i5RRbtnHngRoqjCZYcPUHji3vj9oCOgkm2xZ78z6VTlbyJFd/jODXaQ
-	wPcpX
-X-Gm-Gg: AZFdTZc5qD3iRpUjIyir8KIAgWZx56k5bDbYLBZoLMmlHCqTC8z9jL6T+god4p9lpdu
-	o8NSUuKqz2DpwaQnP7CEgge/YAWWOqzeAGr5RyVgKPM+1PyOZYHVbKLY7oHXmdxGVdg1IdIPk1M
-	wq+5GcspiuOhTm2UZlMs33qo/GBALAvbbCzRQJCS++P+F82Fz0pH/ee7ga9hN1Q1mA7Q5kExhdx
-	Z7tXvk/x2DqXUBfMsA+EobQL6g9SI+ypNQ9hJlJl569ZXSeROK9Uni3RLx2FhZdP1o20X6dcH1C
-	FuDvwjIn2jQjic+uZAJEPsSgced4KbGDFO+H1x7rVFaAcS7mwS0kAnbqdf1MYVHuo3KNjFF4/j3
-	CS/UzzJiw4KDBvmkzFhekT7Nn69HAxsNTQDa8yodsBpY03MTg1E3DxLCwDGIF9/Ca/aT2plkrA8
-	Jvd4IfuG5rQHsFeTjlAbAQ1b5LcB4f5my4linzySE3lv6GED1JWnAqoinYNfsbtzukyZ3VCIqRW
-	Ouide83OKa6Mm+rVnQtb1gOkCYgyOdOQzX9GHjqIk44Q4mMle582dObLcFaFWcocn5nLX2NzVEr
-	VVJysg9eKucnEEdZI71hy5Smh8S1c4whL8QJoGG0xKqi2kSm7TawOVqkLVna1oaXUXrbmmNUokX
-	grh4KJZdu1w3KdojcoOjGetcii4677yzGgYu48wEW34Arh9KJ
-X-Received: by 2002:a17:902:ce0b:b0:2ed:102c:f24 with SMTP id d9443c01a7336-2f03f1e0c06mr355967135ad.53.1796063691431;
-        Mon, 30 Nov 2026 10:34:51 -0800 (PST)
-Return-Path: <tim.orling@konsulko.com>
-Received: from thetis.home.local ([2606:c800:6024:2000:862d:8947:aa7d:fb9c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm128543595ad.37.2026.11.30.10.34.50
+        d=1e100.net; s=20260707; t=1796138579; x=1796743379;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5GYrB5NkyOVrhBnfpd6CWq/+fjcXi8HT92Z34iHqwlA=;
+        b=kMMQG6aehZy8x4EkzCc3aoys9O2TK7nS3HoKGpSkK7rPZaFen1km5I5xiF5J4pXVwH
+         y1cMPjuKT9oNhR2fFwWPOuZx/htiToseBuR0QH9U6xGKfb+XoEkzo/3RPgOHDE1bpdXy
+         6qfEO9os38fagvTaCSATerNECm8NkjkPYscXEorckjzW8wkZAJveTFafZNxvgkYZEsMq
+         426ktuP52TQB+Isn+2447EsuAhlbFvc1X+4Ta8Jt/ebCcAsDyiZ/eeXkVBNyekpSyqEh
+         KVuzVwmk61KDNjklV2vlct0hkURnRtiDx/m1rN9VHbrNyogj9AYNQb9Xns9S90XzYUwy
+         w2wA==
+X-Gm-Message-State: APuU4Z9WjtE4LxWtiLkYYq6jpPFESBV81lfkxPBrSTOdIEDqukyavy9j
+	su0/HqcmYSurjIw1cWlfbU5UD8POrTo6GPR5T7poPNyvixJdAeHXasqTyKSEkg==
+X-Gm-Gg: AZFdTZe6Kx0aeLK0lXh03q6q5OI5QzKLtFOWS/AHpoiKXEjqFuOq4MAYvQnJMTh7v7b
+	TLDDY3ppc8HlZUFR4kkdhXQ8gFiam+ZrHL7vh2/5pYsfogfry6GjuW0xCfRifMRJvb4pO+YrG8f
+	FvCZ+Qy0f8uGKzze1VT4xYXhwxAGhkjVnCYjC5oNrNKBvla55VfDHyh3EFY8MZ9bUb52kjZQKnM
+	NSlYv0XsZmqancMdRhQC1pSqcvddw70pdmAIxSV6uW/heF6q84L+t0SsecwbX/8b0uHYljfJh5s
+	w9V6wUGI3dyCPRnzAz4S2j1exSv0tJ2uR313uRrYi5F8F5QteXKC2L2L/Gv/m9gTKs2umlWzA1P
+	kULGgr5sfUxTdk4Tkw7xZ/wqRd+kkpLt0TcrwbCq0/ISUWyJk7ZiHyQLFZ1KvXMbvpotKfYUgS2
+	H/WrpCWeTiBTiEhtS4XcwP3vWrEYjkhuHYW5dylByBpSS+XxEFSZpzGqfyLMxz8vTBe6ii1YsRx
+	R2KVDLvoPQwTEopyper/OYDvCJrBfNi4th3BS2pJChtWBPfbJMikw/y5c0Z0F6NyocQBNPHL5ki
+	/LGtiLvsTURefSvejrlXj+kTPsZ8PoAmNJtfXAvybGhgKzg+6WMApOYNvspJ9Am3gcg0aTuhiqA
+	HMkgvfv2xbV1e4y2NPdCb7DC9wxUWFS7NJ9Hwkd+h4Cf3LQifSAxA
+X-Received: by 2002:a05:6808:1925:b0:53c:af69:84e2 with SMTP id 5614622812f47-57a06b237e7mr40550247b6e.6.1796138578938;
+        Tue, 01 Dec 2026 07:22:58 -0800 (PST)
+Return-Path: <twoerner@gmail.com>
+Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31929223sm27818249b6e.1.2026.12.01.07.22.57
+        for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:34:50 -0800 (PST)
-From: Tim Orling <tim.orling@konsulko.com>
+        Tue, 01 Dec 2026 07:22:58 -0800 (PST)
+From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH] ref-manual/qa-checks.rst: document perl-rdeps
-Date: Mon, 30 Nov 2026 10:34:02 -0800
-Message-ID: <20261130183439.2471243-1-tim.orling@konsulko.com>
-X-Mailer: git-send-email 2.47.3
+Subject: [PATCH 00/16] docs: highlight code blocks as BitBake by default
+Date: Tue,  1 Dec 2026 10:22:33 -0500
+Message-ID: <20261201152251.2742634-1-twoerner@gmail.com>
+X-Mailer: git-send-email 2.51.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Mon, 30 Nov 2026 18:35:00 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10858
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 15:23:01 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10859
 Content-Type: text/plain; charset="utf-8"
 
-Document the opt-in perl-rdeps QA check added by the oe-core series
-"perl: generate module dependencies with perl.req", which reports Perl
-modules a package uses but its RDEPENDS do not provide.
+This makes BitBake the default highlight language for the manuals, as
+decided in [1], so most of their code is highlighted as what it is and
+only the blocks that are something else need to say so.
 
-Tested with "make html": no new warnings.
+The blocks that are not BitBake get their language first, so every
+commit builds clean under -W on its own:
 
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Tim Orling <tim.orling@konsulko.com>
----
-NOTE: Depends on series not yet merged to oe-core
+  - a patch per manual, giving every block that is not BitBake an
+    explicit language
+  - a patch showing as text the few BitBake examples the Pygments
+    BitBake lexer misreads, each with a comment saying why
+  - a patch removing the file-wide ".. highlight::" directives, kept
+    separate as asked
+  - a patch setting highlight_language in conf.py
+  - a patch writing the rule down in standards.md
 
- documentation/ref-manual/qa-checks.rst | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Whether a block is BitBake was decided by asking BitBake's own parser,
+and the language of each remaining block by reading it.
 
-diff --git a/documentation/ref-manual/qa-checks.rst b/documentation/ref-manual/qa-checks.rst
-index 14e3632ce..5d02d5cac 100644
---- a/documentation/ref-manual/qa-checks.rst
-+++ b/documentation/ref-manual/qa-checks.rst
-@@ -627,6 +627,32 @@ other things in the patches, those can be discarded.
- Checks that a recipe inheriting :ref:`ref-classes-setuptools3` has a
- PEP517-compliant backend.
- 
-+.. _qa-check-perl-rdeps:
-+
-+``perl-rdeps``
-+--------------
-+
-+``<packagename> uses Perl modules not provided by its RDEPENDS: <modules> Consider: RDEPENDS:<packagename> += "<packages>" [perl-rdeps]``
-+
-+Checks that the Perl modules used by the ``.pm``, ``.pl`` and ``.t`` files
-+and Perl scripts in a package are provided by the package itself or by its
-+runtime dependencies (:term:`RDEPENDS`, followed recursively). The required
-+modules are found with ``perl.req`` from ``perl-generators-native``, and the
-+provided ones from the ``perl()`` provides and file lists in the package
-+data. The message suggests the packages that provide the missing modules,
-+to add to :term:`RDEPENDS`.
-+
-+This check is not enabled by default. To enable it, add it to
-+:term:`WARN_QA` or :term:`ERROR_QA`::
-+
-+   WARN_QA:append = " perl-rdeps"
-+
-+``perl.req`` cannot tell optional modules apart, for example modules only
-+loaded when available, so a report can be a false positive. Modules that no
-+package in the package data provides are only logged in the task log, not
-+reported. Since the check uses the package data of the dependencies, build
-+them first for complete results.
-+
- .. _qa-check-perllocalpod:
- 
- ``perllocalpod``
+[1] https://lore.kernel.org/r/DL309JI7KO5S.31U2Y9LIHSH9Q@bootlin.com
+
+Trevor Woerner (16):
+  brief-yoctoprojectqs: state the language of the blocks that are not
+    BitBake
+  bsp-manual: state the language of the blocks that are not BitBake
+  contributor-guide: state the language of the blocks that are not
+    BitBake
+  dev-manual: state the language of the blocks that are not BitBake
+  kernel-dev: state the language of the blocks that are not BitBake
+  migration-guides: state the language of the blocks that are not
+    BitBake
+  overview-manual: state the language of the blocks that are not BitBake
+  profile-manual: state the language of the blocks that are not BitBake
+  ref-manual: state the language of the blocks that are not BitBake
+  security-manual: state the language of the blocks that are not BitBake
+  test-manual: state the language of the blocks that are not BitBake
+  toaster-manual: state the language of the blocks that are not BitBake
+  docs: show the examples the BitBake lexer misreads as text
+  docs: drop the file-wide highlight directives
+  conf.py: default the highlight language to bitbake
+  standards: describe how a code block states its language
+
+ documentation/brief-yoctoprojectqs/index.rst  |   8 +-
+ documentation/bsp-manual/bsp.rst              |  80 +++-
+ documentation/conf.py                         |   3 +
+ .../ai-assisted-contribution-policy.rst       |   8 +-
+ .../contributor-guide/recipe-style-guide.rst  |  24 +-
+ .../contributor-guide/submit-changes.rst      | 144 +++++--
+ documentation/dev-manual/bblock.rst           |  36 +-
+ documentation/dev-manual/bmaptool.rst         |  24 +-
+ documentation/dev-manual/build-quality.rst    |  16 +-
+ documentation/dev-manual/building.rst         |  32 +-
+ .../dev-manual/creating-fragments.rst         |  16 +-
+ ...ustom-template-configuration-directory.rst |  12 +-
+ documentation/dev-manual/debugging.rst        | 176 ++++++--
+ .../dev-manual/development-shell.rst          |   8 +-
+ documentation/dev-manual/devtool.rst          | 148 +++++--
+ documentation/dev-manual/disk-space.rst       |   8 +-
+ .../efficiently-fetching-sources.rst          |   4 +-
+ .../dev-manual/error-reporting-tool.rst       |   8 +-
+ .../dev-manual/gobject-introspection.rst      |   4 +-
+ documentation/dev-manual/hashequivserver.rst  |   8 +-
+ documentation/dev-manual/layers.rst           |  52 ++-
+ documentation/dev-manual/libraries.rst        |   8 +-
+ .../dev-manual/limiting-resources.rst         |   8 +-
+ documentation/dev-manual/multiconfig.rst      |  20 +-
+ documentation/dev-manual/new-machine.rst      |   4 +-
+ documentation/dev-manual/new-recipe.rst       |  36 +-
+ documentation/dev-manual/packages.rst         |  56 ++-
+ .../dev-manual/prebuilt-libraries.rst         |   4 +-
+ .../dev-manual/python-development-shell.rst   |   4 +-
+ documentation/dev-manual/qemu.rst             |  48 ++-
+ documentation/dev-manual/quilt.rst            |  16 +-
+ .../dev-manual/sstate-mirrors-setup.rst       |   8 +-
+ documentation/dev-manual/start.rst            |  24 +-
+ .../dev-manual/temporary-source-code.rst      |  12 +-
+ .../dev-manual/upgrading-recipes.rst          |  76 +++-
+ documentation/dev-manual/wayland.rst          |   8 +-
+ documentation/dev-manual/x32-psabi.rst        |   4 +-
+ documentation/kernel-dev/advanced.rst         |  74 +++-
+ documentation/kernel-dev/common.rst           | 208 +++++++---
+ documentation/kernel-dev/concepts-appx.rst    |   8 +-
+ documentation/kernel-dev/maint-appx.rst       |  20 +-
+ .../migration-guides/migration-1.3.rst        |   4 +-
+ .../migration-guides/migration-1.4.rst        |   8 +-
+ .../migration-guides/migration-1.7.rst        |   4 +-
+ .../migration-guides/migration-2.0.rst        |   4 +-
+ .../migration-guides/migration-2.1.rst        |   8 +-
+ .../migration-guides/migration-2.2.rst        |  16 +-
+ .../migration-guides/migration-2.3.rst        |   8 +-
+ .../migration-guides/migration-2.5.rst        |   8 +-
+ .../migration-guides/migration-2.6.rst        |   8 +-
+ .../migration-guides/migration-3.4.rst        |   4 +-
+ .../migration-guides/migration-4.0.rst        |   8 +-
+ .../migration-guides/migration-4.1.rst        |   8 +-
+ .../migration-guides/migration-5.2.rst        |  12 +-
+ .../migration-guides/migration-5.3.rst        |  24 +-
+ .../migration-guides/migration-6.0.rst        |  22 +-
+ .../migration-guides/migration-6.1.rst        |   8 +-
+ .../migration-guides/release-notes-4.2.rst    |   4 +-
+ .../migration-guides/release-notes-5.1.rst    |   4 +-
+ .../migration-guides/release-notes-5.3.rst    |  16 +-
+ documentation/overview-manual/concepts.rst    |  48 ++-
+ .../development-environment.rst               |   8 +-
+ documentation/profile-manual/intro.rst        |   8 +-
+ documentation/profile-manual/usage.rst        | 385 +++++++++++++-----
+ documentation/ref-manual/classes.rst          |  74 +++-
+ .../ref-manual/devtool-reference.rst          |  80 +++-
+ documentation/ref-manual/faq.rst              |  20 +-
+ documentation/ref-manual/features.rst         |   4 +-
+ documentation/ref-manual/fragments.rst        |  32 +-
+ documentation/ref-manual/images.rst           |   4 +-
+ documentation/ref-manual/qa-checks.rst        |  24 +-
+ documentation/ref-manual/structure.rst        |  28 +-
+ .../ref-manual/system-requirements.rst        |  64 ++-
+ documentation/ref-manual/tasks.rst            |  44 +-
+ documentation/ref-manual/terms.rst            |  16 +-
+ .../ubuntu-debian-host-packages-nodocs.rst    |  16 +-
+ documentation/ref-manual/variables.rst        | 182 +++++++--
+ .../security-manual/vulnerabilities.rst       |  12 +-
+ documentation/standards.md                    |  22 +
+ documentation/test-manual/intro.rst           |  72 +++-
+ documentation/test-manual/ptest.rst           |  12 +-
+ .../test-manual/reproducible-builds.rst       |   4 +-
+ documentation/test-manual/runtime-testing.rst |  36 +-
+ .../test-manual/understand-autobuilder.rst    |  20 +-
+ documentation/toaster-manual/reference.rst    |  26 +-
+ .../toaster-manual/setup-and-use.rst          | 134 ++++--
+ documentation/toaster-manual/start.rst        |  18 +-
+ 87 files changed, 2277 insertions(+), 759 deletions(-)
+
 -- 
-2.47.3
+2.50.0.173.g8b6f19ccfc3a
 
