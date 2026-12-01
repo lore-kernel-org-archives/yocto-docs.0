@@ -1,62 +1,62 @@
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13569.1796138598900444942
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13566.1796138591604675893
  for <docs@lists.yoctoproject.org>;
- Tue, 01 Dec 2026 07:23:19 -0800
+ Tue, 01 Dec 2026 07:23:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ffhygjnK;
- spf=pass (domain: gmail.com, ip: 209.85.210.45, mailfrom: twoerner@gmail.com)
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862a5b64755so6509466a34.2
-        for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 07:23:18 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mUbwwV74;
+ spf=pass (domain: gmail.com, ip: 209.85.167.171, mailfrom: twoerner@gmail.com)
+Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-4d198f1a591so11797454b6e.2
+        for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 07:23:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796138598; x=1796743398; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796138591; x=1796743391; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zDqnFLEurbtPrrU+YgJvV46kNzJkS5PaEae885HA9QM=;
-        b=ffhygjnKGOJLDF/Ti2grtK0E9MRGkV6F+IV91RpxmT1lfG+YbzEM4ANrRTENwwpt3Q
-         xHzqQn9HqrRMiaelp2PwaF39qSP4LdAbnqWlFusbJSgqdcG+D5A+smQY3mBS972/scJp
-         pDI9HX484h694RG/LDryBT3JfGOqjrjO2HI0z/tlBvzekdegnTubGbjNrxbkfPE0BnJZ
-         2cdLBuW54u7g0ptmCGQ8NoPl02GCLjacejVKNyI4ueGaLTjCbmoKcoefPUtq1Uy21Hzy
-         SeXZfI1yua5iuhq3Ax40MwCqr9P9u0MWhAFWexIM3EZC0QO71AF4SO1KH/zr3mlOs8cC
-         /Ijw==
+        bh=Nfv9WG/NbmEppvK+d2h/oNwrkw7i5067dR/k+RTf6z8=;
+        b=mUbwwV74pwmy49H4TDAsCq4QHX5YJrUyiTmmiwY912Db/pSjn7zDtZCrxAwwgWMbag
+         AN7irg94EvIzRvRZYzvcmdRkCO31QbtVah/n5nv3Zpe4qf3zhdRxmuPspMQ+PdRcKefT
+         HX/bhxZK6Kkyvv0hsnEP3T+lvkaHiaey3VQX/PW9LkdZwirAlKrIpxd1Y3+PXldYdPEv
+         Ov6REs0ojSS9A6/9GJVJ3nnWpAkdl0z74Eqo/0pOC1foWYvsuGLYK5Ee2sOkZ1rLx7v2
+         4vnTZPIhSFs/m2E6+xAblr/yMcLSMa/dsZDftdgZELqABMyxavBePaM1Mq9+W40PPo12
+         ldiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138598; x=1796743398;
+        d=1e100.net; s=20260707; t=1796138591; x=1796743391;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zDqnFLEurbtPrrU+YgJvV46kNzJkS5PaEae885HA9QM=;
-        b=1xWtmdedf3cEGS2775DDIoNLgYG6Rav1x8nTST4pb1/9LZit3ZdBphKuDzewRl3HcK
-         u+avK6l9rIVkeAwDSOTqjMPZfT2Mu5AePsCEygZrzkwoLz6EtSQQkDhjwwkK4TMVPOMf
-         JIWdjceZZ2UjiKF4yBh0TAxARlHWNxcqdG68o/w6EpZ+VSWGZUOJblmsXy3kQG03vnOF
-         gnOQMvmePES8ZE4ponWKmO54uigc3PbCuVLlcvn2rzA4LsR9l4Oc/DwxfYeCFls7aV+l
-         1vs66qN9bZcqK4rT6s/WQUN6it4SC1dFUrvZl0JkgZF+ivzJOLmxrh3h6So4JdPHVn/z
-         oDZg==
-X-Gm-Message-State: APuU4Z9nTJEK4ip/BRoSrZRfj4LXUJAwyFKqdv3oTRzjpEMVheyuySmU
-	UdjdJl5vh8nH3iejROKiycKlmkE4HZhMqL4MalFTzaJcAfBZFKcEJPjoiofjZQ==
-X-Gm-Gg: AZFdTZfCmwcVMQb3BbJdWVF+T8ihpLbLZAAD/GIxQGujH2bczYlFgY0vsHB3rqNJHn+
-	EBStB+wu3UHIKC/KN4QT3vUUhvUkj4mEheNL2CC6tJW0A5eJcaWTMPqU9veQDpT6ZqJTDU+cZ6q
-	zR7y9X4k7/ehbUTzzckJA8W6afyIx9zMZPRjgA7SNKfAJjNZqsWFvUrR693jbOmqHh5EcW+EpyN
-	U9e/RvzRgY6YwrFFbq18ozIVdcqxkWAMOhrCKHWlNDzrWV1dm/Deq794gc754EuXjHRp3inismD
-	lRL+iPog5YY7SGyMfIq9RH/1DIKb2LXAYtjqQec7quBXU2H3m7mkftZ6H+XkpJUuf8xEL/4zUCL
-	ygn0STYlYvnc78xJo0tXu2zl+bdjtVKj1oIqwIrWNEoei+2oLlZ98N0gc0CzRqi/vFM5PuI+2FH
-	6lWj2bsuz4Z5RFIhIhGexSiVI55b4c4IiR5pOBtAlocOYghbuMZC8dEG0qsnTS3oCa6wrGS603W
-	NeiQdq5RWI9/oe8xYjWdkDOsiDFOxEpwim9D53OtbvY1W1LPTca4n18s5yUCC4qirN38jxjCoSN
-	LPdq0P+Elc9I71wNBHvgY1eU1jhtyY83hnRan1BppAIwQO6YM7/eXfE3FeXUK572dbYgVyc9GJO
-	+S8Gzi/2p+6kosLHkqCbbB4jzL3Wtgs0=
-X-Received: by 2002:a05:6808:13c5:b0:573:52b1:bb00 with SMTP id 5614622812f47-57a09910c41mr42239932b6e.39.1796138596314;
-        Tue, 01 Dec 2026 07:23:16 -0800 (PST)
+        bh=Nfv9WG/NbmEppvK+d2h/oNwrkw7i5067dR/k+RTf6z8=;
+        b=lKHnQ1pvLrVI5E/AEjKe1PB3xZvi6iB1ax99lKXeCNTRtCgw0ZW2k6pLv5UF2Zva6r
+         CLDBPycGAflkwY9bLvQmk5dr2EyVAM0ELlAGl8Ara5eWujTvXL223vtiMJflKR3jAvyk
+         AW40zKlWl9TT9FN8ZEJ4kO+i4JX5lRxQm9WHV40GCZStPzi6Llq5AcF+9wuztzPPyiDL
+         IdlO2rmq3KzKlcI7grDIfvSd7YQnf7TeqWguFRAThQ0uHsCBVJPW87xtUfS2se67b2nE
+         li0OYxQ77HIqBZIZZOl/L7DzNPtXxT5d4CTPBLzLm3D2DBI/mS3V6ENf2jlKjUuW05pb
+         a9PA==
+X-Gm-Message-State: APuU4Z/vQOK2PPxaYxZ9IBe6ujcB2l2WnwleI11fzbd3A0QH49MzXkAB
+	PqQDqCDdo1o9h7DDlNktXXZhRI50IaQo3e+ogAC/AHNyV4KjAAdS6g29ymMEtQ==
+X-Gm-Gg: AZFdTZdCN5YGYUOIpxq48q+tzn10J/fYG91sibL5WL35fAioT8c+cDl6w0IEA3dEXtY
+	IW9e932MEPCHETjTxMlk7ZiHutEL/UAwQ3KLoyTmTl2KOP0SOZ4bglXvYPFeMeUpT2p3BxTV+Pe
+	xSFGF68ci4ZLYwMZ4NYt0WJFwxQmBBReMbdQXsNwI7VJe8Ii3uNbdIUA6MY1FtK4+XcEBsDRaNd
+	LHO467nZvZwRRStuKypOnozmBPuwQ3yrHuUWGvzh7NP38sP3yQSvsEQGTu2Y3/Urj7+k4SZ8CP1
+	IOrE0738QevLeDZ46rJo3yxGJ1fduy7pj1fT/AriG8VxUCrd/BB337WEdJ5ufRr0XgxAUMRoiu3
+	QBSzKeQFpAcG1roX+pYSwhYioKNgZIjtW1pIJwZ133ttUqWmEmcNGgHP6Ev/oS9LGMFiM6MVadg
+	LHD3+1N3a/7EmCvLcUU3gn9PRwBXZF4mLwgBGAV8VvVQvYpRaq+G2tASbQvcnOyPQOnCksIW8Ty
+	y+HB2Z7M6kIhkyl7+YsM4Sg8XK7V3tWG1rGklDqn4+WDvlXPlxQTxF/xQCtVL1fP/H1wPYqv1NV
+	LJVYUJpLWiTzVZCsWH/C/2TU1uiadgElQqJw4r8nmmzXSrfC8BUWHo46Ibyoj6Ndam9J5adZIxs
+	FZmGX+P4Rukg3Q/KkaOIZfEynCIz6XKI=
+X-Received: by 2002:a05:6808:640a:b0:572:e8fb:2125 with SMTP id 5614622812f47-57a09504aadmr34738748b6e.20.1796138586992;
+        Tue, 01 Dec 2026 07:23:06 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31929223sm27818249b6e.1.2026.12.01.07.23.14
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31929223sm27818249b6e.1.2026.12.01.07.23.05
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:23:15 -0800 (PST)
+        Tue, 01 Dec 2026 07:23:05 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH 09/16] ref-manual: state the language of the blocks that are not BitBake
-Date: Tue,  1 Dec 2026 10:22:42 -0500
-Message-ID: <20261201152251.2742634-10-twoerner@gmail.com>
+Subject: [PATCH 04/16] dev-manual: state the language of the blocks that are not BitBake
+Date: Tue,  1 Dec 2026 10:22:37 -0500
+Message-ID: <20261201152251.2742634-5-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261201152251.2742634-1-twoerner@gmail.com>
 References: <20261201152251.2742634-1-twoerner@gmail.com>
@@ -64,7 +64,7 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 15:23:21 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10868
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10864
 Content-Type: text/plain; charset="utf-8"
 
 The manuals are moving to a default of bitbake for code blocks, so a
@@ -74,1528 +74,2471 @@ gives the blocks in this manual that are not BitBake their language.
 AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
- documentation/ref-manual/classes.rst          |  68 ++++++--
- .../ref-manual/devtool-reference.rst          |  80 ++++++---
- documentation/ref-manual/faq.rst              |  20 ++-
- documentation/ref-manual/features.rst         |   4 +-
- documentation/ref-manual/fragments.rst        |  32 +++-
- documentation/ref-manual/images.rst           |   4 +-
- documentation/ref-manual/qa-checks.rst        |  24 ++-
- documentation/ref-manual/structure.rst        |  28 +++-
- .../ref-manual/system-requirements.rst        |  64 ++++++--
- documentation/ref-manual/tasks.rst            |  44 +++--
- documentation/ref-manual/terms.rst            |  16 +-
- .../ubuntu-debian-host-packages-nodocs.rst    |  16 +-
- documentation/ref-manual/variables.rst        | 152 +++++++++++++-----
- 13 files changed, 414 insertions(+), 138 deletions(-)
+ documentation/dev-manual/bblock.rst           |  36 +++-
+ documentation/dev-manual/bmaptool.rst         |  24 ++-
+ documentation/dev-manual/build-quality.rst    |  16 +-
+ documentation/dev-manual/building.rst         |  32 +++-
+ .../dev-manual/creating-fragments.rst         |  16 +-
+ ...ustom-template-configuration-directory.rst |  12 +-
+ documentation/dev-manual/debugging.rst        | 176 +++++++++++++-----
+ .../dev-manual/development-shell.rst          |   8 +-
+ documentation/dev-manual/devtool.rst          | 148 +++++++++++----
+ documentation/dev-manual/disk-space.rst       |   8 +-
+ .../efficiently-fetching-sources.rst          |   4 +-
+ .../dev-manual/error-reporting-tool.rst       |   8 +-
+ .../dev-manual/gobject-introspection.rst      |   4 +-
+ documentation/dev-manual/hashequivserver.rst  |   8 +-
+ documentation/dev-manual/layers.rst           |  52 ++++--
+ documentation/dev-manual/libraries.rst        |   8 +-
+ .../dev-manual/limiting-resources.rst         |   8 +-
+ documentation/dev-manual/multiconfig.rst      |  20 +-
+ documentation/dev-manual/new-machine.rst      |   4 +-
+ documentation/dev-manual/new-recipe.rst       |  36 +++-
+ documentation/dev-manual/packages.rst         |  56 ++++--
+ .../dev-manual/prebuilt-libraries.rst         |   4 +-
+ .../dev-manual/python-development-shell.rst   |   4 +-
+ documentation/dev-manual/qemu.rst             |  48 +++--
+ documentation/dev-manual/quilt.rst            |  16 +-
+ .../dev-manual/sstate-mirrors-setup.rst       |   8 +-
+ documentation/dev-manual/start.rst            |  24 ++-
+ .../dev-manual/temporary-source-code.rst      |  12 +-
+ .../dev-manual/upgrading-recipes.rst          |  76 ++++++--
+ documentation/dev-manual/wayland.rst          |   8 +-
+ documentation/dev-manual/x32-psabi.rst        |   4 +-
+ 31 files changed, 666 insertions(+), 222 deletions(-)
 
-diff --git a/documentation/ref-manual/classes.rst b/documentation/ref-manual/classes.rst
-index 7b67ae8cc6b3..130cbea321e1 100644
---- a/documentation/ref-manual/classes.rst
-+++ b/documentation/ref-manual/classes.rst
-@@ -364,7 +364,9 @@ by reading the ``Cargo.lock`` file in the source tree.
- To do so, create a recipe for your program, for example using
- :doc:`devtool </ref-manual/devtool-reference>`,
- make it inherit the :ref:`ref-classes-cargo` and
--:ref:`ref-classes-cargo-update-recipe-crates` and run::
-+:ref:`ref-classes-cargo-update-recipe-crates` and run:
+diff --git a/documentation/dev-manual/bblock.rst b/documentation/dev-manual/bblock.rst
+index b9d6606a99b4..59207383e576 100644
+--- a/documentation/dev-manual/bblock.rst
++++ b/documentation/dev-manual/bblock.rst
+@@ -32,17 +32,23 @@ specific signatures, forcing BitBake to use the sstate cache for them.
+ Locking tasks and recipes
+ -------------------------
+ 
+-To lock a recipe, use::
++To lock a recipe, use:
 +
 +.. code-block:: console
  
-    $ bitbake -c update_crates recipe
+    $ bblock recipe
  
-@@ -454,7 +456,9 @@ involves a certain risk, which is also the reason why this feature is not part o
- the main :ref:`ref-classes-cmake` class by default.
- 
- One use case is the execution of cross-compiled unit tests with CTest on the build
--machine. If ``CMAKE_CROSSCOMPILING_EMULATOR`` is configured::
-+machine. If ``CMAKE_CROSSCOMPILING_EMULATOR`` is configured:
-+
-+.. code-block:: text
- 
-    cmake --build --target test
- 
-@@ -749,7 +753,9 @@ By default, this class expects the source code to support recipe builds
- that use the :term:`B` variable to point to the directory in
- which the OpenEmbedded build system places the generated objects built
- from the recipes. By default, the :term:`B` directory is set to the
--following, which is separate from the source directory (:term:`S`)::
-+following, which is separate from the source directory (:term:`S`):
-+
-+.. code-block:: text
- 
-    ${WORKDIR}/${BPN}-{PV}/
- 
-@@ -795,7 +801,9 @@ Here is an example that uses this class in an image recipe::
-        "
- 
- Here is an example that adds two users named "tester-jim" and "tester-sue" and assigns
--passwords. First on host, create the (escaped) password hash::
-+passwords. First on host, create the (escaped) password hash:
-+
-+.. code-block:: text
- 
-    printf "%q" $(mkpasswd -m sha256crypt tester01)
- 
-@@ -1370,7 +1378,9 @@ The simplest example for building a FIT image is to add::
- 
-    KERNEL_CLASSES += "kernel-fit-extra-artifacts"
- 
--to the machine :term:`configuration file` and to execute::
-+to the machine :term:`configuration file` and to execute:
+-You can also use a space-separated list of recipes to lock multiple recipes::
++You can also use a space-separated list of recipes to lock multiple recipes:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto-fitimage
+    $ bblock recipe1 recipe2
  
-@@ -1384,7 +1394,9 @@ lines to the machine configuration file::
-    KERNEL_CLASSES += "kernel-fit-extra-artifacts"
-    PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
- 
--The FIT image, this time including the RT kernel, is built again by calling::
-+The FIT image, this time including the RT kernel, is built again by calling:
+ Locking a recipe means locking all tasks of the recipe. If you need to
+ lock only particular tasks, use the `-t` option with a comma-separated
+-list of tasks::
++list of tasks:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto-fitimage
+   $ bblock -t task1,task2 recipe
  
-@@ -1757,7 +1769,9 @@ a couple different ways:
-    .. note::
+@@ -50,21 +56,29 @@ list of tasks::
+ Unlocking tasks and recipes
+ ---------------------------
  
-       When creating a recipe this way, the recipe name must follow this
--      naming convention::
-+      naming convention:
-+
-+      .. code-block:: text
- 
-          myrecipe-native.bb
- 
-@@ -1799,7 +1813,9 @@ couple different ways:
- 
-    .. note::
- 
--      When creating a recipe, you must follow this naming convention::
-+      When creating a recipe, you must follow this naming convention:
-+
-+      .. code-block:: text
- 
-               nativesdk-myrecipe.bb
- 
-@@ -1913,7 +1929,9 @@ To achieve that :ref:`ref-classes-overlayfs` provides a ``systemd``
- helper service for mounting overlays. This helper service is named
- ``${PN}-overlays.service`` and can be depended on in your application recipe
- (named ``application`` in the following example) ``systemd`` unit by adding
--to the unit the following::
-+to the unit the following:
-+
-+.. code-block:: ini
- 
-   [Unit]
-   After=application-overlays.service
-@@ -2356,7 +2374,9 @@ established and then populates the SDK. After populating the SDK, the
- contains the cross-compiler and associated tooling, and the target,
- which contains a target root filesystem that is configured for the SDK
- usage. These two images reside in :term:`SDK_OUTPUT`,
--which consists of the following::
-+which consists of the following:
-+
-+.. code-block:: text
- 
-    ${SDK_OUTPUT}/${SDK_ARCH}-nativesdk-pkgs
-    ${SDK_OUTPUT}/${SDKTARGETSYSROOT}/target-pkgs
-@@ -2531,11 +2551,15 @@ paths. This is occasionally used in some recipes that create wrong symbolic
- links when their :ref:`ref-classes-native` version is built, and/or would cause
- breakage in the :ref:`overview-manual/concepts:shared state cache`.
- 
--For example, if the following symbolic link is found in :term:`D`::
-+For example, if the following symbolic link is found in :term:`D`:
-+
-+.. code-block:: text
- 
-    /usr/bin/foo -> /sbin/bar
- 
--It is replaced by::
-+It is replaced by:
-+
-+.. code-block:: text
- 
-    /usr/bin/foo -> ../../sbin/bar
- 
-@@ -3152,7 +3176,9 @@ The tests are commands that run on the target system over ``ssh``. Each
- test is written in Python and makes use of the ``unittest`` module.
- 
- The :ref:`ref-classes-testimage` class runs tests on an image when called using the
--following::
-+following:
+-To unlock a recipe, use the ``-r`` option::
++To unlock a recipe, use the ``-r`` option:
 +
 +.. code-block:: console
  
-    $ bitbake -c testimage image
+    $ bblock -r recipe
  
-@@ -3172,7 +3198,9 @@ section in the Yocto Project Test Environment Manual.
- 
- This class supports running automated tests against software development
- kits (SDKs). The :ref:`ref-classes-testsdk` class runs tests on an SDK when called
--using the following::
-+using the following:
+-You can also use a space-separated list of recipes to unlock multiple recipes::
++You can also use a space-separated list of recipes to unlock multiple recipes:
 +
 +.. code-block:: console
  
-    $ bitbake -c testsdk image
+    $ bblock -r recipe1 recipe2
  
-@@ -3378,7 +3406,9 @@ There are three ways to configure the recipe for your machine:
- 
-    -  ``UBOOT_CONFIG_BINARY[config]``: binary to select as the one to deploy in
-       :term:`DEPLOY_DIR_IMAGE`. The output of a U-Boot build may be more than
--      one binary, for example::
-+      one binary, for example:
-+
-+      .. code-block:: text
- 
-          u-boot.bin
-          u-boot-with-spl.bin
-@@ -3445,7 +3475,9 @@ There are three ways to configure the recipe for your machine:
- 
-    -  ``binary``: binary to select as the one to deploy in
-       :term:`DEPLOY_DIR_IMAGE`. The output of a U-Boot build may be more than
--      one binary, for example::
-+      one binary, for example:
-+
-+      .. code-block:: text
- 
-          u-boot.bin
-          u-boot-with-spl.bin
-@@ -3862,7 +3894,9 @@ If an image is built it will generate a report in :term:`DEPLOY_DIR_IMAGE` for
- all the packages used, it will also generate a file for all recipes used in the
- build.
- 
--Example usage::
-+Example usage:
+ Unlocking a recipe means unlocking all tasks of the recipe. If you need to
+ unlock only particular tasks use the ``-t`` option with a comma-separated
+-list of tasks::
++list of tasks:
 +
 +.. code-block:: console
  
-    $ bitbake -c generate_vex openssl
+   $ bblock -r -t task1,task2 recipe
  
-diff --git a/documentation/ref-manual/devtool-reference.rst b/documentation/ref-manual/devtool-reference.rst
-index 3445d1b4e8f6..79450b7dd456 100644
---- a/documentation/ref-manual/devtool-reference.rst
-+++ b/documentation/ref-manual/devtool-reference.rst
-@@ -22,7 +22,9 @@ Getting Help
- 
- The ``devtool`` command line is organized similarly to Git in that it
- has a number of sub-commands for each function. You can run
--``devtool --help`` to see all the commands::
-+``devtool --help`` to see all the commands:
+-To unlock all recipes, do not specify any recipe::
++To unlock all recipes, do not specify any recipe:
 +
 +.. code-block:: console
  
-    $ devtool --help
-    NOTE: Starting bitbake server...
-@@ -73,7 +75,9 @@ has a number of sub-commands for each function. You can run
+   $ bblock -r
  
- As directed in the general help output, you can
- get more syntax on a specific command by providing the command name and
--using ``--help``::
-+using ``--help``:
+@@ -75,7 +89,9 @@ Configuration file
+ ``bblock`` will dump the signatures in the :ref:`structure-build-conf-bblock.conf` file,
+ included by default in :oe_git:`meta/conf/bitbake.conf </openembedded-core/tree/meta/conf/bitbake.conf>`.
+ 
+-To dump the file, use the ``-d`` option::
++To dump the file, use the ``-d`` option:
 +
 +.. code-block:: console
  
-    $ devtool add --help
-    NOTE: Starting bitbake server...
-@@ -165,7 +169,9 @@ you. The source files the recipe uses should exist in an external area.
+   $ bblock -d
  
- The following example creates and adds a new recipe named ``jackson`` to
- a workspace layer the tool creates. The source code built by the recipes
--resides in ``/home/user/sources/jackson``::
-+resides in ``/home/user/sources/jackson``:
+@@ -101,7 +117,9 @@ Example
+ -------
+ 
+ When working on the ``python3`` recipe, we can lock ``python3-native`` with
+-the following::
++the following:
 +
 +.. code-block:: console
  
-    $ devtool add jackson /home/user/sources/jackson
+   $ bblock python3-native
+   $ bblock -d
+diff --git a/documentation/dev-manual/bmaptool.rst b/documentation/dev-manual/bmaptool.rst
+index b145974c6b9a..496b5b4ab446 100644
+--- a/documentation/dev-manual/bmaptool.rst
++++ b/documentation/dev-manual/bmaptool.rst
+@@ -15,12 +15,16 @@ system image files much faster.
+    -  If you are using Ubuntu or Debian distributions, you can install
+       the ``bmaptool`` package using the following command and then
+       use the tool without specifying ``PATH`` even from the root
+-      account::
++      account:
++
++      .. code-block:: console
  
-@@ -193,7 +199,9 @@ unpacking files from a remote URI. In some cases, you might want to
- specify a source revision by branch, tag, or commit hash. You can
- specify these options when using the ``devtool add`` command:
+          $ sudo apt install bmaptool
  
---  To specify a source branch, use the ``--srcbranch`` option::
-+-  To specify a source branch, use the ``--srcbranch`` option:
+    -  If you are unable to install the ``bmaptool`` package, you will
+-      need to build `bmaptool` before using it. Use the following command::
++      need to build `bmaptool` before using it. Use the following command:
++
++      .. code-block:: console
+ 
+          $ bitbake bmaptool-native -caddto_recipe_sysroot
+ 
+@@ -36,7 +40,9 @@ any type of image. Use these steps to flash an image using `bmaptool`:
+ 
+ #. *Get Your Image:* Either have your image ready (pre-built with the
+    :term:`IMAGE_FSTYPES`
+-   setting previously mentioned) or take the step to build the image::
++   setting previously mentioned) or take the step to build the image:
 +
 +   .. code-block:: console
  
-       $ devtool add --srcbranch &DISTRO_NAME_NO_CAP; jackson /home/user/sources/jackson
+       $ bitbake image
  
-@@ -201,7 +209,9 @@ specify these options when using the ``devtool add`` command:
-    branch.
+@@ -44,16 +50,22 @@ any type of image. Use these steps to flash an image using `bmaptool`:
+    depending on your particular setup. The following commands assume the
+    image resides in the :term:`Build Directory`'s ``deploy/images/`` area:
  
- -  To specify a specific tag or commit hash, use the ``--srcrev``
--   option::
-+   option:
+-   -  If you installed the package for `bmaptool`, you can directly run::
++   -  If you installed the package for `bmaptool`, you can directly run:
++
++      .. code-block:: console
+ 
+          $ sudo bmaptool copy build-directory/tmp/deploy/images/machine/image.wic /dev/sdX
+ 
+-   -  Otherwise, if you built `bmaptool` with BitBake, run::
++   -  Otherwise, if you built `bmaptool` with BitBake, run:
++
++      .. code-block:: console
+ 
+          $ sudo chmod a+w /dev/sdX       # get write access to the media, needed only once after booting
+          $ oe-run-native bmaptool-native bmaptool copy build-directory/tmp/deploy/images/machine/image.wic /dev/sdX
+ 
+-For help on the ``bmaptool`` command, use the following command::
++For help on the ``bmaptool`` command, use the following command:
++
++.. code-block:: console
+ 
+    $ bmaptool --help
+ 
+diff --git a/documentation/dev-manual/build-quality.rst b/documentation/dev-manual/build-quality.rst
+index dc10d1f05d5b..77a7c812f1e6 100644
+--- a/documentation/dev-manual/build-quality.rst
++++ b/documentation/dev-manual/build-quality.rst
+@@ -136,7 +136,9 @@ collect the stored :term:`SRCREV` values from build history and report them
+ in a format suitable for use in global configuration (e.g.,
+ a distro include :term:`configuration file`) to override floating
+ :term:`AUTOREV` values to a fixed set of revisions. Here is some example
+-output from this command::
++output from this command:
++
++.. code-block:: console
+ 
+    $ buildhistory-collect-srcrevs -a
+    # all-poky-linux
+@@ -359,7 +361,9 @@ interface.
+ To see any changes that have occurred (assuming you have
+ :term:`BUILDHISTORY_COMMIT` = "1"),
+ you can simply use any Git command that allows you to view the history
+-of a repository. Here is one method::
++of a repository. Here is one method:
++
++.. code-block:: console
+ 
+    $ git log -p
+ 
+@@ -369,7 +373,9 @@ however, that this method does show changes that are not significant
+ 
+ There is a command-line tool called ``buildhistory-diff``, though,
+ that queries the Git repository and prints just the differences that
+-might be significant in human-readable form. Here is an example::
++might be significant in human-readable form. Here is an example:
++
++.. code-block:: console
+ 
+    $ bitbake-builds/layers/openembedded-core/scripts/buildhistory-diff . HEAD^
+    Changes to images/qemux86_64/glibc/core-image-minimal (files-in-image.txt):
+@@ -389,7 +395,9 @@ might be significant in human-readable form. Here is an example::
+ .. note::
+ 
+    The ``buildhistory-diff`` tool requires the ``GitPython``
+-   package. Be sure to install it using Pip3 as follows::
++   package. Be sure to install it using Pip3 as follows:
 +
 +   .. code-block:: console
  
-       $ devtool add --srcrev &DISTRO_REL_TAG; jackson /home/user/sources/jackson
-       $ devtool add --srcrev some_commit_hash /home/user/sources/jackson
-@@ -259,7 +269,9 @@ The ``devtool modify`` command extracts the source for a recipe, sets it
- up as a Git repository if the source had not already been fetched from
- Git, checks out a branch for development, and applies any patches from
- the recipe as commits on top. You can use the following command to
--checkout the source files::
-+checkout the source files:
+          $ pip3 install GitPython --user
+ 
+diff --git a/documentation/dev-manual/building.rst b/documentation/dev-manual/building.rst
+index d36a523f508f..0bb8033a113d 100644
+--- a/documentation/dev-manual/building.rst
++++ b/documentation/dev-manual/building.rst
+@@ -55,7 +55,9 @@ The following figure and list overviews the build process:
+    define the :term:`MACHINE` or :term:`DISTRO`, and open your
+    :ref:`structure-build-conf-site.conf` file to set site-specific settings.
+ 
+-#. *Build the Image:* Build the image using the ``bitbake`` command::
++#. *Build the Image:* Build the image using the ``bitbake`` command:
++
++   .. code-block:: console
+ 
+       $ bitbake target
+ 
+@@ -74,7 +76,9 @@ The following figure and list overviews the build process:
+    Project Reference Manual.
+ 
+    As an example, the following command builds the
+-   ``core-image-minimal`` image::
++   ``core-image-minimal`` image:
++
++   .. code-block:: console
+ 
+       $ bitbake core-image-minimal
+ 
+@@ -387,7 +391,9 @@ happens, which changes the way you build them. You can also modify the
+ filesystem itself or select a different filesystem.
+ 
+ First, find out what is hogging your root filesystem by running the
+-``dirsize.py`` script from your root directory::
++``dirsize.py`` script from your root directory:
 +
 +.. code-block:: console
  
-    $ devtool modify recipe
+    $ cd root-directory-of-image
+    $ dirsize.py 100000 > dirsize-100k.log
+@@ -402,7 +408,9 @@ the root filesystem that take up large amounts of memory.
  
-@@ -295,7 +307,9 @@ compile, and test the code.
- 
- When you are satisfied with the results and you have committed your
- changes to the Git repository, you can then run the
--``devtool update-recipe`` to create the patches and update the recipe::
-+``devtool update-recipe`` to create the patches and update the recipe:
+ You need to be sure that what you eliminate does not cripple the
+ functionality you need. One way to see how packages relate to each other
+-is by using the Dependency Explorer UI with the BitBake command::
++is by using the Dependency Explorer UI with the BitBake command:
 +
 +.. code-block:: console
  
-    $ devtool update-recipe recipe
+    $ cd image-directory
+    $ bitbake -u taskexp -g image
+@@ -445,7 +453,9 @@ building? Which drivers do you build by default?
+    You can modify the kernel source if you want to help with boot time.
  
-@@ -306,7 +320,9 @@ Often, you might want to apply customizations made to your software in
- your own layer rather than apply them to the original recipe. If so, you
- can use the ``-a`` or ``--append`` option with the
- ``devtool update-recipe`` command. These options allow you to specify
--the layer into which to write an append file::
-+the layer into which to write an append file:
+ Run the ``ksize.py`` script from the top-level Linux build directory to
+-get an idea of what is making up the kernel::
++get an idea of what is making up the kernel:
 +
 +.. code-block:: console
  
-    $ devtool update-recipe recipe -a base-layer-directory
+    $ cd top-level-linux-build-directory
+    $ ksize.py > ksize.log
+@@ -459,7 +469,9 @@ in a compressed kernel image. Look to reduce the areas that are large
+ and taking up around the "90% rule."
  
-@@ -356,7 +372,9 @@ variables in package recipes.
-       in the recipe).
+ To examine, or drill down, into any particular area, use the ``-d``
+-option with the script::
++option with the script:
++
++.. code-block:: console
  
- As with all ``devtool`` commands, you can get help on the individual
+    $ ksize.py -d > ksize.log
+ 
+@@ -771,7 +783,9 @@ Follow these steps to populate your Downloads directory:
+    variable for more information.
+ 
+ #. *Populate Your Downloads Directory Without Building:* Use BitBake to
+-   fetch your sources but inhibit the build::
++   fetch your sources but inhibit the build:
++
++   .. code-block:: console
+ 
+       $ bitbake target --runall=fetch
+ 
+@@ -812,7 +826,9 @@ directory:
+    removing the ``${``\ :term:`TMPDIR`\ ``}`` directory or using a new
+    :term:`Build Directory`.
+ 
+-#. *Build Your Target:* Use BitBake to build your target::
++#. *Build Your Target:* Use BitBake to build your target:
++
++   .. code-block:: console
+ 
+       $ bitbake target
+ 
+diff --git a/documentation/dev-manual/creating-fragments.rst b/documentation/dev-manual/creating-fragments.rst
+index cd87341e9a51..a221ad9e77e4 100644
+--- a/documentation/dev-manual/creating-fragments.rst
++++ b/documentation/dev-manual/creating-fragments.rst
+@@ -33,7 +33,9 @@ directive>` directive in :oe_git:`bitbake.conf </openembedded-core/tree/meta/con
+ 
+ You can create one or more :term:`configuration fragment` files in your
+ :term:`layer` in this directory. Let's take the following example, where
+-``custom-fragment.conf`` is our custom fragment file::
++``custom-fragment.conf`` is our custom fragment file:
++
++.. code-block:: text
+ 
+    meta-custom
+    ├── conf
+@@ -84,7 +86,9 @@ threads :term:`BitBake` will use with the :term:`BB_NUMBER_THREADS` and
+ For now, our fragment exists and is listed by the
+ :ref:`ref-bitbake-config-build-list-fragments` command, but is not enabled. To
+ enable this fragment, use the :ref:`ref-bitbake-config-build-enable-fragment`
 -command::
 +command:
 +
 +.. code-block:: console
  
-    $ devtool check-upgrade-status -h
+    $ bitbake-config-build enable-fragment meta-custom/custom-fragment
+ 
+@@ -95,7 +99,9 @@ command::
+    the ``conf/layer.conf`` file of your layer.
+ 
+ Standard Configuration fragments can be organized in a more complex way. For
+-example, it's possible to create sub-directories to organize your fragments::
++example, it's possible to create sub-directories to organize your fragments:
++
++.. code-block:: text
+ 
+    meta-custom
+    ├── conf
+@@ -141,6 +147,8 @@ configuration file:
+    the retained solution to create new built-in fragments.
+ 
+ You can then use the :ref:`ref-bitbake-config-build-enable-fragment` command to
+-set a value to the ``CUSTOM_VARIABLE`` variable::
++set a value to the ``CUSTOM_VARIABLE`` variable:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build enable-fragment custom-builtin-fragment/somevalue
+diff --git a/documentation/dev-manual/custom-template-configuration-directory.rst b/documentation/dev-manual/custom-template-configuration-directory.rst
+index 7febc8c4a267..8a0f9849456e 100644
+--- a/documentation/dev-manual/custom-template-configuration-directory.rst
++++ b/documentation/dev-manual/custom-template-configuration-directory.rst
+@@ -11,7 +11,9 @@ message that is shown when setting up the build. This can be done by
+ creating one or more template configuration directories in your
+ custom distribution layer.
+ 
+-This can be done by using ``bitbake-layers save-build-conf``::
++This can be done by using ``bitbake-layers save-build-conf``:
++
++.. code-block:: console
+ 
+    $ bitbake-layers save-build-conf ../../meta-alex/ test-1
     NOTE: Starting bitbake server...
-@@ -374,7 +392,9 @@ command::
- Unless you provide a specific recipe name on the command line, the
- command checks all recipes in all configured layers.
+@@ -25,7 +27,9 @@ replaces site-specific paths in :ref:`structure-build-conf-bblayers.conf` with `
+ the config files into a specified layer under a specified template name.
  
--Here is a partial example table that reports on all the recipes::
-+Here is a partial example table that reports on all the recipes:
-+
-+.. code-block:: console
- 
-    $ devtool check-upgrade-status
-    ...
-@@ -456,7 +476,9 @@ files have been modified, the command preserves the modified files in a
- separate "attic" subdirectory under the workspace layer.
- 
- Here is an example that resets the workspace directory that contains the
--``mtr`` recipe::
-+``mtr`` recipe:
-+
-+.. code-block:: console
- 
-    $ devtool reset mtr
-    NOTE: Cleaning sysroot for recipe mtr...
-@@ -472,7 +494,9 @@ specified recipe in the specified layer and remove it from your workspace.
- 
- This is roughly equivalent to the ``devtool update-recipe`` command followed by
- the ``devtool reset`` command. The changes must have been committed to the git
--repository created by ``devtool``. Here is an example::
-+repository created by ``devtool``. Here is an example:
-+
-+.. code-block:: console
- 
-   $ devtool finish <recipe> <path/to/custom/layer>
- 
-@@ -488,7 +512,9 @@ Use the ``devtool build`` command to build your recipe. The
- When you use the ``devtool build`` command, you must supply the root
- name of the recipe (i.e. do not provide versions, paths, or extensions).
- You can use either the ``-s`` or the ``--disable-parallel-make`` options to
--disable parallel makes during the build. Here is an example::
-+disable parallel makes during the build. Here is an example:
-+
-+.. code-block:: console
- 
-    $ devtool build recipe
- 
-@@ -504,7 +530,9 @@ device for testing. For proper integration into a final image, you need
- to edit your custom image recipe appropriately.
- 
- When you use the ``devtool build-image`` command, you must supply the
--name of the image. This command has no command line options::
-+name of the image. This command has no command line options:
-+
-+.. code-block:: console
- 
-    $ devtool build-image image
- 
-@@ -514,7 +542,9 @@ Deploying Your Software on the Target Machine
- =============================================
- 
- Use the ``devtool deploy-target`` command to deploy the recipe's build
--output to the live target machine::
-+output to the live target machine:
-+
-+.. code-block:: console
- 
-    $ devtool deploy-target recipe target
- 
-@@ -585,7 +615,9 @@ Use the ``devtool undeploy-target`` command to remove deployed build
- output from the target machine. For the ``devtool undeploy-target``
- command to work, you must have previously used the
- ":ref:`devtool deploy-target <ref-manual/devtool-reference:deploying your software on the target machine>`"
--command::
-+command:
-+
-+.. code-block:: console
- 
-    $ devtool undeploy-target recipe target
- 
-@@ -604,13 +636,17 @@ new workspace layer, it is populated with the ``README`` file and the
- ``conf`` directory only.
- 
- The following example creates a new workspace layer in your current
--working and by default names the workspace layer "workspace"::
-+working and by default names the workspace layer "workspace":
-+
-+.. code-block:: console
- 
-    $ devtool create-workspace
- 
- You can create a workspace layer anywhere by supplying a pathname with
- the command. The following command creates a new workspace layer named
--"new-workspace"::
-+"new-workspace":
-+
-+.. code-block:: console
- 
-    $ devtool create-workspace /home/user/new-workspace
- 
-@@ -623,13 +659,17 @@ Use the ``devtool status`` command to list the recipes currently in your
- workspace. Information includes the paths to their respective external
- source trees.
- 
--The ``devtool status`` command has no command-line options::
-+The ``devtool status`` command has no command-line options:
-+
-+.. code-block:: console
- 
-    $ devtool status
- 
- Here is sample output after using
- :ref:`devtool add <ref-manual/devtool-reference:adding a new recipe to the workspace layer>`
--to create and add the ``mtr_0.86.bb`` recipe to the ``workspace`` directory::
-+to create and add the ``mtr_0.86.bb`` recipe to the ``workspace`` directory:
-+
-+.. code-block:: console
- 
-    $ devtool status
-    mtr:/home/user/bitbake-builds/build/workspace/sources/mtr (/home/user/bitbake-builds/build/workspace/recipes/mtr/mtr_0.86.bb)
-diff --git a/documentation/ref-manual/faq.rst b/documentation/ref-manual/faq.rst
-index 7dec928827d5..e9b47e26efb2 100644
---- a/documentation/ref-manual/faq.rst
-+++ b/documentation/ref-manual/faq.rst
-@@ -237,7 +237,9 @@ file.
- 
- Here is the applicable code for setting various proxy types in the
- ``.wgetrc`` file. By default, these settings are disabled with comments.
--To use them, remove the comments::
-+To use them, remove the comments:
-+
-+.. code-block:: text
- 
-    # You can set the default proxies for Wget to use for http, https, and ftp.
-    # They will override the value in the environment.
-@@ -312,7 +314,9 @@ Why does the build fail with ``iconv.h`` problems?
- 
- When you try to build a native recipe, you may get an error message that
- indicates that GNU ``libiconv`` is not in use but ``iconv.h`` has been
--included from ``libiconv``::
-+included from ``libiconv``:
-+
-+.. code-block:: text
- 
-    #error GNU libiconv not in use but included iconv.h is from libiconv
- 
-@@ -514,7 +518,9 @@ directly to the build machine's root file system. Consequently, the build
- system uses paths within the Build Directory for ``DESTDIR``, ``bindir``
- and related variables. To better understand this, consider the following
- two paths (artificially broken across lines for readability) where the
--first is relatively normal and the second is not::
-+first is relatively normal and the second is not:
-+
-+.. code-block:: text
- 
-    /home/user/poky-bootchart2/build/tmp/work/i586-poky-linux/zlib/
-       1.2.8-r0/sysroot-destdir/usr/bin
-@@ -578,7 +584,9 @@ How do I disable the cursor on my touchscreen device?
- You need to create a form factor file as described in the
- ":ref:`bsp-manual/bsp:miscellaneous bsp-specific recipe files`" section in
- the Yocto Project Board Support Packages (BSP) Developer's Guide. Set
--the ``HAVE_TOUCHSCREEN`` variable equal to one as follows::
-+the ``HAVE_TOUCHSCREEN`` variable equal to one as follows:
+ To use those saved templates as a starting point for a build, users should point
+-to one of them with :term:`TEMPLATECONF` environment variable::
++to one of them with :term:`TEMPLATECONF` environment variable:
 +
 +.. code-block:: shell
  
-    HAVE_TOUCHSCREEN=1
+    TEMPLATECONF=/srv/bitbake-builds/layers/meta-alex/conf/templates/test-1 . /srv/bitbake-builds/layers/openembedded-core/oe-init-build-env build-try-test-1
  
-@@ -592,7 +600,9 @@ to add a BSP-specific netbase that includes an interfaces file. See the
- the Yocto Project Board Support Packages (BSP) Developer's Guide for
- information on creating these types of miscellaneous recipe files.
+@@ -37,7 +41,9 @@ configuration information that ultimately ends up in the
+ If :term:`TEMPLATECONF` is not set, the default value is obtained
+ from ``.templateconf`` file that is read from the same directory as
+ ``oe-init-build-env`` script. For the Poky reference distribution this
+-would be::
++would be:
++
++.. code-block:: shell
  
--For example, add the following files to your layer::
-+For example, add the following files to your layer:
+    TEMPLATECONF=${TEMPLATECONF:-meta/conf/templates/default}
+ 
+diff --git a/documentation/dev-manual/debugging.rst b/documentation/dev-manual/debugging.rst
+index 62e19a6c8a28..02efe66bc3f1 100644
+--- a/documentation/dev-manual/debugging.rst
++++ b/documentation/dev-manual/debugging.rst
+@@ -114,12 +114,16 @@ variables>` did not work out as expected.
+ BitBake's ``bitbake-getvar`` command is used to display variable values after
+ parsing. The following command displays the variable value for :term:`OVERRIDES`
+ after the configuration files (i.e. ``local.conf``, :ref:`structure-build-conf-bblayers.conf`,
+-``bitbake.conf`` and so forth) have been parsed::
++``bitbake.conf`` and so forth) have been parsed:
++
++.. code-block:: console
+ 
+    $ bitbake-getvar OVERRIDES
+ 
+ The following command displays the value of :term:`PV` after a specific recipe
+-has been parsed::
++has been parsed:
++
++.. code-block:: console
+ 
+    $ bitbake-getvar -r recipename PV
+ 
+@@ -142,11 +146,15 @@ includes variable flags (varflags) set on the variable. The output can be very
+ helpful during debugging.
+ 
+ Variables that are exported to the environment are preceded by
+-``export`` in the output of ``bitbake-getvar``. See the following example::
++``export`` in the output of ``bitbake-getvar``. See the following example:
 +
 +.. code-block:: text
  
-    meta-MACHINE/recipes-bsp/netbase/netbase/MACHINE/interfaces
-    meta-MACHINE/recipes-bsp/netbase/netbase_5.0.bbappend
-diff --git a/documentation/ref-manual/features.rst b/documentation/ref-manual/features.rst
-index 89143344a841..e26062df3742 100644
---- a/documentation/ref-manual/features.rst
-+++ b/documentation/ref-manual/features.rst
-@@ -26,7 +26,9 @@ One method you can use to determine which recipes are checking to see if
- a particular feature is contained or not is to ``grep`` through the
- :term:`Metadata` for the feature. Here is an example that
- discovers the recipes whose build is potentially changed based on a
--given feature::
-+given feature:
+    export CC="i586-poky-linux-gcc -m32 -march=i586 --sysroot=/home/user/poky/build/tmp/sysroots/qemux86"
+ 
+-Shell functions and tasks can also be inspected with the same mechanism::
++Shell functions and tasks can also be inspected with the same mechanism:
 +
 +.. code-block:: console
  
-    $ cd openembedded-core
-    $ git grep 'contains.*MACHINE_FEATURES.*feature'
-diff --git a/documentation/ref-manual/fragments.rst b/documentation/ref-manual/fragments.rst
-index c5640b826eae..5be08a5cdfb0 100644
---- a/documentation/ref-manual/fragments.rst
-+++ b/documentation/ref-manual/fragments.rst
-@@ -70,25 +70,33 @@ From the list obtained with the :ref:`ref-bitbake-config-build-list-fragments`
- command, you can determine which fragments can be enabled for your build.
+    $ bitbake-getvar -r recipename do_install
  
- For example, the following command would enable the
--:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment::
-+:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment:
-+
-+.. code-block:: console
- 
-    $ bitbake-config-build enable-fragment core/yocto/sstate-mirror-cdn
- 
- .. note::
- 
--   Multiple fragments can be enabled at once with the same command::
-+   Multiple fragments can be enabled at once with the same command:
+@@ -208,7 +216,9 @@ Here are a few of the available ``oe-pkgdata-util`` subcommands.
+ -  ``oe-pkgdata-util find-path path ...``: Lists the names of
+    the packages that contain the given paths. For example, the following
+    tells us that ``/usr/share/man/man1/make.1`` is contained in the
+-   ``make-doc`` package::
++   ``make-doc`` package:
 +
 +   .. code-block:: console
  
-       $ bitbake-config-build enable-fragment <fragment1> <fragment2> ...
+       $ oe-pkgdata-util find-path /usr/share/man/man1/make.1
+       make-doc: /usr/share/man/man1/make.1
+@@ -217,7 +227,9 @@ Here are a few of the available ``oe-pkgdata-util`` subcommands.
+    of the recipes that produce the given packages.
  
- :term:`Built-in fragments <Built-in Fragment>` are enabled the same way, and
- their values are defined from the command-line directly. For example, the
- following command sets the ``qemuarm64`` :term:`MACHINE` through the
--:ref:`ref-fragments-builtin-core-machine` fragment::
-+:ref:`ref-fragments-builtin-core-machine` fragment:
+ For more information on the ``oe-pkgdata-util`` command, use the help
+-facility::
++facility:
 +
 +.. code-block:: console
  
-    $ bitbake-config-build enable-fragment machine/qemuarm64
+    $ oe-pkgdata-util --help
+    $ oe-pkgdata-util subcommand --help
+@@ -230,7 +242,9 @@ before the one you have specified. Dependency information can help you
+ understand why a recipe is built.
  
- This fragment can be overridden from the command-line by setting it to another
--value, for example::
-+value, for example:
+ To generate dependency information for a recipe, run the following
+-command::
++command:
 +
 +.. code-block:: console
  
-    $ bitbake-config-build enable-fragment machine/qemux86-64
+    $ bitbake -g recipename
  
-@@ -116,18 +124,24 @@ command. The list of enabled fragments can be obtained with
- :ref:`ref-bitbake-config-build-list-fragments`.
+@@ -259,7 +273,9 @@ format and can be converted to images (e.g. using the ``dot`` tool from
+       provide useful information.
  
- For example, the following command disables the
--:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment::
-+:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment:
+       As an example, the ``task-depends.dot`` file contains lines such
+-      as the following::
++      as the following:
++
++      .. code-block:: text
+ 
+          "libxslt.do_configure" -> "libxml2.do_populate_sysroot"
+ 
+@@ -276,11 +292,15 @@ format and can be converted to images (e.g. using the ``dot`` tool from
+       displays paths between graph nodes.
+ 
+ You can use a different method to view dependency information by using
+-either::
++either:
 +
 +.. code-block:: console
  
-    $ bitbake-config-build disable-fragment core/yocto/sstate-mirror-cdn
+    $ bitbake -g -u taskexp recipename
  
- Likewise, :term:`Built-in Fragments <Built-in Fragment>` are disabled the
--same way. For example, this would disable the ``machine/qemuarm64`` fragment::
-+same way. For example, this would disable the ``machine/qemuarm64`` fragment:
+-or::
++or:
 +
 +.. code-block:: console
  
-    $ bitbake-config-build disable-fragment machine/qemuarm64
+    $ bitbake -g -u taskexp_ncurses recipename
  
- .. note::
+@@ -305,7 +325,9 @@ If you are unsure whether a variable dependency is being picked up
+ automatically for a given task, you can list the variable dependencies
+ BitBake has determined by doing the following:
  
--   Multiple fragments can be disabled at once with the same command::
-+   Multiple fragments can be disabled at once with the same command:
+-#. Build the recipe containing the task::
++#. Build the recipe containing the task:
 +
 +   .. code-block:: console
  
-       $ bitbake-config-build disable-fragment <fragment1> <fragment2>
+    $ bitbake recipename
  
-@@ -140,7 +154,9 @@ The :ref:`ref-bitbake-config-build-disable-all-fragments` command disables all o
- currently enabled fragments.  The list of enabled fragments can be obtained with
- :ref:`ref-bitbake-config-build-list-fragments`.
- 
--This command is run without arguments::
-+This command is run without arguments:
+@@ -316,7 +338,9 @@ BitBake has determined by doing the following:
+    checksum for the task. As an example, for the
+    :ref:`ref-tasks-fetch` task of the
+    ``db`` recipe, the ``sigdata`` file might be found in the following
+-   location::
++   location:
 +
-+.. code-block:: console
++   .. code-block:: text
  
-    $ bitbake-config-build disable-all-fragments
+       ${BUILDDIR}/tmp/stamps/i586-poky-linux/db/6.0.30-r1.do_fetch.sigdata.7c048c18222b16ff0bcee2000ef648b1
  
-diff --git a/documentation/ref-manual/images.rst b/documentation/ref-manual/images.rst
-index 8b287505c8f3..72fbdd61b9c8 100644
---- a/documentation/ref-manual/images.rst
-+++ b/documentation/ref-manual/images.rst
-@@ -28,7 +28,9 @@ image you want.
-        INCOMPATIBLE_LICENSE:pn-your-image-name = "GPL-3.0* LGPL-3.0*"
+@@ -328,14 +352,18 @@ BitBake has determined by doing the following:
+    same information as ``sigdata`` files.
  
- From within the :term:`OpenEmbedded-Core (OE-Core)` Git repository, you can use the following
--command to display the list of directories that contain image recipe files::
-+command to display the list of directories that contain image recipe files:
+ #. Run ``bitbake-dumpsig`` on the ``sigdata`` or ``siginfo`` file. Here
+-   is an example::
++   is an example:
 +
-+.. code-block:: console
++   .. code-block:: console
  
-    $ ls meta*/recipes*/images/*.bb
+       $ bitbake-dumpsig ${BUILDDIR}/tmp/stamps/i586-poky-linux/db/6.0.30-r1.do_fetch.sigdata.7c048c18222b16ff0bcee2000ef648b1
  
-diff --git a/documentation/ref-manual/qa-checks.rst b/documentation/ref-manual/qa-checks.rst
-index 14e3632ce6b8..586eda09c791 100644
---- a/documentation/ref-manual/qa-checks.rst
-+++ b/documentation/ref-manual/qa-checks.rst
-@@ -354,7 +354,9 @@ see the section describing the
- 
- The ``/usr/share/info/dir`` should not be packaged. Add the following
- line to your :ref:`ref-tasks-install` task or to your
--``do_install:append`` within the recipe as follows::
-+``do_install:append`` within the recipe as follows:
+    In the output of the above command, you will find a line like the
+    following, which lists all the (inferred) variable dependencies for
+    the task. This list also includes indirect dependencies from
+-   variables depending on other variables, recursively::
++   variables depending on other variables, recursively:
 +
-+.. code-block:: text
++   .. code-block:: text
  
-    rm ${D}${infodir}/dir
+       Task dependencies: ['PV', 'SRCREV', 'SRC_URI', 'SRC_URI[sha256sum]', 'base_do_fetch']
  
-@@ -530,7 +532,9 @@ This check looks for evidence of "fuzz" when applying patches within the :ref:`r
- task. Patch fuzz is a situation when the ``patch`` tool ignores some of the context
- lines in order to apply the patch. Consider this example:
+@@ -360,7 +388,9 @@ call ``bitbake-diffsigs`` with just one file, the command behaves like
  
--Patch to be applied::
-+Patch to be applied:
-+
-+.. code-block:: diff
- 
-    --- filename
-    +++ filename
-@@ -542,7 +546,9 @@ Patch to be applied::
-     context line 5
-     context line 6
- 
--Original source code::
-+Original source code:
+ You can also use BitBake to dump out the signature construction
+ information without executing tasks by using either of the following
+-BitBake command-line options::
++BitBake command-line options:
 +
 +.. code-block:: text
  
-    different context line 1
-    different context line 2
-@@ -551,7 +557,9 @@ Original source code::
-    different context line 5
-    different context line 6
+    --dump-signatures=SIGNATURE_HANDLER
+    -S SIGNATURE_HANDLER
+@@ -451,7 +481,9 @@ behavior in most cases is: :ref:`ref-tasks-fetch`, :ref:`ref-tasks-unpack`, :ref
+ :ref:`ref-tasks-build` and any tasks on which it depends build first. Some tasks,
+ such as :ref:`ref-tasks-devshell`, are not part of the default build chain. If you
+ wish to run a task that is not part of the default build chain, you can
+-use the ``-c`` option in BitBake. Here is an example::
++use the ``-c`` option in BitBake. Here is an example:
++
++.. code-block:: console
  
--Outcome (after applying patch with fuzz)::
-+Outcome (after applying patch with fuzz):
+    $ bitbake matchbox-desktop -c devshell
+ 
+@@ -476,7 +508,9 @@ out), then you can use the ``-f`` option.
+    [\ :ref:`nostamp <bitbake-user-manual/bitbake-user-manual-metadata:variable flags>`\ ]
+    variable flag is already set for the task.
+ 
+-The following example shows one way you can use the ``-f`` option::
++The following example shows one way you can use the ``-f`` option:
++
++.. code-block:: console
+ 
+    $ bitbake matchbox-desktop
+              .
+@@ -505,7 +539,9 @@ Using this option invalidates the given task and then runs the
+ :ref:`ref-tasks-build` task, which is
+ the default task if no task is given, and the tasks on which it depends.
+ You could replace the final two commands in the previous example with
+-the following single command::
++the following single command:
++
++.. code-block:: console
+ 
+    $ bitbake matchbox-desktop -C compile
+ 
+@@ -529,14 +565,18 @@ task dependency mechanisms.
+    and build output might not be in the clean state they would be in for
+    a "normal" build, depending on what actions you took. To get rid of
+    such warnings, you can remove the work directory and rebuild the
+-   recipe, as follows::
++   recipe, as follows:
++
++   .. code-block:: console
+ 
+       $ bitbake matchbox-desktop -c clean
+       $ bitbake matchbox-desktop
+ 
+ 
+ You can view a list of tasks in a given package by running the
+-:ref:`ref-tasks-listtasks` task as follows::
++:ref:`ref-tasks-listtasks` task as follows:
++
++.. code-block:: console
+ 
+    $ bitbake matchbox-desktop -c listtasks
+ 
+@@ -560,7 +600,9 @@ Building with No Dependencies
+ =============================
+ 
+ To build a specific recipe (``.bb`` file), you can use the following
+-command form::
++command form:
++
++.. code-block:: console
+ 
+    $ bitbake -b somepath/somerecipe.bb
+ 
+@@ -789,18 +831,24 @@ build, set the
+ :term:`PARALLEL_MAKE` variable
+ in your :ref:`structure-build-conf-local.conf` file to a high number (e.g. "-j 20"). Using a
+ high value for :term:`PARALLEL_MAKE` increases the chances of the race
+-condition showing up::
++condition showing up:
++
++.. code-block:: console
+ 
+    $ bitbake neard
+ 
+-Once the local build for "neard" completes, start a ``devshell`` build::
++Once the local build for "neard" completes, start a ``devshell`` build:
++
++.. code-block:: console
+ 
+    $ bitbake neard -c devshell
+ 
+ For information on how to use a ``devshell``, see the
+ ":ref:`dev-manual/development-shell:using a development shell`" section.
+ 
+-In the ``devshell``, do the following::
++In the ``devshell``, do the following:
++
++.. code-block:: console
+ 
+    $ make clean
+    $ make tools/snep-send.o
+@@ -808,7 +856,9 @@ In the ``devshell``, do the following::
+ The ``devshell`` commands cause the failure to clearly
+ be visible. In this case, there is a missing dependency for the ``neard``
+ Makefile target. Here is some abbreviated, sample output with the
+-missing dependency clearly visible at the end::
++missing dependency clearly visible at the end:
 +
 +.. code-block:: text
  
-    different context line 1
-    different context line 2
-@@ -571,14 +579,18 @@ patched file to still compile without errors.
- *How to eliminate patch fuzz warnings*
+    i586-poky-linux-gcc  -m32 -march=i586 --sysroot=<path/to/sysroot>
+       .
+@@ -828,7 +878,9 @@ Creating a Patch for the Fix
  
- Use the ``devtool`` command as explained by the warning. First, unpack the
--source into devtool workspace::
-+source into devtool workspace:
+ Because there is a missing dependency for the Makefile target, you need
+ to patch the ``Makefile.am`` file, which is generated from
+-``Makefile.in``. You can use Quilt to create the patch::
++``Makefile.in``. You can use Quilt to create the patch:
 +
 +.. code-block:: console
  
-    $ devtool modify <recipe>
+    $ quilt new parallelmake.patch
+    Patch patches/parallelmake.patch is now on top
+@@ -840,19 +892,25 @@ For more information on using Quilt, see the
  
- This will apply all of the patches, and create new commits out of them in
- the workspace --- with the patch context updated.
+ At this point you need to make the edits to ``Makefile.am`` to add the
+ missing dependency. For our example, you have to add the following line
+-to the file::
++to the file:
++
++.. code-block:: text
  
--Then, replace the patches in the recipe layer::
-+Then, replace the patches in the recipe layer:
+    tools/snep-send.$(OBJEXT): include/near/dbus.h
+ 
+ Once you have edited the file, use the ``refresh`` command to create the
+-patch::
++patch:
 +
 +.. code-block:: console
  
-    $ devtool finish --force-patch-refresh <recipe> <layer_path>
+    $ quilt refresh
+    Refreshed patch patches/parallelmake.patch
  
-diff --git a/documentation/ref-manual/structure.rst b/documentation/ref-manual/structure.rst
-index 676d274c9af3..b8266b228503 100644
---- a/documentation/ref-manual/structure.rst
-+++ b/documentation/ref-manual/structure.rst
-@@ -156,7 +156,9 @@ When you run this script, your Yocto Project environment is set up, a
- :term:`Build Directory` is created, your working directory becomes the
- :term:`Build Directory`, and you are presented with some simple
- suggestions as to what to do next, including a list of some possible
--targets to build. Here is an example::
-+targets to build. Here is an example:
+ Once the patch file is created, you need to add it back to the originating
+ recipe folder. Here is an example assuming :term:`OpenEmbedded-Core (OE-Core)`
+-is named ``openembedded-core``::
++is named ``openembedded-core``:
++
++.. code-block:: console
+ 
+    $ cp patches/parallelmake.patch openembedded-core/meta/recipes-connectivity/neard/neard
+ 
+@@ -869,7 +927,9 @@ is what the edited :term:`SRC_URI` statement would look like::
+              "
+ 
+ With the patch complete and moved to the correct folder and the
+-:term:`SRC_URI` statement updated, you can exit the ``devshell``::
++:term:`SRC_URI` statement updated, you can exit the ``devshell``:
++
++.. code-block:: console
+ 
+    $ exit
+ 
+@@ -877,14 +937,18 @@ Testing the Build
+ -----------------
+ 
+ With everything in place, you can get back to trying the build again
+-locally::
++locally:
++
++.. code-block:: console
+ 
+    $ bitbake neard
+ 
+ This build should succeed.
+ 
+ Now you can open up a ``devshell`` again and repeat the clean and make
+-operations as follows::
++operations as follows:
++
++.. code-block:: console
+ 
+    $ bitbake neard -c devshell
+    $ make clean
+@@ -949,18 +1013,24 @@ To run a ``debuginfod`` server, you need to do the following:
+    This distro feature enables the server and client library in ``elfutils``,
+    and enables ``debuginfod`` support in clients (at the moment, ``gdb`` and ``binutils``).
+ 
+--  Run the following commands to launch the ``debuginfod`` server on the host::
++-  Run the following commands to launch the ``debuginfod`` server on the host:
++
++   .. code-block:: console
+ 
+       $ oe-debuginfod
+ 
+ -  To use ``debuginfod`` on the target, you need to know the ip:port where
+    ``debuginfod`` is listening on the host (port defaults to 8002), and export
+-   that into the shell environment, for example in ``qemu``::
++   that into the shell environment, for example in ``qemu``:
++
++   .. code-block:: console
+ 
+       root@qemux86-64:~# export DEBUGINFOD_URLS="http://192.168.7.1:8002/"
+ 
+ -  Then debug info fetching should simply work when running the target ``gdb``,
+-   ``readelf`` or ``objdump``, for example::
++   ``readelf`` or ``objdump``, for example:
++
++   .. code-block:: console
+ 
+       root@qemux86-64:~# gdb /bin/cat
+       ...
+@@ -968,7 +1038,9 @@ To run a ``debuginfod`` server, you need to do the following:
+       Downloading separate debug info for /bin/cat...
+       Reading symbols from /home/root/.cache/debuginfod_client/923dc4780cfbc545850c616bffa884b6b5eaf322/debuginfo...
+ 
+--  It's also possible to use ``debuginfod-find`` to just query the server::
++-  It's also possible to use ``debuginfod-find`` to just query the server:
++
++   .. code-block:: console
+ 
+       root@qemux86-64:~# debuginfod-find debuginfo /bin/ls
+       /home/root/.cache/debuginfod_client/356edc585f7f82d46f94fcb87a86a3fe2d2e60bd/debuginfo
+@@ -1038,25 +1110,33 @@ debugger.
+ #. *Build the environment:*
+ 
+    Use the following command to construct the image and the companion
+-   Debug Filesystem::
++   Debug Filesystem:
++
++   .. code-block:: console
+ 
+       $ bitbake image
+ 
+    Build the cross GDB component and
+    make it available for debugging. Build the SDK that matches the
+    image. Building the SDK is best for a production build that can be
+-   used later for debugging, especially during long term maintenance::
++   used later for debugging, especially during long term maintenance:
++
++   .. code-block:: console
+ 
+       $ bitbake -c populate_sdk image
+ 
+    Alternatively, you can build the minimal toolchain components that
+    match the target. Doing so creates a smaller than typical SDK and
+    only contains a minimal set of components with which to build simple
+-   test applications, as well as run the debugger::
++   test applications, as well as run the debugger:
++
++   .. code-block:: console
+ 
+       $ bitbake meta-toolchain
+ 
+-   A final method is to build Gdb itself within the build system::
++   A final method is to build Gdb itself within the build system:
++
++   .. code-block:: console
+ 
+       $ bitbake gdb-cross-<architecture>
+ 
+@@ -1073,7 +1153,9 @@ debugger.
+ 
+ #. *Set up the* ``debugfs``\ *:*
+ 
+-   Run the following commands to set up the ``debugfs``::
++   Run the following commands to set up the ``debugfs``:
++
++   .. code-block:: console
+ 
+       $ mkdir debugfs
+       $ cd debugfs
+@@ -1112,7 +1194,9 @@ debugger.
+    Documentation <https://www.gnu.org/software/gdb/documentation/>`__.
+ 
+    After running gdbserver on the target, you need to run Gdb on the
+-   host and configure it and connect to the target. Use these commands::
++   host and configure it and connect to the target. Use these commands:
++
++   .. code-block:: console
+ 
+       $ cd <debugfs-directory>
+       $ <arch>-gdb
+@@ -1143,7 +1227,9 @@ debugger.
+    If the binary is processed through the debug splitting in
+    OpenEmbedded, you should also copy the debug items (i.e. ``.debug``
+    contents and corresponding ``/usr/src/debug`` files) from the work
+-   directory. Here is an example::
++   directory. Here is an example:
++
++   .. code-block:: console
+ 
+       $ bitbake bash
+       $ bitbake -c devshell bash
+@@ -1254,7 +1340,9 @@ Here are some other tips that you might find useful:
+                "$@"
+       }
+ 
+-   Here are some usage examples::
++   Here are some usage examples:
++
++   .. code-block:: console
+ 
+       $ g FOO # Search recursively for "FOO"
+       $ g -i foo # Search recursively for "foo", ignoring case
+diff --git a/documentation/dev-manual/development-shell.rst b/documentation/dev-manual/development-shell.rst
+index be26bcffc7ba..373223dd2b5d 100644
+--- a/documentation/dev-manual/development-shell.rst
++++ b/documentation/dev-manual/development-shell.rst
+@@ -17,7 +17,9 @@ this way can be helpful when debugging a build or preparing software to
+ be used with the OpenEmbedded build system.
+ 
+ Here is an example that uses ``devshell`` on a target named
+-``matchbox-desktop``::
++``matchbox-desktop``:
++
++.. code-block:: console
+ 
+   $ bitbake matchbox-desktop -c devshell
+ 
+@@ -46,7 +48,9 @@ corresponding ``run.*`` script in the
+ directory (e.g., ``run.do_configure.``\ `pid`). If a task's script does
+ not exist, which would be the case if the task was skipped by way of the
+ sstate cache, you can create the task by first running it outside of the
+-``devshell``::
++``devshell``:
++
++.. code-block:: console
+ 
+    $ bitbake -c task
+ 
+diff --git a/documentation/dev-manual/devtool.rst b/documentation/dev-manual/devtool.rst
+index 3abec4a41aaa..210f2c396771 100644
+--- a/documentation/dev-manual/devtool.rst
++++ b/documentation/dev-manual/devtool.rst
+@@ -50,7 +50,9 @@ command:
+       to be extracted. In this situation, the source code is extracted
+       to the default workspace --- you do not want the files in some
+       specific location outside of the workspace. Thus, everything you
+-      need will be located in the workspace::
++      need will be located in the workspace:
++
++      .. code-block:: console
+ 
+          $ devtool add recipe fetchuri
+ 
+@@ -65,7 +67,9 @@ command:
+       ``devtool`` workspace.
+ 
+       The following command provides a new recipe name and identifies
+-      the existing source tree location::
++      the existing source tree location:
++
++      .. code-block:: console
+ 
+          $ devtool add recipe srctree
+ 
+@@ -93,7 +97,9 @@ command:
+       Furthermore, the first positional argument ``srctree`` in this case
+       identifies where the ``devtool add`` command will locate the
+       extracted code outside of the workspace. You need to specify an
+-      empty directory::
++      empty directory:
++
++      .. code-block:: console
+ 
+          $ devtool add recipe srctree fetchuri
+ 
+@@ -105,7 +111,9 @@ command:
+ 
+ #. *Edit the Recipe*: You can use ``devtool edit-recipe`` to open up the
+    editor as defined by the ``$EDITOR`` environment variable and modify
+-   the file::
++   the file:
++
++   .. code-block:: console
+ 
+       $ devtool edit-recipe recipe
+ 
+@@ -124,14 +132,18 @@ command:
+    depends on what you are going to do with the new code.
+ 
+    If you need to eventually move the build output to the target
+-   hardware, use the following ``devtool`` command::
++   hardware, use the following ``devtool`` command:
++
++   .. code-block:: console
+ 
+       $ devtool build recipe
+ 
+    On the other hand, if you want an image to contain the recipe's
+    packages from the workspace for immediate deployment onto a device
+    (e.g. for testing purposes), you can use the ``devtool build-image``
+-   command::
++   command:
++
++   .. code-block:: console
+ 
+       $ devtool build-image image
+ 
+@@ -149,7 +161,9 @@ command:
+       development machine.
+ 
+    You can deploy your build output to that target hardware by using the
+-   ``devtool deploy-target`` command::
++   ``devtool deploy-target`` command:
++
++   .. code-block:: console
+ 
+       $ devtool deploy-target recipe target
+ 
+@@ -177,7 +191,9 @@ command:
+    creates any patches corresponding to commits in the local Git
+    repository, moves the new recipe to a more permanent layer, and then
+    resets the recipe so that the recipe is built normally rather than
+-   from the workspace::
++   from the workspace:
++
++   .. code-block:: console
+ 
+       $ devtool finish recipe layer
+ 
+@@ -245,7 +261,9 @@ command:
+       The following command tells ``devtool`` the recipe with which to
+       work, uses the "-n" option to indicate source does not need to be
+       extracted, and uses ``srctree`` to point to the previously extracted
+-      source files::
++      source files:
++
++      .. code-block:: console
+ 
+          $ devtool modify -n recipe srctree
+ 
+@@ -271,7 +289,9 @@ command:
+       outside the workspace (i.e. ``meta-``\ layername).
+ 
+       The following command identifies the recipe and, by default,
+-      extracts the source files::
++      extracts the source files:
++
++      .. code-block:: console
+ 
+          $ devtool modify recipe
+ 
+@@ -319,7 +339,9 @@ command:
+       The following command tells ``devtool`` the recipe with which to
+       work and, in this case, identifies a local area for the extracted
+       source files that exists outside of the default ``devtool``
+-      workspace::
++      workspace:
++
++      .. code-block:: console
+ 
+          $ devtool modify recipe srctree
+ 
+@@ -357,14 +379,18 @@ command:
+    depends on what you are going to do with the new code.
+ 
+    If you need to eventually move the build output to the target
+-   hardware, use the following ``devtool`` command::
++   hardware, use the following ``devtool`` command:
++
++   .. code-block:: console
+ 
+       $ devtool build recipe
+ 
+    On the other hand, if you want an image to contain the recipe's
+    packages from the workspace for immediate deployment onto a device
+    (e.g. for testing purposes), you can use the ``devtool build-image``
+-   command::
++   command:
++
++   .. code-block:: console
+ 
+       $ devtool build-image image
+ 
+@@ -382,7 +408,9 @@ command:
+       development machine.
+ 
+    You can deploy your build output to that target hardware by using the
+-   ``devtool deploy-target`` command::
++   ``devtool deploy-target`` command:
++
++   .. code-block:: console
+ 
+       $ devtool deploy-target recipe target
+ 
+@@ -401,7 +429,9 @@ command:
+    repository, updates the recipe to point to them (or creates a
+    ``.bbappend`` file to do so, depending on the specified destination
+    layer), and then resets the recipe so that the recipe is built
+-   normally rather than from the workspace::
++   normally rather than from the workspace:
++
++   .. code-block:: console
+ 
+       $ devtool finish recipe layer
+ 
+@@ -646,7 +676,9 @@ Assuming the BitBake environment is set up correctly and a ``devtool``
+ workspace has been created for the recipe using ``devtool modify my-recipe``
+ (or, for a more useful debug build, ``devtool modify my-recipe --debug-build``),
+ the following command can create the SDK and the configuration for VSCode in
+-the recipe's ``devtool`` workspace::
++the recipe's ``devtool`` workspace:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk my-recipe core-image-minimal --target root@192.168.7.2
+ 
+@@ -657,14 +689,18 @@ see :ref:`dev-manual/devtool:selecting the ide`.
+ The command requires an image recipe (``core-image-minimal`` for this
+ example) that is used to create the SDK.
+ This firmware image should also be installed on the target device.
+-It is possible to pass multiple recipes::
++It is possible to pass multiple recipes:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk my-recipe-1 my-recipe-2 core-image-minimal --target root@192.168.7.2
+ 
+ If only an image recipe is passed, all recipes currently modified in the
+ ``devtool`` workspace (i.e. everything with a
+ ``<workspace>/appends/*.bbappend`` file) are used automatically, so the above
+-is usually equivalent to just::
++is usually equivalent to just:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk core-image-minimal --target root@192.168.7.2
+ 
+@@ -715,7 +751,9 @@ privileges, but is only reachable through forwarded host ports.
+ ``devtool ide-sdk`` supports this
+ setup: it adds the port forwards required by the debug servers to
+ ``QB_SLIRP_OPT`` in the image's ``.bbappend`` file, so that ``runqemu`` reads
+-them from the image's ``.qemuboot.conf`` file::
++them from the image's ``.qemuboot.conf`` file:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk my-recipe core-image-minimal --target root@localhost --port 2222
+    $ runqemu slirp serialstdio snapshot
+@@ -736,7 +774,9 @@ workflow. Passing ``--nfs=rootfs`` (or ``--nfs=rootfs-dbg`` to also include
+ the debug filesystem) extracts the selected root filesystem below
+ ``<workspace>/nfs-exports/<image-recipe>/`` and generates a
+ ``runqemu-rootfs``/``runqemu-rootfs-dbg`` helper script to boot QEMU with
+-that root filesystem mounted over NFS::
++that root filesystem mounted over NFS:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk my-recipe core-image-minimal --nfs=rootfs-dbg --target root@192.168.7.2
+    $ build/workspace/nfs-exports/core-image-minimal/runqemu-rootfs-dbg nographic
+@@ -777,7 +817,9 @@ With ``--nfs``, the deploy scripts generated by ``devtool ide-sdk`` (and
+ thus the deploy tasks of the IDE) copy the build output of the recipe
+ directly into the exported root filesystem on the host instead of using SSH.
+ This works because ``devtool deploy-target`` accepts the absolute path of a
+-local root filesystem directory as target. The same can be done manually, e.g.::
++local root filesystem directory as target. The same can be done manually, e.g.:
++
++.. code-block:: console
+ 
+    $ devtool deploy-target my-recipe \
+          /path/to/build/workspace/nfs-exports/core-image-minimal/rootfs-dbg
+@@ -841,7 +883,9 @@ VSCode:
+    Of course, issuing commands in the terminal works as well.
+ 
+ -  To work on the source code of a recipe another instance of VSCode is
+-   started in the recipe's workspace. Example::
++   started in the recipe's workspace. Example:
++
++   .. code-block:: console
+ 
+       $ code build/workspace/sources/my-recipe
+ 
+@@ -960,7 +1004,9 @@ The ``--ide`` option selects the IDE plugin. If it is omitted, VSCode is
+ configured when the ``code`` executable is found in ``PATH``, and no IDE
+ (``--ide=none``) otherwise. The option can be given multiple times
+ to configure several IDEs in one invocation, and ``--ide=all`` configures
+-every supported IDE::
++every supported IDE:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk my-recipe core-image-minimal --ide=code --ide=none
+    $ devtool ide-sdk my-recipe core-image-minimal --ide=all
+@@ -1092,7 +1138,9 @@ Example
+ 
+ Creating an SDK with shared :term:`Sysroots <Sysroot>` that contains all the
+ dependencies needed to work with ``my-recipe`` is possible with the following
+-example command::
++example command:
++
++.. code-block:: console
+ 
+    $ devtool ide-sdk --mode=shared my-recipe
+ 
+@@ -1101,7 +1149,9 @@ For VSCode the cross-toolchain is exposed as a
+ CMake kits are defined in ``~/.local/share/CMakeTools/cmake-tools-kits.json``.
+ The following example shows how the cross-toolchain can be selected in
+ VSCode. First of all we need a folder containing a CMake project.
+-For this example, let's create a CMake project and start VSCode::
++For this example, let's create a CMake project and start VSCode:
++
++.. code-block:: console
+ 
+    $ mkdir kit-test
+    $ echo "project(foo VERSION 1.0)" > kit-test/CMakeLists.txt
+@@ -1128,7 +1178,9 @@ Modified mode configures the IDE for recipes in ``devtool modify`` state,
+ while shared mode provides a standalone cross-toolchain and shared
+ :term:`Sysroots <Sysroot>` for working on other source code. Repeating the
+ ``--mode`` option runs both workflows in a single invocation, so the image
+-is built only once::
++is built only once:
++
++.. code-block:: console
+ 
+    $ devtool modify my-recipe
+    $ devtool ide-sdk --mode=modified --mode=shared my-recipe other-recipe core-image-minimal
+@@ -1202,7 +1254,9 @@ The following diagram shows the common development flow used with the
+    A common situation is where third-party software has undergone a
+    revision so that it has been upgraded. The recipe you have access to
+    is likely in your own layer. Thus, you need to upgrade the recipe to
+-   use the newer version of the software::
++   use the newer version of the software:
++
++   .. code-block:: console
+ 
+       $ devtool upgrade -V version recipe
+ 
+@@ -1210,7 +1264,9 @@ The following diagram shows the common development flow used with the
+    code into the ``sources`` directory in the
+    :ref:`devtool-the-workspace-layer-structure`.
+    If you want the code extracted to any other location, you need to
+-   provide the ``srctree`` positional argument with the command as follows::
++   provide the ``srctree`` positional argument with the command as follows:
++
++   .. code-block:: console
+ 
+       $ devtool upgrade -V version recipe srctree
+ 
+@@ -1266,14 +1322,18 @@ The following diagram shows the common development flow used with the
+    depends on what you are going to do with the new code.
+ 
+    If you need to eventually move the build output to the target
+-   hardware, use the following ``devtool`` command::
++   hardware, use the following ``devtool`` command:
++
++   .. code-block:: console
+ 
+       $ devtool build recipe
+ 
+    On the other hand, if you want an image to contain the recipe's
+    packages from the workspace for immediate deployment onto a device
+    (e.g. for testing purposes), you can use the ``devtool build-image``
+-   command::
++   command:
++
++   .. code-block:: console
+ 
+       $ devtool build-image image
+ 
+@@ -1291,7 +1351,9 @@ The following diagram shows the common development flow used with the
+       development machine.
+ 
+    You can deploy your build output to that target hardware by using the
+-   ``devtool deploy-target`` command::
++   ``devtool deploy-target`` command:
++
++   .. code-block:: console
+ 
+       $ devtool deploy-target recipe target
+ 
+@@ -1318,7 +1380,9 @@ The following diagram shows the common development flow used with the
+ 
+    If you specify a destination layer that is the same as the original
+    source, then the old version of the recipe and associated files are
+-   removed prior to adding the new version::
++   removed prior to adding the new version:
++
++   .. code-block:: console
+ 
+       $ devtool finish recipe layer
+ 
+@@ -1393,7 +1457,9 @@ name and version, just the name, or just the version as part of the
+ command line.
+ 
+ Sometimes the name or version determined from the source tree might be
+-incorrect. For such a case, you must reset the recipe::
++incorrect. For such a case, you must reset the recipe:
++
++.. code-block:: console
+ 
+    $ devtool reset -n recipename
+ 
+@@ -1554,7 +1620,9 @@ Adding Node.js Modules
+ You can use the ``devtool add`` command two different ways to add
+ Node.js modules: through ``npm`` or from a repository or local source.
+ 
+-Use the following form to add Node.js modules through ``npm``::
++Use the following form to add Node.js modules through ``npm``:
++
++.. code-block:: console
+ 
+    $ devtool add "npm://registry.npmjs.org;name=forever;version=0.15.1"
+ 
+@@ -1575,7 +1643,9 @@ these behaviors ensure the reproducibility and integrity of the build.
+ 
+ As mentioned earlier, you can also add Node.js modules directly from a
+ repository or local source tree. To add modules this way, use
+-``devtool add`` in the following form::
++``devtool add`` in the following form:
++
++.. code-block:: console
+ 
+    $ devtool add https://github.com/diversario/node-ssdp
+ 
+@@ -1738,13 +1808,17 @@ need to restore the original files that existed prior to running the
+ ``devtool deploy-target`` command. Because the ``devtool deploy-target``
+ command backs up any files it overwrites, you can use the
+ ``devtool undeploy-target`` command to restore those files and remove
+-any other files the recipe deployed. Consider the following example::
++any other files the recipe deployed. Consider the following example:
++
++.. code-block:: console
+ 
+    $ devtool undeploy-target lighttpd root@192.168.7.2
+ 
+ If you have deployed
+ multiple applications, you can remove them all using the "-a" option
+-thus restoring the target device to its original state::
++thus restoring the target device to its original state:
++
++.. code-block:: console
+ 
+    $ devtool undeploy-target -a root@192.168.7.2
+ 
+diff --git a/documentation/dev-manual/disk-space.rst b/documentation/dev-manual/disk-space.rst
+index ee02b267081c..b9acc63e0c8b 100644
+--- a/documentation/dev-manual/disk-space.rst
++++ b/documentation/dev-manual/disk-space.rst
+@@ -31,7 +31,9 @@ multiple cache files for a given package, consuming a substantial amount of
+ disk space. However, only the most recent ones are likely to be reused.
+ 
+ The following command is a quick way to purge all the cache files which
+-haven't been used for a least a specified number of days::
++haven't been used for a least a specified number of days:
++
++.. code-block:: console
+ 
+    $ find build/sstate-cache -type f -mtime +$DAYS -delete
+ 
+@@ -47,7 +49,9 @@ architecture, and also to remove files that it considers unreachable by
+ exploring a set of build configurations. However, this command
+ requires a full build environment to be available and doesn't work well
+ covering multiple releases. It won't work either on limited environments
+-such as BSD based NAS::
++such as BSD based NAS:
++
++.. code-block:: console
+ 
+    $ sstate-cache-management.py --remove-duplicated --cache-dir=sstate-cache
+ 
+diff --git a/documentation/dev-manual/efficiently-fetching-sources.rst b/documentation/dev-manual/efficiently-fetching-sources.rst
+index ab72e8dd2ee7..05e5e0799169 100644
+--- a/documentation/dev-manual/efficiently-fetching-sources.rst
++++ b/documentation/dev-manual/efficiently-fetching-sources.rst
+@@ -57,7 +57,9 @@ download directory :ref:`structure-build-downloads`,
+ which is located with :term:`DL_DIR`.
+ 
+ Use the following BitBake command form to fetch all the necessary
+-sources without starting the build::
++sources without starting the build:
++
++.. code-block:: console
+ 
+    $ bitbake target --runall=fetch
+ 
+diff --git a/documentation/dev-manual/error-reporting-tool.rst b/documentation/dev-manual/error-reporting-tool.rst
+index dabade0783af..9eb9272414ff 100644
+--- a/documentation/dev-manual/error-reporting-tool.rst
++++ b/documentation/dev-manual/error-reporting-tool.rst
+@@ -44,7 +44,9 @@ reporting causes the build process to collect the errors and store them
+ in a file as previously described. When the build system encounters an
+ error, it includes a command as part of the console output. You can run
+ the command to send the error file to the server. For example, the
+-following command sends the errors to an upstream server::
++following command sends the errors to an upstream server:
++
++.. code-block:: console
+ 
+    $ send-error-report /home/brandusa/project/poky/build/tmp/log/error-report/error_report_201403141617.txt
+ 
+@@ -52,7 +54,9 @@ In the previous example, the errors are sent to a public database
+ available at https://errors.yoctoproject.org, which is used by the
+ entire community. If you specify a particular server, you can send the
+ errors to a different database. Use the following command for more
+-information on available options::
++information on available options:
++
++.. code-block:: console
+ 
+    $ send-error-report --help
+ 
+diff --git a/documentation/dev-manual/gobject-introspection.rst b/documentation/dev-manual/gobject-introspection.rst
+index 8203f17f0177..ee596bef6f3f 100644
+--- a/documentation/dev-manual/gobject-introspection.rst
++++ b/documentation/dev-manual/gobject-introspection.rst
+@@ -123,7 +123,9 @@ working in an image:
+ 
+ #. Launch a Terminal and then start Python in the terminal.
+ 
+-#. Enter the following in the terminal::
++#. Enter the following in the terminal:
++
++   .. code-block:: text
+ 
+       >>> from gi.repository import GLib
+       >>> GLib.get_host_name()
+diff --git a/documentation/dev-manual/hashequivserver.rst b/documentation/dev-manual/hashequivserver.rst
+index 0a67e79b66bc..b7397e3d8305 100644
+--- a/documentation/dev-manual/hashequivserver.rst
++++ b/documentation/dev-manual/hashequivserver.rst
+@@ -20,7 +20,9 @@ Hash Equivalence Server Setup
+ From this point onwards, the commands displayed below are assumed to be run from
+ the :term:`BitBake` repository, which can be found :oe_git:`here </bitbake>`.
+ 
+-To start a basic Hash Equivalence server, one could simply run::
++To start a basic Hash Equivalence server, one could simply run:
++
++.. code-block:: console
+ 
+    $ ./bin/bitbake-hashserv
+ 
+@@ -124,6 +126,8 @@ With ``hashequiv.json`` containing the following content:
+    }
+ 
+ This will make Hash Equivalence related changes be printed on the console, such
+-as::
++as:
++
++.. code-block:: text
+ 
+    NOTE: Task <recipe.bb>:do_<task> unihash changed to dc0da29c62a2d78d8d853fbb9c173778fe7d6fa4a68c67494b17afffe8ca1894
+diff --git a/documentation/dev-manual/layers.rst b/documentation/dev-manual/layers.rst
+index babf2f023aee..45a6a840d9b1 100644
+--- a/documentation/dev-manual/layers.rst
++++ b/documentation/dev-manual/layers.rst
+@@ -48,13 +48,17 @@ Follow these general steps to create your layer without using tools:
+       $ bitbake-layers create-layer your_layer_name
+ 
+    While not strictly required, prepend the name of the directory with
+-   the string "meta-". For example::
++   the string "meta-". For example:
++
++   .. code-block:: text
+ 
+       meta-mylayer
+       meta-GUI_xyz
+       meta-mymachine
+ 
+-   With rare exceptions, a layer's name follows this form::
++   With rare exceptions, a layer's name follows this form:
++
++   .. code-block:: text
+ 
+       meta-root_name
+ 
+@@ -382,7 +386,9 @@ the COMMON and DISTRO related tests. Furthermore, if your layer is a BSP
+ layer, the layer must pass the COMMON and BSP set of tests.
+ 
+ To execute the script, enter the following commands from your build
+-directory::
++directory:
 +
 +.. code-block:: console
  
     $ source oe-init-build-env
+    $ yocto-check-layer your_layer_directory
+@@ -391,13 +397,17 @@ Be sure to provide the actual directory for your
+ layer as part of the command.
  
-@@ -200,7 +202,9 @@ you provide a :term:`Build Directory` argument when you ``source`` the script,
- you direct the OpenEmbedded build system to create a :term:`Build Directory` of
- your choice. For example, the following command creates a
- :term:`Build Directory` named ``mybuilds/`` that is outside of the
--:term:`Source Directory`::
-+:term:`Source Directory`:
+ You should pass the dependencies of your layer using the ``--dependency``
+-argument::
++argument:
 +
 +.. code-block:: console
  
-    $ source oe-init-build-env ~/mybuilds
+    $ source oe-init-build-env
+    $ yocto-check-layer --dependency <layer1_directory> <layer2_directory> ... -- your_layer_directory
  
-@@ -321,7 +325,9 @@ The source ``local.conf.sample`` file used depends on the
- Because the script variable points to the source of the
- ``local.conf.sample`` file, this implies that you can configure your
- build environment from any layer by setting the variable in the
--top-level build environment setup script as follows::
-+top-level build environment setup script as follows:
-+
-+.. code-block:: shell
- 
-    TEMPLATECONF=your_layer/conf/templates/your_template_name
- 
-@@ -355,7 +361,9 @@ file used depends on the :term:`TEMPLATECONF` script variable, which
- defaults to :oecore_path:`meta/conf/templates/default` . Because the script
- variable points to the source of the ``bblayers.conf.sample`` file, this
- implies that you can base your build from any layer by setting the
--variable in the top-level build environment setup script as follows::
-+variable in the top-level build environment setup script as follows:
-+
-+.. code-block:: shell
- 
-    TEMPLATECONF=your_layer/conf/templates/your_template_name
- 
-@@ -382,7 +390,9 @@ want to access downloaded files (:term:`DL_DIR`).
- This file can be shared for multiple build directories. For example,
- :doc:`bitbake-setup <bitbake:bitbake-user-manual/bitbake-user-manual-environment-setup>`
- makes the :ref:`structure-build-conf-site.conf` file a symbolic link to a common
--:ref:`structure-build-conf-auto.conf` file::
-+:ref:`structure-build-conf-auto.conf` file:
-+
-+.. code-block:: text
- 
-    ├── poky-master-poky-distro_poky-machine_qemux86-64/
-    │   └── build/
-@@ -571,7 +581,9 @@ image again.
- If you do accidentally delete files here, you will need to force them to
- be re-created. In order to do that, you will need to know the target
- that produced them. For example, these commands rebuild and re-create
--the kernel files::
-+the kernel files:
+ For :term:`BSP <Board Support Package (BSP)>` layers, the ``--machines``
+-argument should be passed as part of the command::
++argument should be passed as part of the command:
 +
 +.. code-block:: console
  
-    $ bitbake -c clean virtual/kernel
-    $ bitbake virtual/kernel
-@@ -666,7 +678,9 @@ recipe-specific :term:`WORKDIR` directories. Thus, the
- This directory holds information that BitBake uses for accounting
- purposes to track what tasks have run and when they have run. The
- directory is sub-divided by architecture, package name, and version.
--Here is an example::
-+Here is an example:
+    $ source oe-init-build-env
+    $ yocto-check-layer --machines <machine1> <machine2> ... -- your_layer_directory
+@@ -422,13 +432,17 @@ with one class:
+ -  ``distro``: ``DistroCheckLayer``, in :oe_git:`distro.py
+    </openembedded-core/tree/scripts/lib/checklayer/cases/distro.py>`.
+ 
+-For example, to run all the BSP tests::
++For example, to run all the BSP tests:
 +
-+.. code-block:: text
++.. code-block:: console
  
-       stamps/all-poky-linux/distcc-config/1.0-r0.do_build-2fdd....2do
+    $ source oe-init-build-env
+    $ yocto-check-layer --run-tests bsp --machines <machine1> <machine2> ... -- your_layer_directory
  
-diff --git a/documentation/ref-manual/system-requirements.rst b/documentation/ref-manual/system-requirements.rst
-index 71abdd62fae7..b41b7a9f6c1b 100644
---- a/documentation/ref-manual/system-requirements.rst
-+++ b/documentation/ref-manual/system-requirements.rst
-@@ -478,7 +478,9 @@ The ``install-buildtools`` script is the easiest of the three methods by
- which you can get these tools. It downloads a pre-built :term:`buildtools`
- installer and automatically installs the tools for you:
+ Or to run only the ``test_world`` test listed below as
+-``common.test_world``, and the ``test_machine_signatures`` one::
++``common.test_world``, and the ``test_machine_signatures`` one:
++
++.. code-block:: console
  
--#. Execute the ``install-buildtools`` script. Here is an example::
-+#. Execute the ``install-buildtools`` script. Here is an example:
+    $ source oe-init-build-env
+    $ yocto-check-layer --run-tests common.CommonCheckLayer.test_world \
+@@ -835,7 +849,9 @@ with their paths and priorities and on ``.bbappend`` files and their
+ applicable recipes can help to reveal potential problems.
+ 
+ For help on the BitBake layer management tool, use the following
+-command::
++command:
++
++.. code-block:: console
+ 
+    $ bitbake-layers --help
+ 
+@@ -882,7 +898,9 @@ The following list describes the available commands:
+       variable values, you need to tidy these up yourself. Consider the
+       following example. Here, the ``bitbake-layers`` command adds the
+       line ``#### bbappended ...`` so that you know where the following
+-      lines originate::
++      lines originate:
++
++      .. code-block:: text
+ 
+          ...
+          DESCRIPTION = "A useful utility"
+@@ -896,7 +914,9 @@ The following list describes the available commands:
+          EXTRA_OECONF += "--enable-somethingelse"
+ 
+ 
+-      Ideally, you would tidy up these utilities as follows::
++      Ideally, you would tidy up these utilities as follows:
++
++      .. code-block:: text
+ 
+          ...
+          DESCRIPTION = "Customized utility"
+@@ -933,7 +953,9 @@ Once you create your general layer, you must add it to your
+ makes the OpenEmbedded build system aware of your layer so that it can
+ search it for metadata.
+ 
+-Add your layer by using the ``bitbake-layers add-layer`` command::
++Add your layer by using the ``bitbake-layers add-layer`` command:
++
++.. code-block:: console
+ 
+    $ bitbake-layers add-layer your_layer_name
+ 
+@@ -973,7 +995,9 @@ Once you have a working build with the correct set of layers, it is beneficial
+ to capture the layer setup --- what they are, which repositories they come from
+ and which SCM revisions they're at --- into a configuration file, so that this
+ setup can be easily replicated later, perhaps on a different machine. Here's
+-how to do this::
++how to do this:
++
++.. code-block:: console
+ 
+    $ bitbake-layers create-layers-setup /srv/work/alex/meta-alex/
+    NOTE: Starting bitbake server...
+@@ -992,7 +1016,9 @@ above:
+ #. Clone the bootstrap layer or some other repository to obtain
+    the json config and the setup script that can use it.
+ 
+-#. Run the script directly with no options::
++#. Run the script directly with no options:
 +
 +   .. code-block:: console
  
-       $ cd /path/to/bitbake-builds
-       $ ./layers/openembedded-core/scripts/install-buildtools \
-@@ -493,26 +495,34 @@ installer and automatically installs the tools for you:
-    installation is functional.
+       alex@Zen2:/srv/work/alex/my-build$ meta-alex/setup-layers
+       Note: not checking out source meta-alex, use --force-bootstraplayer-checkout to override.
+diff --git a/documentation/dev-manual/libraries.rst b/documentation/dev-manual/libraries.rst
+index d7b9f0cfc04f..791381a7921e 100644
+--- a/documentation/dev-manual/libraries.rst
++++ b/documentation/dev-manual/libraries.rst
+@@ -135,12 +135,16 @@ on this particular tuning, see
  
-    To avoid the need of ``sudo`` privileges, the ``install-buildtools``
--   script will by default tell the installer to install in::
-+   script will by default tell the installer to install in:
+ The example then includes ``lib32-glib-2.0`` in all the images, which
+ illustrates one method of including a multiple library dependency. You
+-can use a normal image build to include this dependency, for example::
++can use a normal image build to include this dependency, for example:
++
++.. code-block:: console
+ 
+    $ bitbake core-image-sato
+ 
+ You can also build Multilib packages
+-specifically with a command like this::
++specifically with a command like this:
++
++.. code-block:: console
+ 
+    $ bitbake lib32-glib-2.0
+ 
+diff --git a/documentation/dev-manual/limiting-resources.rst b/documentation/dev-manual/limiting-resources.rst
+index 93c20c44c36e..b779fbb835a9 100644
+--- a/documentation/dev-manual/limiting-resources.rst
++++ b/documentation/dev-manual/limiting-resources.rst
+@@ -102,7 +102,9 @@ details.
+ 
+       This script can be stopped by pressing Control + C.
+ 
+-   #.  Then, start a heavy-load build, for example::
++   #.  Then, start a heavy-load build, for example:
++
++       .. code-block:: console
+ 
+           $ bitbake virtual/kernel -c compile -f
+ 
+@@ -140,7 +142,9 @@ details.
+    This variable will limit the number of threads :term:`BitBake` will start
+    by monitoring the current CPU load of the host system. :term:`BitBake` will
+    print the following when the limit set by :term:`BB_LOADFACTOR_MAX` is
+-   reached::
++   reached:
 +
 +   .. code-block:: text
  
-       /path/to/bitbake-builds/buildtools
+       Load average limiting set to True as load average: 0.7188262939453125 - using 37/64 bitbake threads
  
-    If your host development system needs the additional tools provided
-    in the :term:`buildtools-extended` tarball, you can instead execute the
--   ``install-buildtools`` script with the default parameters::
-+   ``install-buildtools`` script with the default parameters:
+diff --git a/documentation/dev-manual/multiconfig.rst b/documentation/dev-manual/multiconfig.rst
+index 58ff95c170f4..f021985eec8a 100644
+--- a/documentation/dev-manual/multiconfig.rst
++++ b/documentation/dev-manual/multiconfig.rst
+@@ -91,11 +91,15 @@ Follow these steps to set up and execute multiple configuration builds:
+       with "".
+ 
+ -  *Launch BitBake*: Use the following BitBake command form to launch
+-   the multiple configuration build::
++   the multiple configuration build:
 +
 +   .. code-block:: console
  
-       $ cd /path/to/bitbake-builds
-       $ ./layers/openembedded-core/scripts/install-buildtools
+       $ bitbake [mc:multiconfigname:]target [[[mc:multiconfigname:]target] ... ]
  
-    Alternatively if your host development system has a broken ``make``
-    version such that you only need a known good version of ``make``,
--   you can use the ``--make-only`` option::
-+   you can use the ``--make-only`` option:
+-   For the example in this section, the following command applies::
++   For the example in this section, the following command applies:
 +
 +   .. code-block:: console
  
-       $ cd /path/to/bitbake-builds
-       $ ./layers/openembedded-core/scripts/install-buildtools --make-only
+       $ bitbake mc:x86:core-image-minimal mc:arm:core-image-sato mc::core-image-base
  
- #. Source the tools environment setup script by using a command like the
--   following::
-+   following:
+@@ -150,7 +154,9 @@ task on which the :ref:`ref-tasks-image` task in the recipe depends is the
+ with the "arm" multiconfig.
+ 
+ Once you set up this dependency, you can build the "x86" multiconfig
+-using a BitBake command as follows::
++using a BitBake command as follows:
++
++.. code-block:: console
+ 
+    $ bitbake mc:x86:core-image-sato
+ 
+@@ -192,7 +198,9 @@ Suggested best practices
+    the deployed item based on :term:`TMPDIR`.
+ 
+    The :ref:`ref-tasks-install` and :ref:`ref-tasks-deploy` tasks should look
+-   like this::
++   like this:
++
++   .. code-block:: text
+ 
+       do_install() {
+           install -m 0644 ${TMPDIR}-<multiconfig>/tmp/deploy/images/<machine>/somefile ${D}/some/path
+@@ -261,7 +269,9 @@ following that the file is named ``my-firmware.elf``.
+ Building the firmware
+ ---------------------
+ 
+-The firmware can be built with BitBake with the following command::
++The firmware can be built with BitBake with the following command:
++
++.. code-block:: console
+ 
+    $ bitbake mc:baremetal-firmware:my-firmware
+ 
+diff --git a/documentation/dev-manual/new-machine.rst b/documentation/dev-manual/new-machine.rst
+index b4d29027be12..4d7c332faad6 100644
+--- a/documentation/dev-manual/new-machine.rst
++++ b/documentation/dev-manual/new-machine.rst
+@@ -104,7 +104,9 @@ contains directories for specific machines such as ``qemuarm`` and
+ defaults, see the ``meta/recipes-bsp/formfactor/files/config`` file
+ found in the same area.
+ 
+-Here is an example for "qemuarm" machine::
++Here is an example for "qemuarm" machine:
++
++.. code-block:: shell
+ 
+    HAVE_TOUCHSCREEN=1
+    HAVE_KEYBOARD=1
+diff --git a/documentation/dev-manual/new-recipe.rst b/documentation/dev-manual/new-recipe.rst
+index a270d82b5958..a9f38a6bcf72 100644
+--- a/documentation/dev-manual/new-recipe.rst
++++ b/documentation/dev-manual/new-recipe.rst
+@@ -74,7 +74,9 @@ license requirements, and checksums configured.
+ To run the tool, you just need to be in your :term:`Build Directory` and
+ have sourced the build environment setup script (i.e.
+ :ref:`structure-core-script`). To get help on the tool, use the following
+-command::
++command:
++
++.. code-block:: console
+ 
+    $ recipetool -h
+    NOTE: Starting bitbake server...
+@@ -104,19 +106,25 @@ locates it properly in the layer that contains your source files.
+ Here are some syntax examples:
+ 
+  - Use this syntax to generate a recipe based on source. Once generated,
+-   the recipe resides in the existing source code layer::
++   the recipe resides in the existing source code layer:
 +
 +   .. code-block:: console
  
-       $ source /path/to/bitbake-builds/buildtools/environment-setup-x86_64-pokysdk-linux
+       $ recipetool create -o OUTFILE source
  
-@@ -536,15 +546,21 @@ steps:
-    and to :term:`buildtools`, :term:`buildtools-extended` or :term:`buildtools-make`.
- 
- #. Execute the installation script. Here is an example for the
--   traditional installer::
-+   traditional installer:
+  - Use this syntax to generate a recipe using code that
+    you extract from source. The extracted code is placed in its own layer
+-   defined by :term:`EXTERNALSRC`::
++   defined by :term:`EXTERNALSRC`:
 +
 +   .. code-block:: console
  
-       $ sh ~/Downloads/x86_64-buildtools-nativesdk-standalone-&DISTRO;.sh
+       $ recipetool create -o OUTFILE -x EXTERNALSRC source
  
--   Here is an example for the extended installer::
-+   Here is an example for the extended installer:
+  - Use this syntax to generate a recipe based on source. The options
+    direct ``recipetool`` to generate debugging information. Once generated,
+-   the recipe resides in the existing source code layer::
++   the recipe resides in the existing source code layer:
 +
 +   .. code-block:: console
  
-       $ sh ~/Downloads/x86_64-buildtools-extended-nativesdk-standalone-&DISTRO;.sh
+       $ recipetool create -d -o OUTFILE source
  
--   An example for the make-only installer::
-+   An example for the make-only installer:
+@@ -182,7 +190,9 @@ the recipe.
+    ":ref:`dev-manual/layers:understanding and creating layers`" section.
+ 
+ -  *Naming Your Recipe:* When you name your recipe, you need to follow
+-   this naming convention::
++   this naming convention:
 +
-+   .. code-block:: console
++   .. code-block:: text
  
-       $ sh ~/Downloads/x86_64-buildtools-make-nativesdk-standalone-&DISTRO;.sh
+       basename_version.bb
  
-@@ -553,7 +569,9 @@ steps:
-    ``/home/your-username/buildtools``
- 
- #. As instructed by the installer script, you will have to source the tools
--   environment setup script::
-+   environment setup script:
+@@ -208,7 +218,9 @@ progressively discover and add information to the recipe file.
+ Assuming you have sourced the build environment setup script (i.e.
+ :ref:`structure-core-script`) and you are in the :term:`Build Directory`, use
+ BitBake to process your recipe. All you need to provide is the
+-``basename`` of the recipe as described in the previous section::
++``basename`` of the recipe as described in the previous section:
 +
-+   .. code-block:: console
++.. code-block:: console
  
-       $ source /home/your_username/buildtools/environment-setup-x86_64-pokysdk-linux
+    $ bitbake basename
  
-@@ -581,15 +599,21 @@ installer:
-    your build environment with the setup script
-    (:ref:`structure-core-script`).
+@@ -220,7 +232,9 @@ compilation and packaging files, and so forth.
  
--#. Run the BitBake command to build the tarball::
-+#. Run the BitBake command to build the tarball:
+ The path to the per-recipe temporary work directory depends on the
+ context in which it is being built. The quickest way to find this path
+-is to use the ``bitbake-getvar`` utility::
++is to use the ``bitbake-getvar`` utility:
 +
-+   .. code-block:: console
++.. code-block:: console
  
-       $ bitbake buildtools-tarball
+    $ bitbake-getvar -r basename WORKDIR
  
--   or to build the extended tarball::
-+   or to build the extended tarball:
-+
-+   .. code-block:: console
+@@ -231,7 +245,9 @@ top-level folder named ``bitbake-builds``, a default :term:`Build Directory` at
  
-       $ bitbake buildtools-extended-tarball
- 
--   or to build the make-only tarball::
-+   or to build the make-only tarball:
-+
-+   .. code-block:: console
- 
-       $ bitbake buildtools-make-tarball
- 
-@@ -607,15 +631,21 @@ installer:
-    does not meet the Git, tar, or Python (or gcc) requirements.
- 
- #. On this machine, run the ``.sh`` file to install the tools. Here is an
--   example for the traditional installer::
-+   example for the traditional installer:
-+
-+   .. code-block:: console
- 
-       $ sh ~/Downloads/x86_64-buildtools-nativesdk-standalone-&DISTRO;.sh
- 
--   For the extended installer::
-+   For the extended installer:
-+
-+   .. code-block:: console
- 
-       $ sh ~/Downloads/x86_64-buildtools-extended-nativesdk-standalone-&DISTRO;.sh
- 
--   And for the make-only installer::
-+   And for the make-only installer:
-+
-+   .. code-block:: console
- 
-       $ sh ~/Downloads/x86_64-buildtools-make-nativesdk-standalone-&DISTRO;.sh
- 
-@@ -624,7 +654,9 @@ installer:
-    ``/home/your_username/buildtools``
- 
- #. Source the tools environment setup script by using a command like the
--   following::
-+   following:
-+
-+   .. code-block:: console
- 
-       $ source /home/your_username/buildtools/environment-setup-x86_64-poky-linux
- 
-diff --git a/documentation/ref-manual/tasks.rst b/documentation/ref-manual/tasks.rst
-index ca6d30ca8ca8..82148eb384ef 100644
---- a/documentation/ref-manual/tasks.rst
-+++ b/documentation/ref-manual/tasks.rst
-@@ -316,11 +316,15 @@ Patch files, by default, are ``*.patch`` and ``*.diff`` files created
- and kept in a subdirectory of the directory holding the recipe file. For
- example, consider the
- :oe_git:`bluez5 </openembedded-core/tree/meta/recipes-connectivity/bluez5>`
--recipe from the :term:`OpenEmbedded-Core (OE-Core)` layer::
-+recipe from the :term:`OpenEmbedded-Core (OE-Core)` layer:
+ Furthermore, suppose your recipe is named ``foo_1.3.0.bb``. In this
+ case, the work directory the build system uses to build the package
+-would be as follows::
++would be as follows:
 +
 +.. code-block:: text
  
-    meta/recipes-connectivity/bluez5
+    bitbake-builds/build/tmp/work/cortexa57-poky-linux/foo/1.3.0
  
--This recipe has two patch files located here::
-+This recipe has two patch files located here:
+@@ -289,7 +305,9 @@ recipe to match the new version.
+ Here is a simple example from the
+ :oe_git:`strace recipe </openembedded-core/tree/meta/recipes-devtools/strace>`
+ where the source comes from a single tarball. Notice the use of the
+-:term:`PV` variable::
++:term:`PV` variable:
 +
 +.. code-block:: text
  
-    meta/recipes-connectivity/bluez5/bluez5
+    SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/strace-${PV}.tar.xz \
  
-@@ -497,7 +501,9 @@ Removes all output files for a target from the
- :ref:`ref-tasks-install`, and
- :ref:`ref-tasks-package`).
- 
--You can run this task using BitBake as follows::
-+You can run this task using BitBake as follows:
+diff --git a/documentation/dev-manual/packages.rst b/documentation/dev-manual/packages.rst
+index 380d806be041..d8bdab8f489f 100644
+--- a/documentation/dev-manual/packages.rst
++++ b/documentation/dev-manual/packages.rst
+@@ -174,7 +174,9 @@ stopping the server.
+ If you have a more complex setup where multiple host development systems
+ work against a common, shared package feed, you have a single PR Service
+ running and it is connected to each building system. For this scenario,
+-you need to start the PR Service using the ``bitbake-prserv`` command::
++you need to start the PR Service using the ``bitbake-prserv`` command:
 +
 +.. code-block:: console
  
-    $ bitbake -c clean recipe
+    $ bitbake-prserv --host ip --port port --start
  
-@@ -522,20 +528,26 @@ downloaded source files for a target (i.e. the contents of
- identical to the :ref:`ref-tasks-cleansstate` task
- with the added removal of downloaded source files.
+@@ -261,7 +263,9 @@ code changes. Here is an example::
+    PV = "1.0+git"
  
--You can run this task using BitBake as follows::
-+You can run this task using BitBake as follows:
+ The OpenEmbedded build system will automatically add the source control
+-information to the end of the variable :term:`PKGV`, in this format::
++information to the end of the variable :term:`PKGV`, in this format:
++
++.. code-block:: text
+ 
+    AUTOINC+source_code_revision
+ 
+@@ -384,7 +388,9 @@ directory of :term:`OpenEmbedded-Core (OE-Core)`. You can
+ also find examples in ``meta/classes-recipe/kernel.bbclass``.
+ 
+ Here is a reference that shows ``do_split_packages`` mandatory and
+-optional arguments::
++optional arguments:
++
++.. code-block:: text
+ 
+    Mandatory arguments
+ 
+@@ -595,13 +601,17 @@ target's package database(s) later once your image is up and running.
+ Whenever you perform any sort of build step that can potentially
+ generate a package or modify existing package, it is always a good idea
+ to re-generate the package index after the build by using the following
+-command::
++command:
 +
 +.. code-block:: console
  
-    $ bitbake -c cleanall recipe
+    $ bitbake package-index
  
- You should never use the :ref:`ref-tasks-cleanall` task in a normal
- scenario. If you want to start fresh with the :ref:`ref-tasks-fetch` task,
--use instead::
-+use instead:
+ It might be tempting to build the
+ package and the package index at the same time with a command such as
+-the following::
++the following:
 +
 +.. code-block:: console
  
-   $ bitbake -f -c fetch recipe
+    $ bitbake some-package package-index
  
- .. note::
+@@ -654,7 +664,9 @@ Lighttpd, or Nginx), take the appropriate steps to do so.
+ From within the :term:`Build Directory` where you have built an image based on
+ your packaging choice (i.e. the :term:`PACKAGE_CLASSES` setting), simply start
+ the server. The following example assumes a :term:`Build Directory` of ``bitbake-builds/build``
+-and a :term:`PACKAGE_CLASSES` setting of ":ref:`ref-classes-package_rpm`"::
++and a :term:`PACKAGE_CLASSES` setting of ":ref:`ref-classes-package_rpm`":
++
++.. code-block:: console
  
-    The reason to prefer ``bitbake -f -c fetch`` is that the
--   :ref:`ref-tasks-cleanall` task would break in some cases, such as::
-+   :ref:`ref-tasks-cleanall` task would break in some cases, such as:
+    $ cd bitbake-builds/build/tmp/deploy/rpm
+    $ python3 -m http.server
+@@ -719,7 +731,9 @@ for all architectures. You cannot do both:
+    architectures.
+ 
+ -  *Create a Single (Full) Package Index:* Define a single base URL that
+-   identifies where a full package database is located::
++   identifies where a full package database is located:
++
++   .. code-block:: text
+ 
+       [oe-packages]
+       baseurl=http://my.server/rpm
+@@ -984,7 +998,9 @@ which is a file browser web application.
+    You must know the ``cute-files`` module version.
+ 
+ The first thing you need to do is use ``devtool`` and the NPM fetcher to
+-create the recipe::
++create the recipe:
++
++.. code-block:: console
+ 
+    $ devtool add "npm://registry.npmjs.org;package=cute-files;version=1.0.2"
+ 
+@@ -994,7 +1010,9 @@ fetch URI to download each dependency and capture license details where
+ possible. The result is a generated recipe.
+ 
+ After running for quite a long time, in particular building the
+-``nodejs-native`` package, the command should end as follows::
++``nodejs-native`` package, the command should end as follows:
++
++.. code-block:: text
+ 
+    INFO: Recipe /home/.../build/workspace/recipes/cute-files/cute-files_1.0.2.bb has been automatically created; further editing may be required to make it fully functional
+ 
+@@ -1017,7 +1035,9 @@ runs.
+    practical way to have the licenses for all of the dependencies
+    represented in the license manifest of the image.
+ 
+-The ``devtool edit-recipe`` command lets you take a look at the recipe::
++The ``devtool edit-recipe`` command lets you take a look at the recipe:
++
++.. code-block:: console
+ 
+    $ devtool edit-recipe cute-files
+    # Recipe created by recipetool
+@@ -1070,7 +1090,9 @@ Three key points in the previous example are:
+ -  The ``inherit npm`` statement causes the :ref:`ref-classes-npm` class to
+    package up all the modules.
+ 
+-You can run the following command to build the ``cute-files`` package::
++You can run the following command to build the ``cute-files`` package:
++
++.. code-block:: console
+ 
+    $ devtool build cute-files
+ 
+@@ -1078,12 +1100,16 @@ Remember that ``nodejs`` must be installed on
+ the target before your package.
+ 
+ Assuming 192.168.7.2 for the target's IP address, use the following
+-command to deploy your package::
++command to deploy your package:
++
++.. code-block:: console
+ 
+    $ devtool deploy-target -s cute-files root@192.168.7.2
+ 
+ Once the package is installed on the target, you can
+-test the application to show the contents of any directory::
++test the application to show the contents of any directory:
++
++.. code-block:: console
+ 
+   $ cd /usr/lib/node_modules/cute-files
+   $ cute-files
+@@ -1110,7 +1136,9 @@ projects method, you provide ``devtool`` with an URL that points to the
+ source files.
+ 
+ Replicating the same example, (i.e. ``cute-files``) use the following
+-command::
++command:
++
++.. code-block:: console
+ 
+    $ devtool add https://github.com/martinaglv/cute-files.git
+ 
+diff --git a/documentation/dev-manual/prebuilt-libraries.rst b/documentation/dev-manual/prebuilt-libraries.rst
+index 9cc8bd2d9dee..5422200507f4 100644
+--- a/documentation/dev-manual/prebuilt-libraries.rst
++++ b/documentation/dev-manual/prebuilt-libraries.rst
+@@ -27,7 +27,9 @@ Versioned Libraries
+ 
+ In this example we work with pre-built libraries for the FT4222H USB I/O chip.
+ Libraries are built for several target architecture variants and packaged in
+-an archive as follows::
++an archive as follows:
++
++.. code-block:: text
+ 
+    ├── build-arm-hisiv300
+    │   └── libft4222.so.1.4.4.44
+diff --git a/documentation/dev-manual/python-development-shell.rst b/documentation/dev-manual/python-development-shell.rst
+index 76167f5bacf4..f518dc40e7a8 100644
+--- a/documentation/dev-manual/python-development-shell.rst
++++ b/documentation/dev-manual/python-development-shell.rst
+@@ -37,7 +37,9 @@ helpful when debugging a build or preparing software to be used with the
+ OpenEmbedded build system.
+ 
+ Here is an example that uses ``pydevshell`` on a target named
+-``matchbox-desktop``::
++``matchbox-desktop``:
++
++.. code-block:: console
+ 
+    $ bitbake matchbox-desktop -c pydevshell
+ 
+diff --git a/documentation/dev-manual/qemu.rst b/documentation/dev-manual/qemu.rst
+index d7e0b2f2f44f..a6be0f793cc7 100644
+--- a/documentation/dev-manual/qemu.rst
++++ b/documentation/dev-manual/qemu.rst
+@@ -63,7 +63,9 @@ available. Follow these general steps to run QEMU:
+ 
+    -  If you installed a cross-toolchain, you can run the script that
+       initializes the toolchain. For example, the following commands run
+-      the initialization script from the default ``poky_sdk`` directory::
++      the initialization script from the default ``poky_sdk`` directory:
++
++      .. code-block:: console
+ 
+          $ . poky_sdk/environment-setup-core2-64-poky-linux
+ 
+@@ -85,7 +87,9 @@ available. Follow these general steps to run QEMU:
+    Extensible Software Development Kit (eSDK) manual for information on
+    how to extract a root filesystem.
+ 
+-#. *Run QEMU:* The basic ``runqemu`` command syntax is as follows::
++#. *Run QEMU:* The basic ``runqemu`` command syntax is as follows:
 +
 +   .. code-block:: console
  
-       $ bitbake -c fetch    recipe
-       $ bitbake -c cleanall recipe-native
-@@ -562,7 +574,9 @@ target. Essentially, the :ref:`ref-tasks-cleansstate` task is identical to the
- shared state (:ref:`sstate <overview-manual/concepts:shared state cache>`)
- cache.
+       $ runqemu [option ] [...]
  
--You can run this task using BitBake as follows::
-+You can run this task using BitBake as follows:
+@@ -104,7 +108,9 @@ available. Follow these general steps to run QEMU:
+       automatically finds the ``bzImage-qemux86-64.bin`` image file and
+       the ``core-image-minimal-qemux86-64-20200218002850.rootfs.ext4``
+       (assuming the current build created a ``core-image-minimal``
+-      image)::
++      image):
++
++      .. code-block:: console
+ 
+         $ runqemu qemux86-64
+ 
+@@ -116,7 +122,9 @@ available. Follow these general steps to run QEMU:
+ 
+    -  This example produces the exact same results as the previous
+       example. This command, however, specifically provides the image
+-      and root filesystem type::
++      and root filesystem type:
++
++      .. code-block:: console
+ 
+          $ runqemu qemux86-64 core-image-minimal ext4
+ 
+@@ -136,20 +144,26 @@ available. Follow these general steps to run QEMU:
+       variable ``FSTYPE`` to ``cpio.gz``. Also, for audio to be enabled,
+       an appropriate driver must be installed (see the ``audio`` option
+       in :ref:`dev-manual/qemu:\`\`runqemu\`\` command-line options`
+-      for more information)::
++      for more information):
++
++      .. code-block:: console
+ 
+          $ runqemu qemux86-64 ramfs audio
+ 
+    -  This example does not provide enough information for QEMU to
+       launch. While the command does provide a root filesystem type, it
+-      must also minimally provide a `MACHINE`, `KERNEL`, or `VM` option::
++      must also minimally provide a `MACHINE`, `KERNEL`, or `VM` option:
++
++      .. code-block:: console
+ 
+          $ runqemu ext4
+ 
+    -  This example specifies to boot a virtual machine image
+       (``.wic.vmdk`` file). From the ``.wic.vmdk``, ``runqemu``
+       determines the QEMU architecture (`MACHINE`) to be "qemux86-64" and
+-      the root filesystem type to be "vmdk"::
++      the root filesystem type to be "vmdk":
++
++      .. code-block:: console
+ 
+          $ runqemu /home/user/vm/core-image-minimal-qemux86-64.wic.vmdk
+ 
+@@ -225,15 +239,21 @@ using an NFS server.
+    Should you need to start, stop, or restart the NFS share, you can use
+    the following commands:
+ 
+-   -  To start the NFS share::
++   -  To start the NFS share:
++
++      .. code-block:: console
+ 
+          $ runqemu-export-rootfs start file-system-location
+ 
+-   -  To stop the NFS share::
++   -  To stop the NFS share:
++
++      .. code-block:: console
+ 
+          $ runqemu-export-rootfs stop file-system-location
+ 
+-   -  To restart the NFS share::
++   -  To restart the NFS share:
++
++      .. code-block:: console
+ 
+          $ runqemu-export-rootfs restart file-system-location
+ 
+@@ -311,7 +331,9 @@ present, the toolchain is also automatically used.
+ QEMU Command-Line Syntax
+ ========================
+ 
+-The basic ``runqemu`` command syntax is as follows::
++The basic ``runqemu`` command syntax is as follows:
 +
 +.. code-block:: console
  
-    $ bitbake -c cleansstate recipe
+    $ runqemu [option ] [...]
  
-@@ -586,7 +600,9 @@ scratch is guaranteed.
+@@ -322,7 +344,9 @@ timestamp when it needs to look for an image. Minimally, through the use
+ of options, you must provide either a machine name, a virtual machine
+ image (``*wic.vmdk``), or a kernel image (``*.bin``).
  
-    The :ref:`ref-tasks-cleansstate` task cannot remove sstate from a remote sstate
-    mirror. If you need to build a target from scratch using remote mirrors, use
--   the "-f" option as follows::
-+   the "-f" option as follows:
+-Here is the command-line help output for the ``runqemu`` command::
++Here is the command-line help output for the ``runqemu`` command:
++
++.. code-block:: console
+ 
+    $ runqemu --help
+ 
+diff --git a/documentation/dev-manual/quilt.rst b/documentation/dev-manual/quilt.rst
+index 59240705ad99..511a34b3199d 100644
+--- a/documentation/dev-manual/quilt.rst
++++ b/documentation/dev-manual/quilt.rst
+@@ -32,13 +32,17 @@ Follow these general steps:
+ 
+ #. *Create a New Patch:* Before modifying source code, you need to
+    create a new patch. To create a new patch file, use ``quilt new`` as
+-   below::
++   below:
 +
 +   .. code-block:: console
  
-       $ bitbake -f -c do_cleansstate target
+       $ quilt new my_changes.patch
  
-@@ -725,7 +741,9 @@ changes made by the user with other methods (i.e. using
- (:ref:`ref-tasks-menuconfig`). Once the
- file of differences is created, it can be used to create a config
- fragment that only contains the differences. You can invoke this task
--from the command line as follows::
-+from the command line as follows:
+ #. *Notify Quilt and Add Files:* After creating the patch, you need to
+    notify Quilt about the files you plan to edit. You notify Quilt by
+-   adding the files to the patch you just created::
++   adding the files to the patch you just created:
++
++   .. code-block:: console
+ 
+       $ quilt add file1.c file2.c file3.c
+ 
+@@ -47,7 +51,9 @@ Follow these general steps:
+ 
+ #. *Test Your Changes:* Once you have modified the source code, the
+    easiest way to test your changes is by calling the :ref:`ref-tasks-compile`
+-   task as shown in the following example::
++   task as shown in the following example:
++
++   .. code-block:: console
+ 
+       $ bitbake -c compile -f package
+ 
+@@ -67,7 +73,9 @@ Follow these general steps:
+ 
+ #. *Generate the Patch:* Once your changes work as expected, you need to
+    use Quilt to generate the final patch that contains all your
+-   modifications::
++   modifications:
++
++   .. code-block:: console
+ 
+       $ quilt refresh
+ 
+diff --git a/documentation/dev-manual/sstate-mirrors-setup.rst b/documentation/dev-manual/sstate-mirrors-setup.rst
+index e69aa00d1cc6..af369b254e9e 100644
+--- a/documentation/dev-manual/sstate-mirrors-setup.rst
++++ b/documentation/dev-manual/sstate-mirrors-setup.rst
+@@ -119,7 +119,9 @@ Going Further
+ 
+    The recommended way to do that is by setting the following parameters
+    in ``$HOME/.netrc`` (``$HOME`` being the :term:`build host` home
+-   directory)::
++   directory):
++
++   .. code-block:: text
+ 
+       machine someserver.tld
+       login <user>
+@@ -134,7 +136,9 @@ Going Further
+ 
+    Another method to configure the username and password is from the
+    URL in :term:`SSTATE_MIRRORS` directly, with the ``user`` and ``pswd``
+-   parameters::
++   parameters:
++
++   .. code-block:: text
+ 
+       SSTATE_MIRRORS ?= "\
+           file://.* https://someserver.tld/share/sstate/PATH;user=<user>;pswd=<password>;downloadfilename=PATH \
+diff --git a/documentation/dev-manual/start.rst b/documentation/dev-manual/start.rst
+index 81466ca40254..d65913159b2c 100644
+--- a/documentation/dev-manual/start.rst
++++ b/documentation/dev-manual/start.rst
+@@ -370,7 +370,9 @@ your Yocto Project build host:
+    <https://learn.microsoft.com/en-us/windows/wsl/install-on-server>`__.
+ 
+    To check which build version you are running, you may open a command
+-   prompt on Windows and execute the command "ver"::
++   prompt on Windows and execute the command "ver":
++
++   .. code-block:: doscon
+ 
+       C:\Users\myuser> ver
+ 
+@@ -387,7 +389,9 @@ your Yocto Project build host:
+    distribution.
+ 
+ #. *Check which Linux distribution WSL 2 is using:* Open a Windows
+-   PowerShell and run::
++   PowerShell and run:
++
++   .. code-block:: doscon
+ 
+       C:\WINDOWS\system32> wsl -l -v
+       NAME    STATE   VERSION
+@@ -412,7 +416,9 @@ your Yocto Project build host:
+    1. *Find the location of your VHDX file:*
+ 
+       First you need to find the distro app package directory, to achieve this
+-      open a Windows Powershell as Administrator and run::
++      open a Windows Powershell as Administrator and run:
++
++      .. code-block:: doscon
+ 
+          C:\WINDOWS\system32> Get-AppxPackage -Name "*Ubuntu*" | Select PackageFamilyName
+          PackageFamilyName
+@@ -422,7 +428,9 @@ your Yocto Project build host:
+ 
+       You should now
+       replace the PackageFamilyName and your user on the following path
+-      to find your VHDX file::
++      to find your VHDX file:
++
++      .. code-block:: doscon
+ 
+          C:\WINDOWS\system32> ls C:\Users\myuser\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79abcdefgh\LocalState
+          Mode                 LastWriteTime         Length Name
+@@ -435,7 +443,9 @@ your Yocto Project build host:
+ 
+        To use the ``optimize-vhd`` cmdlet below, first install the Hyper-V
+        option on Windows. Then, open a Windows Powershell as Administrator to
+-       optimize your VHDX file, shutting down WSL first::
++       optimize your VHDX file, shutting down WSL first:
++
++       .. code-block:: doscon
+ 
+          C:\WINDOWS\system32> wsl --shutdown
+          C:\WINDOWS\system32> optimize-vhd -Path C:\Users\myuser\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79abcdefgh\LocalState\ext4.vhdx -Mode full
+@@ -449,7 +459,9 @@ your Yocto Project build host:
+        The ``optimize-vhd`` cmdlet noted in step 2a above is provided by
+        Hyper-V. Not all SKUs of Windows can install Hyper-V. As an alternative,
+        use the DiskPart tool. To start, open a Windows command prompt as
+-       Administrator to optimize your VHDX file, shutting down WSL first::
++       Administrator to optimize your VHDX file, shutting down WSL first:
++
++       .. code-block:: doscon
+ 
+          C:\WINDOWS\system32> wsl --shutdown
+          C:\WINDOWS\system32> diskpart
+diff --git a/documentation/dev-manual/temporary-source-code.rst b/documentation/dev-manual/temporary-source-code.rst
+index cb27d22070ef..1a899070db86 100644
+--- a/documentation/dev-manual/temporary-source-code.rst
++++ b/documentation/dev-manual/temporary-source-code.rst
+@@ -35,13 +35,17 @@ You should be aware that many recipes override the
+    directory which matches value of ${BP} exactly).
+ 
+ The path to the unpack directory for the recipe
+-(:term:`UNPACKDIR`) is defined as follows::
++(:term:`UNPACKDIR`) is defined as follows:
++
++.. code-block:: text
+ 
+    ${WORKDIR}/sources
+ 
+ In turn, the path to the work directory for the recipe
+ (:term:`WORKDIR`) is defined as
+-follows::
++follows:
++
++.. code-block:: text
+ 
+    ${BASE_WORKDIR}/${MULTIMACH_TARGET_SYS}/${PN}/${PV}
+ 
+@@ -61,7 +65,9 @@ As an example, assume a Source Directory top-level folder named
+ ``project``, a default :term:`Build Directory` at ``project/build``, and a
+ ``qemux86-poky-linux`` machine target system. Furthermore, suppose your
+ recipe is named ``foo_1.3.0.bb``. In this case, the work directory the
+-build system uses to build the package would be as follows::
++build system uses to build the package would be as follows:
++
++.. code-block:: text
+ 
+    project/build/tmp/work/qemux86-poky-linux/foo/1.3.0
+ 
+diff --git a/documentation/dev-manual/upgrading-recipes.rst b/documentation/dev-manual/upgrading-recipes.rst
+index f4b9df241093..b664bbc8acbe 100644
+--- a/documentation/dev-manual/upgrading-recipes.rst
++++ b/documentation/dev-manual/upgrading-recipes.rst
+@@ -59,19 +59,25 @@ The following steps describe how to set up the AUH utility:
+ #. *Make Sure Git is Configured:* The AUH utility requires Git to be
+    configured because AUH uses Git to save upgrades. Thus, you must have
+    Git user and email configured. The following command shows your
+-   configurations::
++   configurations:
++
++   .. code-block:: console
+ 
+       $ git config --list
+ 
+    If you do not have the user and
+-   email configured, you can use the following commands to do so::
++   email configured, you can use the following commands to do so:
++
++   .. code-block:: console
+ 
+       $ git config --global user.name some_name
+       $ git config --global user.email username@domain.com
+ 
+ #. *Clone the AUH Repository:* To use AUH, you must clone the repository
+    onto your development host. The following command uses Git to create
+-   a local copy of the repository on your system::
++   a local copy of the repository on your system:
++
++   .. code-block:: console
+ 
+       $ git clone https://git.yoctoproject.org/auto-upgrade-helper
+       Cloning into 'auto-upgrade-helper'... remote: Counting objects: 768, done.
+@@ -87,7 +93,9 @@ The following steps describe how to set up the AUH utility:
+ #. *Create a Dedicated Build Directory:* Create a new :term:`bitbake:Setup` with
+    ``bitbake-setup`` or manually run the :ref:`structure-core-script`
+    script to create a fresh :term:`Build Directory` that you use exclusively
+-   for running the AUH utility::
++   for running the AUH utility:
++
++   .. code-block:: console
+ 
+       $ source layers/openembedded-core/oe-init-build-env your_AUH_build_directory
+ 
+@@ -129,7 +137,9 @@ The following steps describe how to set up the AUH utility:
+ 
+ 
+ #. *Optionally Start a vncserver:* If you are running in a server
+-   without an X11 session, you need to start a vncserver::
++   without an X11 session, you need to start a vncserver:
++
++   .. code-block:: console
+ 
+       $ vncserver :1
+       $ export DISPLAY=:1
+@@ -154,38 +164,52 @@ The following steps describe how to set up the AUH utility:
+ This next set of examples describes how to use the AUH:
+ 
+ -  *Upgrading a Specific Recipe:* To upgrade a specific recipe, use the
+-   following form::
++   following form:
++
++   .. code-block:: console
+ 
+       $ upgrade-helper.py recipe_name
+ 
+-   For example, this command upgrades the ``xmodmap`` recipe::
++   For example, this command upgrades the ``xmodmap`` recipe:
++
++   .. code-block:: console
+ 
+       $ upgrade-helper.py xmodmap
+ 
+ -  *Upgrading a Specific Recipe to a Particular Version:* To upgrade a
+-   specific recipe to a particular version, use the following form::
++   specific recipe to a particular version, use the following form:
++
++   .. code-block:: console
+ 
+       $ upgrade-helper.py recipe_name -t version
+ 
+-   For example, this command upgrades the ``xmodmap`` recipe to version 1.2.3::
++   For example, this command upgrades the ``xmodmap`` recipe to version 1.2.3:
++
++   .. code-block:: console
+ 
+       $ upgrade-helper.py xmodmap -t 1.2.3
+ 
+ -  *Upgrading all Recipes to the Latest Versions and Suppressing Email
+    Notifications:* To upgrade all recipes to their most recent versions
+-   and suppress the email notifications, use the following command::
++   and suppress the email notifications, use the following command:
++
++   .. code-block:: console
+ 
+       $ upgrade-helper.py all
+ 
+ -  *Upgrading all Recipes to the Latest Versions and Send Email
+    Notifications:* To upgrade all recipes to their most recent versions
+    and send email messages to maintainers for each attempted recipe as
+-   well as a status email, use the following command::
++   well as a status email, use the following command:
++
++   .. code-block:: console
+ 
+       $ upgrade-helper.py -e all
+ 
+ Once you have run the AUH utility, you can find the results in the AUH
+-:term:`Build Directory`::
++:term:`Build Directory`:
++
++.. code-block:: text
+ 
+    ${BUILDDIR}/upgrade-helper/timestamp
+ 
+@@ -210,13 +234,17 @@ section in the Yocto Project Application Development and the Extensible
+ Software Development Kit (eSDK) Manual.
+ 
+ To see all the command-line options available with ``devtool upgrade``,
+-use the following help command::
++use the following help command:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto -c diffconfig
+    $ devtool upgrade -h
  
-@@ -755,7 +773,9 @@ Validates the configuration produced by the
- configuration does not appear in the final ``.config`` file or when you
- override a policy configuration in a hardware configuration fragment.
- You can run this task explicitly and view the output by using the
--following command::
-+following command:
+ If you want to find out what version a recipe is currently at upstream
+ without any attempt to upgrade your local version of the recipe, you can
+-use the following command::
++use the following command:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto -c kernel_configcheck -f
+    $ devtool latest-version recipe_name
  
-@@ -817,7 +837,9 @@ instead of the default defconfig. The saved defconfig contains the
- differences between the default defconfig and the changes made by the
- user using other methods (i.e. the
- :ref:`ref-tasks-menuconfig` task. You
--can invoke the task using the following command::
-+can invoke the task using the following command:
+@@ -242,12 +270,16 @@ could add it easily using the
+ ":ref:`bitbake-layers <bsp-manual/bsp:creating a new bsp layer using the \`\`bitbake-layers\`\` script>`"
+ script. For example, suppose you use the ``nano.bb`` recipe from the
+ ``meta-oe`` layer in the ``meta-openembedded`` repository. For this
+-example, assume that the layer has been cloned into following area::
++example, assume that the layer has been cloned into following area:
++
++.. code-block:: text
+ 
+    /home/user/bitbake-builds/layers/meta-openembedded
+ 
+ The following command from your :term:`Build Directory` adds the layer to
+-your build configuration (i.e. ``${BUILDDIR}/conf/bblayers.conf``)::
++your build configuration (i.e. ``${BUILDDIR}/conf/bblayers.conf``):
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto -c savedefconfig
- 
-diff --git a/documentation/ref-manual/terms.rst b/documentation/ref-manual/terms.rst
-index 7ace5a0f96a6..2af9290e3581 100644
---- a/documentation/ref-manual/terms.rst
-+++ b/documentation/ref-manual/terms.rst
-@@ -26,7 +26,9 @@ universal, the list includes them just in case:
- 
-       When you name an append file, you can use the "``%``" wildcard character
-       to allow for matching recipe names. For example, suppose you have an
--      append file named as follows::
-+      append file named as follows:
-+
-+      .. code-block:: text
- 
-          busybox_1.21.%.bbappend
- 
-@@ -144,7 +146,9 @@ universal, the list includes them just in case:
-       </bitbake/tree/bin/bitbake-config-build>` command-line utility.
- 
-       When declared, a built-in fragment follows the following naming
--      convention::
-+      convention:
-+
-+      .. code-block:: text
- 
-          <fragment>:<variable name>
- 
-@@ -154,7 +158,9 @@ universal, the list includes them just in case:
-       -  ``<variable name>`` is the name of the variable to be modified by this
-          fragment.
- 
--      For example::
-+      For example:
-+
-+      .. code-block:: text
- 
-          machine:MACHINE
- 
-@@ -162,7 +168,9 @@ universal, the list includes them just in case:
-       the :term:`MACHINE` variable.
- 
-       Setting the :term:`MACHINE` variable through this fragment must follow
--      this syntax::
-+      this syntax:
-+
-+      .. code-block:: text
- 
-          machine/qemux86-64
- 
-diff --git a/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst b/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst
-index 1c99a9e35124..0ec7677d2b18 100644
---- a/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst
-+++ b/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst
-@@ -4,12 +4,16 @@ with a supported Ubuntu or Debian Linux distribution:
- .. literalinclude:: ../tools/host_packages_scripts/ubuntu_essential.sh
-    :language: shell
- 
--You also need to ensure you have the ``en_US.UTF-8`` locale enabled::
-+You also need to ensure you have the ``en_US.UTF-8`` locale enabled:
+    $ bitbake-layers add-layer /home/user/bitbake-builds/layers/meta-openembedded/meta-oe
+    NOTE: Starting bitbake server...
+@@ -261,7 +293,9 @@ your build configuration (i.e. ``${BUILDDIR}/conf/bblayers.conf``)::
+ For this example, assume that the ``nano.bb`` recipe that
+ is upstream has a 2.9.3 version number. However, the version in the
+ local repository is 2.7.4. The following command from your build
+-directory automatically upgrades the recipe for you::
++directory automatically upgrades the recipe for you:
 +
 +.. code-block:: console
  
-    $ locale --all-locales | grep en_US.utf8
+    $ devtool upgrade nano -V 2.9.3
+    NOTE: Starting bitbake server...
+@@ -286,7 +320,9 @@ directory automatically upgrades the recipe for you::
+    ``devtool upgrade`` to upgrade the recipe to the most recent version.
  
- If this is not the case, you can reconfigure the ``locales`` package to add it
--(requires an interactive shell)::
-+(requires an interactive shell):
+ Continuing with this example, you can use ``devtool build`` to build the
+-newly upgraded recipe::
++newly upgraded recipe:
 +
 +.. code-block:: console
  
-    $ sudo dpkg-reconfigure locales
+    $ devtool build nano
+    NOTE: Starting bitbake server...
+@@ -311,7 +347,9 @@ and submit commits for the changes generated by the upgrade process.
  
-@@ -18,7 +22,9 @@ If this is not the case, you can reconfigure the ``locales`` package to add it
-    -  If you are not in an interactive shell, ``dpkg-reconfigure`` will
-       not work as expected. To add the locale you will need to edit
-       ``/etc/locale.gen`` file to add/uncomment the ``en_US.UTF-8`` locale.
--      A simple way to do this as root is::
-+      A simple way to do this as root is:
+ Once the tree is clean, you can clean things up in this example with the
+ following command from the ``${BUILDDIR}/workspace/sources/nano``
+-directory::
++directory:
 +
-+      .. code-block:: console
++.. code-block:: console
  
-          $ echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
-          $ locale-gen
-@@ -26,7 +32,9 @@ If this is not the case, you can reconfigure the ``locales`` package to add it
-    -  If your build system has the ``oss4-dev`` package installed, you
-       might experience QEMU build failures due to the package installing
-       its own custom ``/usr/include/linux/soundcard.h`` on the Debian
--      system. If you run into this situation, try either of these solutions::
-+      system. If you run into this situation, try either of these solutions:
+    $ devtool finish nano meta-oe
+    NOTE: Starting bitbake server...
+diff --git a/documentation/dev-manual/wayland.rst b/documentation/dev-manual/wayland.rst
+index ec8ed86c1c60..7113aa30d1b3 100644
+--- a/documentation/dev-manual/wayland.rst
++++ b/documentation/dev-manual/wayland.rst
+@@ -78,13 +78,17 @@ Alternatively, you can run Weston through the command-line interpretor
+ (CLI), which is better suited for development work. To run Weston under
+ the CLI, you need to do the following after your image is built:
+ 
+-#. Run these commands to export ``XDG_RUNTIME_DIR``::
++#. Run these commands to export ``XDG_RUNTIME_DIR``:
 +
-+      .. code-block:: console
++   .. code-block:: console
  
-          $ sudo apt build-dep qemu
-          $ sudo apt remove oss4-dev
-diff --git a/documentation/ref-manual/variables.rst b/documentation/ref-manual/variables.rst
-index 88438fd5210a..2a14a663bf51 100644
---- a/documentation/ref-manual/variables.rst
-+++ b/documentation/ref-manual/variables.rst
-@@ -203,7 +203,9 @@ system and gives an overview of their function and contents.
-       system. Separate multiple entries using spaces.
+       user@machine:~$ mkdir -p /tmp/$USER-weston
+       user@machine:~$ chmod 0700 /tmp/$USER-weston
+       user@machine:~$ export XDG_RUNTIME_DIR=/tmp/$USER-weston
  
-       As an example, use the following form to add an ``shlib`` provider of
--      shlibname in packagename with the optional version::
-+      shlibname in packagename with the optional version:
+-#. Launch Weston in the shell::
++#. Launch Weston in the shell:
 +
-+      .. code-block:: text
++   .. code-block:: console
  
-          shlibname:packagename[_version]
+       user@machine:~$ weston
  
-@@ -978,7 +980,9 @@ system and gives an overview of their function and contents.
-       BitBake remote server.
+diff --git a/documentation/dev-manual/x32-psabi.rst b/documentation/dev-manual/x32-psabi.rst
+index 4ee5a5379a4f..592c0e30b4bb 100644
+--- a/documentation/dev-manual/x32-psabi.rst
++++ b/documentation/dev-manual/x32-psabi.rst
+@@ -48,7 +48,9 @@ configuration file as follows::
  
-       Use the following format to export the variable to the BitBake
--      environment::
-+      environment:
+ Once you have set
+ up your configuration file, use BitBake to build an image that supports
+-the x32 psABI. Here is an example::
++the x32 psABI. Here is an example:
 +
-+      .. code-block:: console
++.. code-block:: console
  
-          $ export BBSERVER=localhost:$port
- 
-@@ -1031,7 +1035,9 @@ system and gives an overview of their function and contents.
-    :term:`BP`
-       The base recipe name and version but without any special recipe name
-       suffix (i.e. ``-native``, ``lib64-``, and so forth). :term:`BP` is
--      comprised of the following::
-+      comprised of the following:
-+
-+      .. code-block:: text
- 
-          ${BPN}-${PV}
- 
-@@ -2152,7 +2158,9 @@ system and gives an overview of their function and contents.
-       The destination directory. The location in the :term:`Build Directory`
-       where components are installed by the
-       :ref:`ref-tasks-install` task. This location defaults
--      to::
-+      to:
-+
-+      .. code-block:: text
- 
-          ${WORKDIR}/image
- 
-@@ -2646,7 +2654,9 @@ system and gives an overview of their function and contents.
-       You can set this directory by defining the :term:`DL_DIR` variable in the
-       :ref:`structure-build-conf-local.conf` file. This directory is self-maintaining and you
-       should not have to touch it. By default, the directory is
--      ``downloads`` in the :term:`Build Directory`::
-+      ``downloads`` in the :term:`Build Directory`:
-+
-+      .. code-block:: text
- 
-          #DL_DIR ?= "${TOPDIR}/downloads"
- 
-@@ -3044,7 +3054,9 @@ system and gives an overview of their function and contents.
-       The set list of commands you can configure using the
-       :term:`EXTRA_USERS_PARAMS` is shown in the
-       :ref:`ref-classes-extrausers` class. These commands map to the normal
--      Unix commands of the same names::
-+      Unix commands of the same names:
-+
-+      .. code-block:: text
- 
-          # EXTRA_USERS_PARAMS = "\
-          # useradd -p '' tester; \
-@@ -3059,7 +3071,9 @@ system and gives an overview of their function and contents.
-       ``useradd`` or ``usermod``, but only hashed.
- 
-       Here is an example that adds two users named "tester-jim" and "tester-sue" and assigns
--      passwords. First on host, create the (escaped) password hash::
-+      passwords. First on host, create the (escaped) password hash:
-+
-+      .. code-block:: text
- 
-          printf "%q" $(mkpasswd -m sha256crypt tester01)
- 
-@@ -3337,7 +3351,9 @@ system and gives an overview of their function and contents.
- 
-       You can take advantage of this searching behavior in useful ways. For
-       example, consider a case where there is the following directory structure
--      for general and machine-specific configurations::
-+      for general and machine-specific configurations:
-+
-+      .. code-block:: text
- 
-          files/defconfig
-          files/MACHINEA/defconfig
-@@ -3808,7 +3824,9 @@ system and gives an overview of their function and contents.
- 
-       -  Use the script file from the U-Boot shell. The name of the script in
-          FIT image is ``bootscr-${FIT_UBOOT_ENV}``. This example loads the FIT
--         image from a TFTP server::
-+         image from a TFTP server:
-+
-+         .. code-block:: shell
- 
-             tftp $loadaddr $fit_tftp_path
-             source $loadaddr#bootscr-boot.cmd
-@@ -4510,7 +4528,9 @@ system and gives an overview of their function and contents.
-    :term:`IMAGE_MANIFEST`
-       The manifest file for the image. This file lists all the installed
-       packages that make up the image. The file contains package
--      information on a line-per-package basis as follows::
-+      information on a line-per-package basis as follows:
-+
-+      .. code-block:: text
- 
-           packagename packagearch version
- 
-@@ -4701,7 +4721,9 @@ system and gives an overview of their function and contents.
-       the generated image, a requested size for the image, and requested
-       additional free disk space to be added to the image. Programatically,
-       the build system determines the final size of the generated image as
--      follows::
-+      follows:
-+
-+      .. code-block:: text
- 
-          if (image-du * overhead) < rootfs-size:
-              internal-rootfs-size = rootfs-size + xspace
-@@ -5826,7 +5848,9 @@ system and gives an overview of their function and contents.
-       Provides a short description of a configuration fragment. You use
-       this variable in the ``.scc`` file that describes a configuration
-       fragment file. Here is the variable used in a file named ``smp.scc``
--      to describe SMP being enabled::
-+      to describe SMP being enabled:
-+
-+      .. code-block:: text
- 
-           define KFEATURE_DESCRIPTION "Enable SMP"
- 
-@@ -5878,7 +5902,9 @@ system and gives an overview of their function and contents.
- 
-       -  ``prefer-modules``: prefer a kernel configuration to be set as ``m``
-          instead of the default value ``y`` if the kernel configuration was
--         defined as follows::
-+         defined as follows:
-+
-+         .. code-block:: ini
- 
-             CONFIG_FOO=y # OVERRIDE:$MODULE_OR_Y
- 
-@@ -6099,7 +6125,9 @@ system and gives an overview of their function and contents.
-          LICENSE_FLAGS_DETAILS[FooBar-EULA] = "For further details, see https://example.com/eula."
- 
-       If ``Foobar-EULA`` isn't in :term:`LICENSE_FLAGS_ACCEPTED`, the
--      error message is more useful::
-+      error message is more useful:
-+
-+      .. code-block:: text
- 
-         Has a restricted license 'FooBar-EULA' which is not listed in your LICENSE_FLAGS_ACCEPTED.
-         For further details, see https://example.com/eula.
-@@ -6153,7 +6181,9 @@ system and gives an overview of their function and contents.
-       Defining this variable essentially sets the Linux kernel
-       configuration item ``CONFIG_LOCALVERSION``, which is visible through
-       the ``uname`` command. Here is an example that shows the extension
--      assuming it was set as previously shown::
-+      assuming it was set as previously shown:
-+
-+      .. code-block:: console
- 
-          $ uname -r
-          3.7.0-rc8-custom
-@@ -6577,7 +6607,9 @@ system and gives an overview of their function and contents.
-       target systems to be put into different subdirectories of the same
-       output directory.
- 
--      The default value of this variable is::
-+      The default value of this variable is:
-+
-+      .. code-block:: text
- 
-          ${PACKAGE_ARCH}${TARGET_VENDOR}-${TARGET_OS}
- 
-@@ -6937,7 +6969,9 @@ system and gives an overview of their function and contents.
-          Project Development Tasks Manual for more information.
- 
-    :term:`P`
--      The recipe name and version. :term:`P` is comprised of the following::
-+      The recipe name and version. :term:`P` is comprised of the following:
-+
-+      .. code-block:: text
- 
-          ${PN}-${PV}
- 
-@@ -7291,7 +7325,9 @@ system and gives an overview of their function and contents.
-       recipe on a per-recipe basis. :term:`PACKAGECONFIG` blocks are defined in
-       recipes when you specify features and then arguments that define
-       feature behaviors. Here is the basic block structure (broken over
--      multiple lines for readability)::
-+      multiple lines for readability):
-+
-+      .. code-block:: text
- 
-          PACKAGECONFIG ??= "f1 f2 f3 ..."
-          PACKAGECONFIG[f1] = "\
-@@ -7375,13 +7411,17 @@ system and gives an overview of their function and contents.
- 
-       Consider the following example of a :ref:`ref-classes-cmake` recipe with a systemd service
-       in which :term:`PACKAGECONFIG` is used to transform the systemd service
--      into a feature that can be easily enabled or disabled via :term:`PACKAGECONFIG`::
-+      into a feature that can be easily enabled or disabled via :term:`PACKAGECONFIG`:
-+
-+      .. code-block:: text
- 
-          example.c
-          example.service
-          CMakeLists.txt
- 
--      The ``CMakeLists.txt`` file contains::
-+      The ``CMakeLists.txt`` file contains:
-+
-+      .. code-block:: cmake
- 
-          if(WITH_SYSTEMD)
-             install(FILES ${PROJECT_SOURCE_DIR}/example.service DESTINATION /etc/systemd/systemd)
-@@ -7431,7 +7471,9 @@ system and gives an overview of their function and contents.
- 
-    :term:`PACKAGES`
-       The list of packages the recipe creates. The default value is the
--      following::
-+      following:
-+
-+      .. code-block:: text
- 
-          ${PN}-src ${PN}-dbg ${PN}-staticdev ${PN}-dev ${PN}-doc ${PN}-locale ${PACKAGE_BEFORE_PN} ${PN}
- 
-@@ -7619,7 +7661,9 @@ system and gives an overview of their function and contents.
-    :term:`PKGD`
-       Points to the destination directory for files to be packaged before
-       they are split into individual packages. This directory defaults to
--      the following::
-+      the following:
-+
-+      .. code-block:: text
- 
-          ${WORKDIR}/package
- 
-@@ -7631,7 +7675,9 @@ system and gives an overview of their function and contents.
-       :ref:`ref-tasks-packagedata` task packages data
-       for each recipe and installs it into this shared area.
-       This directory defaults to the following, which you should not
--      change::
-+      change:
-+
-+      .. code-block:: text
- 
-          ${TMPDIR}/pkgdata/${MACHINE}
- 
-@@ -7644,7 +7690,9 @@ system and gives an overview of their function and contents.
-    :term:`PKGDEST`
-       Points to the parent directory for files to be packaged after they
-       have been split into individual packages. This directory defaults to
--      the following::
-+      the following:
-+
-+      .. code-block:: text
- 
-          ${WORKDIR}/packages-split
- 
-@@ -7655,7 +7703,9 @@ system and gives an overview of their function and contents.
-    :term:`PKGDESTWORK`
-       Points to a temporary work area where the
-       :ref:`ref-tasks-package` task saves package metadata.
--      The :term:`PKGDESTWORK` location defaults to the following::
-+      The :term:`PKGDESTWORK` location defaults to the following:
-+
-+      .. code-block:: text
- 
-          ${WORKDIR}/pkgdata
- 
-@@ -8912,7 +8962,9 @@ system and gives an overview of their function and contents.
-       As an example, assume a :term:`Source Directory`
-       top-level folder named ``bitbake-builds`` and a default :term:`Build Directory` at
-       ``bitbake-builds/build``. In this case, the work directory the build system
--      uses to keep the unpacked recipe for ``db`` is the following::
-+      uses to keep the unpacked recipe for ``db`` is the following:
-+
-+      .. code-block:: text
- 
-          bitbake-builds/build/tmp/work/qemux86-poky-linux/db/5.1.19-r3/sources/db-5.1.19
- 
-@@ -9067,7 +9119,9 @@ system and gives an overview of their function and contents.
-       The manifest file for the host part of the SDK. This file lists all
-       the installed packages that make up the host part of the SDK. The
-       file contains package information on a line-per-package basis as
--      follows::
-+      follows:
-+
-+      .. code-block:: text
- 
-          packagename packagearch version
- 
-@@ -9198,7 +9252,9 @@ system and gives an overview of their function and contents.
-       The manifest file for the target part of the SDK. This file lists all
-       the installed packages that make up the target part of the SDK. The
-       file contains package information on a line-per-package basis as
--      follows::
-+      follows:
-+
-+      .. code-block:: text
- 
-          packagename packagearch version
- 
-@@ -9278,7 +9334,9 @@ system and gives an overview of their function and contents.
- 
-    :term:`SDKIMAGE_FEATURES`
-       Equivalent to :term:`IMAGE_FEATURES`. However, this variable applies to
--      the SDK generated from an image using the following command::
-+      the SDK generated from an image using the following command:
-+
-+      .. code-block:: console
- 
-          $ bitbake -c populate_sdk imagename
- 
-@@ -9406,7 +9464,9 @@ system and gives an overview of their function and contents.
- 
-        SIGGEN_LOCKEDSIGS += "bc:do_compile:09772aa4532512baf96d433484f27234d4b7c11dd9cda0d6f56fa1b7ce6f25f0"
- 
--     You can obtain the signature of all the tasks for the recipe ``bc`` using::
-+     You can obtain the signature of all the tasks for the recipe ``bc`` using:
-+
-+     .. code-block:: console
- 
-        $ bitbake -S none bc
- 
-@@ -9556,14 +9616,18 @@ system and gives an overview of their function and contents.
- 
-          The recommended way to do that is by setting the following parameters
-          in ``$HOME/.netrc`` (``$HOME`` being the :term:`build host` home
--         directory)::
-+         directory):
-+
-+         .. code-block:: text
- 
-             machine example.com
-             login <user>
-             password <password>
- 
-          This file requires permissions set to ``400`` or ``600`` to prevent
--         other users from reading the file::
-+         other users from reading the file:
-+
-+         .. code-block:: console
- 
-             $ chmod 600 "$HOME/.netrc"
- 
-@@ -9637,7 +9701,9 @@ system and gives an overview of their function and contents.
-          ANNOTATION2 = "Second annotation for recipe"
-          SPDX_CUSTOM_ANNOTATION_VARS = "ANNOTATION1 ANNOTATION2"
- 
--      This will add a new block to the recipe ``.sdpx.json`` output::
-+      This will add a new block to the recipe ``.sdpx.json`` output:
-+
-+      .. code-block:: json
- 
-          "annotations": [
-            {
-@@ -10080,7 +10146,9 @@ system and gives an overview of their function and contents.
- 
-       To make such a change, it is recommended to customize the
-       ``psplash`` recipe in a custom layer. Here is an example structure for
--      an ``ACME`` board::
-+      an ``ACME`` board:
-+
-+      .. code-block:: text
- 
-           meta-acme/recipes-core/psplash
-           ├── files
-@@ -11347,7 +11415,9 @@ system and gives an overview of their function and contents.
-       packages specified by this variable are part of the toolchain set
-       that runs on the :term:`SDKMACHINE`, and each
-       package should usually have the prefix ``nativesdk-``. For example,
--      consider the following command when building an SDK::
-+      consider the following command when building an SDK:
-+
-+      .. code-block:: console
- 
-          $ bitbake -c populate_sdk imagename
- 
-@@ -11612,7 +11682,9 @@ system and gives an overview of their function and contents.
-          UBOOT_CONFIG_BINARY[bar] = "binary2"
- 
-       It specifies the binary to select as the one to deploy in :term:`DEPLOY_DIR_IMAGE`.
--      The output of a U-Boot build may be more than one binary, for example::
-+      The output of a U-Boot build may be more than one binary, for example:
-+
-+      .. code-block:: text
- 
-          u-boot.bin
-          u-boot-with-spl.bin
-@@ -12855,7 +12927,9 @@ system and gives an overview of their function and contents.
-       :term:`TMPDIR` directory structure and is specific to
-       the recipe being built and the system for which it is being built.
- 
--      The :term:`WORKDIR` directory is defined as follows::
-+      The :term:`WORKDIR` directory is defined as follows:
-+
-+      .. code-block:: text
- 
-          ${TMPDIR}/work/${MULTIMACH_TARGET_SYS}/${PN}/${EXTENDPE}${PV}-${PR}
- 
-@@ -12874,7 +12948,9 @@ system and gives an overview of their function and contents.
-       ``qemux86-poky-linux`` machine target system. Furthermore, suppose
-       your recipe is named ``foo_1.3.0-r0.bb``. In this case, the work
-       directory the build system uses to build the package would be as
--      follows::
-+      follows:
-+
-+      .. code-block:: text
- 
-          bitbake-builds/build/tmp/work/qemux86-poky-linux/foo/1.3.0-r0
+    $ bitbake core-image-sato
  
 -- 
 2.50.0.173.g8b6f19ccfc3a
