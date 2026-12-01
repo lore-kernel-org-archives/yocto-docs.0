@@ -1,69 +1,70 @@
-Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13170.1796138591040274327
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13569.1796138598900444942
  for <docs@lists.yoctoproject.org>;
- Tue, 01 Dec 2026 07:23:11 -0800
+ Tue, 01 Dec 2026 07:23:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=dG8Znwyw;
- spf=pass (domain: gmail.com, ip: 209.85.167.171, mailfrom: twoerner@gmail.com)
-Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-4e4a4d77e5bso8019221b6e.0
-        for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 07:23:10 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ffhygjnK;
+ spf=pass (domain: gmail.com, ip: 209.85.210.45, mailfrom: twoerner@gmail.com)
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862a5b64755so6509466a34.2
+        for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 07:23:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796138590; x=1796743390; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PsixwUBsT6jfmbwxZbHoJlrdBeTTyO1oxI71PriCvCU=;
-        b=dG8ZnwywLY8lrK+ppIdYpoPV1A+bWkxixFTu4yundwjFBrj8AvXBxq0WgyM5xvuFdu
-         b+/0SW0Qg7LuSPK/ww4sr2TFy0bX68O8HzKEr7id06o3xL9r1y7qs/EOS+PqU3FqNxDM
-         SJyWpe+Dn+YItwagJ/ohVL1xklLismgcNrqEa53pr3IF8+KbkqMvccj4Um6k0cvj1c3d
-         Jmml+p7ZK5bO3NQG22yjOtDTeZRwFePP8Lsyduw85JiuSChIf5F28QvSZuVXqLKJXa6R
-         LZDLJZ2n3ACDhVsRvTvOfOIPdX9DKFi8Ev8DR9Xz7rk+ICTJOAaaaEW92EQ/ewGwpABT
-         SMZw==
+        d=gmail.com; s=20260707; t=1796138598; x=1796743398; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zDqnFLEurbtPrrU+YgJvV46kNzJkS5PaEae885HA9QM=;
+        b=ffhygjnKGOJLDF/Ti2grtK0E9MRGkV6F+IV91RpxmT1lfG+YbzEM4ANrRTENwwpt3Q
+         xHzqQn9HqrRMiaelp2PwaF39qSP4LdAbnqWlFusbJSgqdcG+D5A+smQY3mBS972/scJp
+         pDI9HX484h694RG/LDryBT3JfGOqjrjO2HI0z/tlBvzekdegnTubGbjNrxbkfPE0BnJZ
+         2cdLBuW54u7g0ptmCGQ8NoPl02GCLjacejVKNyI4ueGaLTjCbmoKcoefPUtq1Uy21Hzy
+         SeXZfI1yua5iuhq3Ax40MwCqr9P9u0MWhAFWexIM3EZC0QO71AF4SO1KH/zr3mlOs8cC
+         /Ijw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138590; x=1796743390;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=PsixwUBsT6jfmbwxZbHoJlrdBeTTyO1oxI71PriCvCU=;
-        b=nWrgNGrIXuGRupGosoYbPSari54c/cmSt2HYPzYMaAhSARaHIOJxEXfzztbXiZ+qaV
-         hALK+0UeaMyWkNQbguthGhY3w20DLKluc18YErELS4bTv0b3McSScT0nUjTRCAbvRTJt
-         LH8jDmwMoLyCzJq2L7OmR+NSp0xMmHocvjMEGiyRWDJM+uNZIPp2qLkajuQKh+P4d6wU
-         6lDT0vpMxfeF7E7aBypXt+O7me0fuKwczDL592aSjtlOROnw/7+GUSuaM9JKEHOAo4D7
-         cbgbvrxuYXNoxZPCx9DX1gPSa5G7EwL7DuoxZ8NZPXOCNrLy8tpeVq4IPdeZ7QmfeS9O
-         3oLA==
-X-Gm-Message-State: APuU4Z/MHgGh2WX4/eTeQUh31L6lUdYr+ekfiAy4HpVgsSig/xyMv2Yn
-	CfDRKHCr5gnC54AIAU/59pkOevRmdEXavk00I0fepg5PBJYD6roWKUy7AWmX4w==
-X-Gm-Gg: AZFdTZdw2iJWOuDMN20SaMqAjMhAtuHNh4j8jPq90LJiH6Vk1Hw1nGAaKjmoG+BiIFf
-	/O5Gc4Y+0LRWQsWwSvYneOlFyQPSfyMWiiKIVNcnWpZbgjELR3XE5AdX2ei1o2xjg4kuNl6/hJ9
-	3B/Q15p7vRhj+FEXL3x9KGTdtP2Sm6W2E/53FNTtpaCBMv+a4sJJd88K4LfV1kc7Isrbs9FeJvS
-	FrX72xF5qXypFiWHOu6o0rJPCUum0EkUcrBYpMOFN/aj76wMTy+Ye8I0byG4acaB9sUlU1SFD5J
-	nkowMa7ked61s+lkEAwigbzxaQJBG9rw/Z7sxRsfAeo2bRmUeBcpABtShYMvK0fXNDkpHjfyj0+
-	S6LqmBZ2Em5FGROhdkmYVfRKxXhWmvLryW9lS5KTADwA9JKVR12wbeHoCHcYBp37lVNuEvBkaKn
-	V9bbkVlX5bsePhO0AU0OtzrrhbBIjgxnKPyqHTvPYXi7whgO43JVv0QFliE+1NX/OGCHQNKOKvq
-	nVX80Hfvl0uYAnJIZeSegEBkWNyNfjgDopEs4zC9zNNMkt+aDS7fgNT8S+QNKCOU0nvufvfL64q
-	k0ZA9Vbjx2fA/UpdR3ztOp33pK2maEtwRiH+1+VgmLVZ6LH4EQk1T/pKlpSAVgBPNdVQBajJCqM
-	zxewPxglBcRSGKkshDWpRHwh2n43k9fo=
-X-Received: by 2002:a05:6808:250f:b0:564:57c3:2b28 with SMTP id 5614622812f47-57a095fcf70mr28148112b6e.8.1796138589078;
-        Tue, 01 Dec 2026 07:23:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796138598; x=1796743398;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zDqnFLEurbtPrrU+YgJvV46kNzJkS5PaEae885HA9QM=;
+        b=1xWtmdedf3cEGS2775DDIoNLgYG6Rav1x8nTST4pb1/9LZit3ZdBphKuDzewRl3HcK
+         u+avK6l9rIVkeAwDSOTqjMPZfT2Mu5AePsCEygZrzkwoLz6EtSQQkDhjwwkK4TMVPOMf
+         JIWdjceZZ2UjiKF4yBh0TAxARlHWNxcqdG68o/w6EpZ+VSWGZUOJblmsXy3kQG03vnOF
+         gnOQMvmePES8ZE4ponWKmO54uigc3PbCuVLlcvn2rzA4LsR9l4Oc/DwxfYeCFls7aV+l
+         1vs66qN9bZcqK4rT6s/WQUN6it4SC1dFUrvZl0JkgZF+ivzJOLmxrh3h6So4JdPHVn/z
+         oDZg==
+X-Gm-Message-State: APuU4Z9nTJEK4ip/BRoSrZRfj4LXUJAwyFKqdv3oTRzjpEMVheyuySmU
+	UdjdJl5vh8nH3iejROKiycKlmkE4HZhMqL4MalFTzaJcAfBZFKcEJPjoiofjZQ==
+X-Gm-Gg: AZFdTZfCmwcVMQb3BbJdWVF+T8ihpLbLZAAD/GIxQGujH2bczYlFgY0vsHB3rqNJHn+
+	EBStB+wu3UHIKC/KN4QT3vUUhvUkj4mEheNL2CC6tJW0A5eJcaWTMPqU9veQDpT6ZqJTDU+cZ6q
+	zR7y9X4k7/ehbUTzzckJA8W6afyIx9zMZPRjgA7SNKfAJjNZqsWFvUrR693jbOmqHh5EcW+EpyN
+	U9e/RvzRgY6YwrFFbq18ozIVdcqxkWAMOhrCKHWlNDzrWV1dm/Deq794gc754EuXjHRp3inismD
+	lRL+iPog5YY7SGyMfIq9RH/1DIKb2LXAYtjqQec7quBXU2H3m7mkftZ6H+XkpJUuf8xEL/4zUCL
+	ygn0STYlYvnc78xJo0tXu2zl+bdjtVKj1oIqwIrWNEoei+2oLlZ98N0gc0CzRqi/vFM5PuI+2FH
+	6lWj2bsuz4Z5RFIhIhGexSiVI55b4c4IiR5pOBtAlocOYghbuMZC8dEG0qsnTS3oCa6wrGS603W
+	NeiQdq5RWI9/oe8xYjWdkDOsiDFOxEpwim9D53OtbvY1W1LPTca4n18s5yUCC4qirN38jxjCoSN
+	LPdq0P+Elc9I71wNBHvgY1eU1jhtyY83hnRan1BppAIwQO6YM7/eXfE3FeXUK572dbYgVyc9GJO
+	+S8Gzi/2p+6kosLHkqCbbB4jzL3Wtgs0=
+X-Received: by 2002:a05:6808:13c5:b0:573:52b1:bb00 with SMTP id 5614622812f47-57a09910c41mr42239932b6e.39.1796138596314;
+        Tue, 01 Dec 2026 07:23:16 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31929223sm27818249b6e.1.2026.12.01.07.23.07
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31929223sm27818249b6e.1.2026.12.01.07.23.14
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:23:07 -0800 (PST)
+        Tue, 01 Dec 2026 07:23:15 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH 05/16] kernel-dev: state the language of the blocks that are not BitBake
-Date: Tue,  1 Dec 2026 10:22:38 -0500
-Message-ID: <20261201152251.2742634-6-twoerner@gmail.com>
+Subject: [PATCH 09/16] ref-manual: state the language of the blocks that are not BitBake
+Date: Tue,  1 Dec 2026 10:22:42 -0500
+Message-ID: <20261201152251.2742634-10-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261201152251.2742634-1-twoerner@gmail.com>
 References: <20261201152251.2742634-1-twoerner@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 15:23:20 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10863
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 01 Dec 2026 15:23:21 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10868
 Content-Type: text/plain; charset="utf-8"
 
 The manuals are moving to a default of bitbake for code blocks, so a
@@ -73,876 +74,1528 @@ gives the blocks in this manual that are not BitBake their language.
 AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
- documentation/kernel-dev/advanced.rst      |  74 +++++---
- documentation/kernel-dev/common.rst        | 208 +++++++++++++++------
- documentation/kernel-dev/concepts-appx.rst |   8 +-
- documentation/kernel-dev/maint-appx.rst    |  20 +-
- 4 files changed, 228 insertions(+), 82 deletions(-)
+ documentation/ref-manual/classes.rst          |  68 ++++++--
+ .../ref-manual/devtool-reference.rst          |  80 ++++++---
+ documentation/ref-manual/faq.rst              |  20 ++-
+ documentation/ref-manual/features.rst         |   4 +-
+ documentation/ref-manual/fragments.rst        |  32 +++-
+ documentation/ref-manual/images.rst           |   4 +-
+ documentation/ref-manual/qa-checks.rst        |  24 ++-
+ documentation/ref-manual/structure.rst        |  28 +++-
+ .../ref-manual/system-requirements.rst        |  64 ++++++--
+ documentation/ref-manual/tasks.rst            |  44 +++--
+ documentation/ref-manual/terms.rst            |  16 +-
+ .../ubuntu-debian-host-packages-nodocs.rst    |  16 +-
+ documentation/ref-manual/variables.rst        | 152 +++++++++++++-----
+ 13 files changed, 414 insertions(+), 138 deletions(-)
 
-diff --git a/documentation/kernel-dev/advanced.rst b/documentation/kernel-dev/advanced.rst
-index ecd0137fa5fd..7e89c1924441 100644
---- a/documentation/kernel-dev/advanced.rst
-+++ b/documentation/kernel-dev/advanced.rst
-@@ -152,7 +152,9 @@ types to form the final description of what will be assembled and built.
- While the kernel Metadata syntax does not enforce any logical separation
- of configuration fragments, patches, features or kernel types, best
- practices dictate a logical separation of these types of Metadata. The
--following Metadata file hierarchy is recommended::
-+following Metadata file hierarchy is recommended:
-+
-+.. code-block:: text
- 
-    base/
-       bsp/
-@@ -218,7 +220,7 @@ two files: ``smp.scc`` and ``smp.cfg``. You can find these files in the
- ``cfg`` directory of the ``yocto-4.12`` branch in the
- ``yocto-kernel-cache`` Git repository.
- 
--.. code-block::
-+.. code-block:: shell
-    :caption: cfg/smp.scc
- 
-    define KFEATURE_DESCRIPTION "Enable SMP for 32 bit builds"
-@@ -226,7 +228,7 @@ two files: ``smp.scc`` and ``smp.cfg``. You can find these files in the
- 
-    kconf hardware smp.cfg
- 
--.. code-block::
-+.. code-block:: ini
-    :caption: cfg/smp.cfg
- 
-    CONFIG_SMP=y
-@@ -262,7 +264,9 @@ non-hardware fragment.
- 
- As described in the
- ":ref:`kernel-dev/common:validating configuration`" section, you can
--use the following BitBake command to audit your configuration::
-+use the following BitBake command to audit your configuration:
+diff --git a/documentation/ref-manual/classes.rst b/documentation/ref-manual/classes.rst
+index 7b67ae8cc6b3..130cbea321e1 100644
+--- a/documentation/ref-manual/classes.rst
++++ b/documentation/ref-manual/classes.rst
+@@ -364,7 +364,9 @@ by reading the ``Cargo.lock`` file in the source tree.
+ To do so, create a recipe for your program, for example using
+ :doc:`devtool </ref-manual/devtool-reference>`,
+ make it inherit the :ref:`ref-classes-cargo` and
+-:ref:`ref-classes-cargo-update-recipe-crates` and run::
++:ref:`ref-classes-cargo-update-recipe-crates` and run:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto -c kernel_configcheck -f
+    $ bitbake -c update_crates recipe
  
-@@ -282,7 +286,7 @@ kernel as defined outside of the recipe space (i.e.
- in the ``patches/build`` directory of the ``yocto-4.12`` branch in the
- ``yocto-kernel-cache`` Git repository.
+@@ -454,7 +456,9 @@ involves a certain risk, which is also the reason why this feature is not part o
+ the main :ref:`ref-classes-cmake` class by default.
  
--.. code-block::
-+.. code-block:: shell
-    :caption: patches/build/build.scc
- 
-    patch arm-serialize-build-targets.patch
-@@ -297,7 +301,7 @@ in the ``patches/build`` directory of the ``yocto-4.12`` branch in the
- 
- and part of the patch it names:
- 
--.. code-block::
-+.. code-block:: text
-    :caption: patches/build/modpost-mask-trivial-warnings.patch
- 
-    From bd48931bc142bdd104668f3a062a1f22600aae61 Mon Sep 17 00:00:00 2001
-@@ -334,7 +338,7 @@ Features are complex kernel Metadata types that consist of configuration
- fragments, patches, and possibly other feature description files. As an
- example, consider the following generic listing:
- 
--.. code-block::
-+.. code-block:: shell
-    :caption: features/myfeature.scc
- 
-    define KFEATURE_DESCRIPTION "Enable myfeature"
-@@ -406,7 +410,9 @@ for Linux Yocto kernels:
- For any given kernel type, the Metadata is defined by the ``.scc`` (e.g.
- ``standard.scc``). Here is a partial listing for the ``standard.scc``
- file, which is found in the ``ktypes/standard`` directory of the
--``yocto-kernel-cache`` Git repository::
-+``yocto-kernel-cache`` Git repository:
-+
-+.. code-block:: shell
- 
-    # Include this kernel type fragment to get the standard features and
-    # configuration values.
-@@ -475,13 +481,17 @@ Description Overview
- For simplicity, consider the following root BSP layer description files
- for the BeagleBone board. These files employ both a structure and naming
- convention for consistency. The naming convention for the file is as
--follows::
-+follows:
+ One use case is the execution of cross-compiled unit tests with CTest on the build
+-machine. If ``CMAKE_CROSSCOMPILING_EMULATOR`` is configured::
++machine. If ``CMAKE_CROSSCOMPILING_EMULATOR`` is configured:
 +
 +.. code-block:: text
  
-    bsp_root_name-kernel_type.scc
+    cmake --build --target test
  
- Here are some example root layer
- BSP filenames for the BeagleBone Board BSP, which is supported by the
--Yocto Project::
-+Yocto Project:
+@@ -749,7 +753,9 @@ By default, this class expects the source code to support recipe builds
+ that use the :term:`B` variable to point to the directory in
+ which the OpenEmbedded build system places the generated objects built
+ from the recipes. By default, the :term:`B` directory is set to the
+-following, which is separate from the source directory (:term:`S`)::
++following, which is separate from the source directory (:term:`S`):
 +
 +.. code-block:: text
  
-    beaglebone-standard.scc
-    beaglebone-preempt-rt.scc
-@@ -489,7 +499,9 @@ Yocto Project::
- Each file uses the root name (i.e "beaglebone") BSP name followed by the
- kernel type.
+    ${WORKDIR}/${BPN}-{PV}/
  
--Examine the ``beaglebone-standard.scc`` file::
-+Examine the ``beaglebone-standard.scc`` file:
-+
-+.. code-block:: shell
+@@ -795,7 +801,9 @@ Here is an example that uses this class in an image recipe::
+        "
  
-    define KMACHINE beaglebone
-    define KTYPE standard
-@@ -545,13 +557,17 @@ For information on how to break a complete ``.config`` file into the various
- configuration fragments, see the ":ref:`kernel-dev/common:creating configuration fragments`" section.
- 
- Finally, if you have any configurations specific to the hardware that
--are not in a ``*.scc`` file, you can include them as follows::
-+are not in a ``*.scc`` file, you can include them as follows:
-+
-+.. code-block:: shell
- 
-    kconf hardware mybsp-extra.cfg
- 
- The BeagleBone example does not include these
- types of configurations. However, the Malta 32-bit board does
--("mti-malta32"). Here is the ``mti-malta32-le-standard.scc`` file::
-+("mti-malta32"). Here is the ``mti-malta32-le-standard.scc`` file:
-+
-+.. code-block:: shell
- 
-    define KMACHINE mti-malta32-le
-    define KMACHINE qemumipsel
-@@ -570,7 +586,9 @@ Example
- Many real-world examples are more complex. Like any other ``.scc`` file,
- BSP descriptions can aggregate features. Consider the Minnow BSP
- definition given the ``linux-yocto-4.4`` branch of the
--``yocto-kernel-cache`` (i.e. ``yocto-kernel-cache/bsp/minnow/minnow.scc``)::
-+``yocto-kernel-cache`` (i.e. ``yocto-kernel-cache/bsp/minnow/minnow.scc``):
-+
-+.. code-block:: shell
- 
-    include cfg/x86.scc
-    include features/eg20t/eg20t.scc
-@@ -605,7 +623,9 @@ found on the machine. This ``minnow.scc`` description file is then
- included in each of the three "minnow" description files for the
- supported kernel types (i.e. "standard", "preempt-rt", and "tiny").
- Consider the "minnow" description for the "standard" kernel type (i.e.
--``minnow-standard.scc``)::
-+``minnow-standard.scc``):
-+
-+.. code-block:: shell
- 
-    define KMACHINE minnow
-    define KTYPE standard
-@@ -637,7 +657,9 @@ that defines all enabled hardware for the BSP that is common to all
- kernel types. Using this command significantly reduces duplication.
- 
- Now consider the "minnow" description for the "tiny" kernel type (i.e.
--``minnow-tiny.scc``)::
-+``minnow-tiny.scc``):
-+
-+.. code-block:: shell
- 
-    define KMACHINE minnow
-    define KTYPE tiny
-@@ -699,7 +721,9 @@ See the ":ref:`kernel-dev/common:modifying an existing recipe`"
- section for more information.
- 
- Here is an example that shows a trivial tree of kernel Metadata stored
--in recipe-space within a BSP layer::
-+in recipe-space within a BSP layer:
+ Here is an example that adds two users named "tester-jim" and "tester-sue" and assigns
+-passwords. First on host, create the (escaped) password hash::
++passwords. First on host, create the (escaped) password hash:
 +
 +.. code-block:: text
  
-    meta-my_bsp_layer/
-    `-- recipes-kernel
-@@ -810,7 +834,9 @@ supplied as a fragment, its ``patch`` directives, and those of everything it
- If your BSP genuinely lives outside the kernel source history (the branch you
- build does **not** already contain the BSP commits, and the patches *must* be
- applied), the BSP description can opt back in to patch application by adding the
--following directive to the description itself::
-+following directive to the description itself:
+    printf "%q" $(mkpasswd -m sha256crypt tester01)
+ 
+@@ -1370,7 +1378,9 @@ The simplest example for building a FIT image is to add::
+ 
+    KERNEL_CLASSES += "kernel-fit-extra-artifacts"
+ 
+-to the machine :term:`configuration file` and to execute::
++to the machine :term:`configuration file` and to execute:
 +
-+.. code-block:: shell
++.. code-block:: console
  
-    define KMETA_EXTERNAL_BSP 1
+    $ bitbake linux-yocto-fitimage
  
-@@ -884,7 +910,7 @@ new branch as the :term:`KBRANCH` to use for the board as follows::
- Another method is to use the ``branch`` command in the BSP
- description:
+@@ -1384,7 +1394,9 @@ lines to the machine configuration file::
+    KERNEL_CLASSES += "kernel-fit-extra-artifacts"
+    PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
  
--.. code-block::
-+.. code-block:: shell
-    :caption: mybsp.scc
- 
-    define KMACHINE mybsp
-@@ -898,13 +924,17 @@ description:
- 
- If you find yourself with numerous branches, you might consider using a
- hierarchical branching system similar to what the Yocto Linux Kernel Git
--repositories use::
-+repositories use:
+-The FIT image, this time including the RT kernel, is built again by calling::
++The FIT image, this time including the RT kernel, is built again by calling:
 +
-+.. code-block:: text
++.. code-block:: console
  
-    common/kernel_type/machine
+    $ bitbake linux-yocto-fitimage
  
- If you had two kernel types, "standard" and "small" for instance, three
- machines, and common as ``mydir``, the branches in your Git repository
--might look like this::
-+might look like this:
+@@ -1757,7 +1769,9 @@ a couple different ways:
+    .. note::
+ 
+       When creating a recipe this way, the recipe name must follow this
+-      naming convention::
++      naming convention:
 +
-+.. code-block:: text
++      .. code-block:: text
  
-    mydir/base
-    mydir/standard/base
-@@ -938,7 +968,7 @@ provide for this with the ``git merge`` command.
- To merge a feature branch into a BSP, insert the ``git merge`` command
- after any ``branch`` commands:
+          myrecipe-native.bb
  
--.. code-block::
-+.. code-block:: shell
-    :caption: mybsp.scc
+@@ -1799,7 +1813,9 @@ couple different ways:
  
-    define KMACHINE mybsp
-diff --git a/documentation/kernel-dev/common.rst b/documentation/kernel-dev/common.rst
-index c478e64d6577..dd8d3cb79386 100644
---- a/documentation/kernel-dev/common.rst
-+++ b/documentation/kernel-dev/common.rst
-@@ -69,7 +69,9 @@ section:
+    .. note::
  
- #. *Create a Layer for Patches:* You need to create a layer to hold
-    patches created for the kernel image. You can use the
--   ``bitbake-layers create-layer`` command as follows::
-+   ``bitbake-layers create-layer`` command as follows:
+-      When creating a recipe, you must follow this naming convention::
++      When creating a recipe, you must follow this naming convention:
 +
-+   .. code-block:: console
++      .. code-block:: text
  
-       $ cd bitbake-builds/build
-       $ bitbake-layers create-layer ../layers/meta-mylayer
-@@ -92,14 +94,18 @@ section:
- #. *Inform the BitBake Build Environment About Your Layer:* As directed
-    when you created your layer, you need to add the layer to the
-    :term:`BBLAYERS` variable in the
--   :ref:`structure-build-conf-bblayers.conf` file as follows::
-+   :ref:`structure-build-conf-bblayers.conf` file as follows:
-+
-+   .. code-block:: console
+               nativesdk-myrecipe.bb
  
-       $ cd bitbake-builds/build
-       $ bitbake-layers add-layer ../../meta-mylayer
-       NOTE: Starting bitbake server...
- 
- #. *Build the Clean Image:* The final step in preparing to work on the
--   kernel is to build an initial image using ``bitbake``::
-+   kernel is to build an initial image using ``bitbake``:
-+
-+   .. code-block:: console
- 
-       $ bitbake core-image-minimal
-       Parsing recipes: 100% |##########################################| Time: 0:00:05
-@@ -164,7 +170,9 @@ section:
- 
- #. *Create a Layer for Patches:* You need to create a layer to hold
-    patches created for the kernel image. You can use the
--   ``bitbake-layers create-layer`` command as follows::
-+   ``bitbake-layers create-layer`` command as follows:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake-layers create-layer ../../meta-mylayer
-@@ -187,7 +195,9 @@ section:
- #. *Inform the BitBake Build Environment About Your Layer:* As directed
-    when you created your layer, you need to add the layer to the
-    :term:`BBLAYERS` variable in the
--   :ref:`structure-build-conf-bblayers.conf` file as follows::
-+   :ref:`structure-build-conf-bblayers.conf` file as follows:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake-layers add-layer ../../meta-mylayer
-@@ -204,7 +214,9 @@ section:
-    ``standard/base`` branch.
- 
-    The following commands show how to create a local copy of the
--   ``linux-yocto-4.12`` kernel and be in the ``standard/base`` branch::
-+   ``linux-yocto-4.12`` kernel and be in the ``standard/base`` branch:
-+
-+   .. code-block:: console
- 
-       $ cd ~
-       $ git clone https://git.yoctoproject.org/linux-yocto-4.12 --branch standard/base
-@@ -230,7 +242,9 @@ section:
-    the ``yocto-4.12`` branch.
- 
-    The following commands show how to create a local copy of the
--   ``yocto-kernel-cache`` and switch to the ``yocto-4.12`` branch::
-+   ``yocto-kernel-cache`` and switch to the ``yocto-4.12`` branch:
-+
-+   .. code-block:: console
- 
-       $ cd ~
-       $ git clone https://git.yoctoproject.org/yocto-kernel-cache --branch yocto-4.12
-@@ -273,7 +287,9 @@ following section describes how to create a layer without the aid of
- tools. These steps assume creation of a layer named ``mylayer`` in your
- home directory:
- 
--#. *Create Structure*: Create the layer's structure::
-+#. *Create Structure*: Create the layer's structure:
-+
-+   .. code-block:: console
- 
-       $ mkdir -p meta-mylayer/conf meta-mylayer/recipes-kernel/linux/linux-yocto
- 
-@@ -362,7 +378,9 @@ The path ``${``\ :term:`THISDIR`\ ``}/${``\ :term:`PN`\ ``}``
- expands to "linux-yocto" in the current directory for this example. If
- you add any new files that modify the kernel recipe and you have
- extended :term:`FILESPATH` as described above, you must place the files in
--your layer in the following area::
-+your layer in the following area:
-+
-+.. code-block:: text
- 
-    your-layer/recipes-kernel/linux/linux-yocto/
- 
-@@ -553,7 +571,9 @@ Generally speaking, the preferred approach is to determine the
- incremental change you want to make and add that as a configuration
- fragment. For example, if you want to add support for a basic serial
- console, create a file named ``8250.cfg`` in the ``${PN}`` directory
--with the following content (without indentation)::
-+with the following content (without indentation):
+@@ -1913,7 +1929,9 @@ To achieve that :ref:`ref-classes-overlayfs` provides a ``systemd``
+ helper service for mounting overlays. This helper service is named
+ ``${PN}-overlays.service`` and can be depended on in your application recipe
+ (named ``application`` in the following example) ``systemd`` unit by adding
+-to the unit the following::
++to the unit the following:
 +
 +.. code-block:: ini
  
-    CONFIG_SERIAL_8250=y
-    CONFIG_SERIAL_8250_CONSOLE=y
-@@ -650,7 +670,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-       ":ref:`kernel-dev/common:getting ready to develop using ``devtool```"
-       section for more information.
- 
--   Use the following ``devtool`` command to check out the code::
-+   Use the following ``devtool`` command to check out the code:
+   [Unit]
+   After=application-overlays.service
+@@ -2356,7 +2374,9 @@ established and then populates the SDK. After populating the SDK, the
+ contains the cross-compiler and associated tooling, and the target,
+ which contains a target root filesystem that is configured for the SDK
+ usage. These two images reside in :term:`SDK_OUTPUT`,
+-which consists of the following::
++which consists of the following:
 +
-+   .. code-block:: console
++.. code-block:: text
  
-       $ devtool modify linux-yocto
+    ${SDK_OUTPUT}/${SDK_ARCH}-nativesdk-pkgs
+    ${SDK_OUTPUT}/${SDKTARGETSYSROOT}/target-pkgs
+@@ -2531,11 +2551,15 @@ paths. This is occasionally used in some recipes that create wrong symbolic
+ links when their :ref:`ref-classes-native` version is built, and/or would cause
+ breakage in the :ref:`overview-manual/concepts:shared state cache`.
  
-@@ -661,12 +683,16 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-       noted where you can find the source files (e.g.
-       ``build/workspace/sources/linux-yocto``). Change to where the
-       kernel source code is before making your edits to the
--      ``calibrate.c`` file::
-+      ``calibrate.c`` file:
+-For example, if the following symbolic link is found in :term:`D`::
++For example, if the following symbolic link is found in :term:`D`:
 +
-+      .. code-block:: console
++.. code-block:: text
  
-          $ cd build/workspace/sources/linux-yocto
+    /usr/bin/foo -> /sbin/bar
  
-    #. *Edit the source file*: Edit the ``init/calibrate.c`` file to have
--      the following changes::
-+      the following changes:
+-It is replaced by::
++It is replaced by:
 +
-+      .. code-block:: c
++.. code-block:: text
  
-          void calibrate_delay(void)
-          {
-@@ -686,13 +712,17 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-                     */
+    /usr/bin/foo -> ../../sbin/bar
  
- #. *Build the Updated Kernel Source:* To build the updated kernel
--   source, use ``devtool``::
-+   source, use ``devtool``:
-+
-+   .. code-block:: console
+@@ -3152,7 +3176,9 @@ The tests are commands that run on the target system over ``ssh``. Each
+ test is written in Python and makes use of the ``unittest`` module.
  
-       $ devtool build linux-yocto
- 
- #. *Create the Image With the New Kernel:* Use the
-    ``devtool build-image`` command to create a new image that has the
--   new kernel::
-+   new kernel:
-+
-+   .. code-block:: console
- 
-       $ cd ~
-       $ devtool build-image core-image-minimal
-@@ -709,7 +739,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-    using QEMU to verify your changes:
- 
-    #. *Boot the image*: Boot the modified image in the QEMU emulator
--      using this command::
-+      using this command:
-+
-+      .. code-block:: console
- 
-          $ runqemu qemux86
- 
-@@ -717,7 +749,7 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-       password and then use the following shell command to scroll
-       through the console's boot output.
- 
--      .. code-block:: none
-+      .. code-block:: console
- 
-          root@qemux86:~# dmesg | less
- 
-@@ -727,7 +759,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
- 
- #. *Stage and commit your changes*: Change
-    your working directory to where you modified the ``calibrate.c`` file
--   and use these Git commands to stage and commit your changes::
-+   and use these Git commands to stage and commit your changes:
-+
-+   .. code-block:: console
- 
-       $ cd build/workspace/sources/linux-yocto
-       $ git status
-@@ -736,7 +770,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
- 
- #. *Export the Patches and Create an Append File:* To export your
-    commits as patches and create a ``.bbappend`` file, use the following
--   command. This example uses the previously established layer named ``meta-mylayer``::
-+   command. This example uses the previously established layer named ``meta-mylayer``:
-+
-+   .. code-block:: console
- 
-       $ devtool finish linux-yocto ~/meta-mylayer
- 
-@@ -753,7 +789,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
- #. *Build the Image With Your Modified Kernel:* You can now build an
-    image that includes your kernel patches. Execute the following
-    command from your :term:`Build Directory` in the terminal
--   set up to run BitBake::
-+   set up to run BitBake:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake core-image-minimal
-@@ -797,12 +835,16 @@ Section.
-    #. *Change the working directory*: You need to locate the source
-       files in the local copy of the kernel Git repository. Change to
-       where the kernel source code is before making your edits to the
--      ``calibrate.c`` file::
-+      ``calibrate.c`` file:
-+
-+      .. code-block:: console
- 
-          $ cd ~/linux-yocto-4.12/init
- 
-    #. *Edit the source file*: Edit the ``calibrate.c`` file to have the
--      following changes::
-+      following changes:
-+
-+      .. code-block:: c
- 
-          void calibrate_delay(void)
-          {
-@@ -822,7 +864,9 @@ Section.
-                     */
- 
- #. *Stage and Commit Your Changes:* Use standard Git commands to stage
--   and commit the changes you just made::
-+   and commit the changes you just made:
-+
-+   .. code-block:: console
- 
-       $ git add calibrate.c
-       $ git commit -m "calibrate.c - Added some printk statements"
-@@ -837,7 +881,9 @@ Section.
-    updated kernel source files. Add
-    :term:`SRC_URI` and
-    :term:`SRCREV` statements similar
--   to the following to your :ref:`structure-build-conf-local.conf`::
-+   to the following to your :ref:`structure-build-conf-local.conf`:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build/conf
- 
-@@ -857,14 +903,18 @@ Section.
- 
- #. *Build the Image:* With the source modified, your changes staged and
-    committed, and the :ref:`structure-build-conf-local.conf` file pointing to the kernel files,
--   you can now use BitBake to build the image::
-+   you can now use BitBake to build the image:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake core-image-minimal
- 
- #. *Boot the image*: Boot the modified image in the QEMU emulator using
-    this command. When prompted to login to the QEMU console, use "root"
--   with no password::
-+   with no password:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ runqemu qemux86
-@@ -873,7 +923,7 @@ Section.
-    changes rapidly scroll by. If not, use these commands to see your
-    changes:
- 
--   .. code-block:: none
-+   .. code-block:: console
- 
-       root@qemux86:~# dmesg | less
- 
-@@ -883,7 +933,9 @@ Section.
- 
- #. *Generate the Patch File:* Once you are sure that your patch works
-    correctly, you can generate a ``*.patch`` file in the kernel source
--   repository::
-+   repository:
-+
-+   .. code-block:: console
- 
-       $ cd ~/linux-yocto-4.12/init
-       $ git format-patch -1
-@@ -896,14 +948,18 @@ Section.
-    ``meta-mylayer``. When the layer was created using the
-    ``yocto-create`` script, no additional hierarchy was created to
-    support patches. Before moving the patch file, you need to add
--   additional structure to your layer using the following commands::
-+   additional structure to your layer using the following commands:
-+
-+   .. code-block:: console
- 
-       $ cd ~/meta-mylayer
-       $ mkdir -p recipes-kernel recipes-kernel/linux/linux-yocto
- 
-    Once you have created this
-    hierarchy in your layer, you can move the patch file using the
--   following command::
-+   following command:
-+
-+   .. code-block:: console
- 
-       $ mv ~/linux-yocto-4.12/init/0001-calibrate.c-Added-some-printk-statements.patch ~/meta-mylayer/recipes-kernel/linux/linux-yocto
- 
-@@ -931,7 +987,9 @@ Section.
-       To build ``core-image-minimal`` again and see the effects of your patch,
-       you can essentially eliminate the temporary source files saved in
-       ``bitbake-builds/build/tmp/work/...`` and residual effects of the build by entering
--      the following sequence of commands::
-+      the following sequence of commands:
-+
-+      .. code-block:: console
- 
-          $ cd bitbake-builds/build
-          $ bitbake -c cleanall linux-yocto
-@@ -976,7 +1034,9 @@ environment, you must do the following:
- -  You must be sure of the state of your build's configuration in the
-    :term:`Source Directory`.
- 
---  Your build host must have the following two packages installed::
-+-  Your build host must have the following two packages installed:
-+
-+   .. code-block:: text
- 
-       libncurses5-dev
-       libtinfo-dev
-@@ -984,7 +1044,9 @@ environment, you must do the following:
- The following commands initialize the BitBake environment, run the
- :ref:`ref-tasks-kernel_configme`
- task, and launch ``menuconfig``. These commands assume the Source
--Directory's top-level folder is ``work``::
-+Directory's top-level folder is ``work``:
+ The :ref:`ref-classes-testimage` class runs tests on an image when called using the
+-following::
++following:
 +
 +.. code-block:: console
  
-    $ cd work
-    $ source layers/openembedded-core/oe-init-build-env
-@@ -1046,7 +1108,9 @@ the ``.config`` file would be:
+    $ bitbake -c testimage image
  
- Within the ``.config`` file, you can see the kernel settings. For
- example, the following entry shows that symmetric multi-processor
--support is not set::
-+support is not set:
-+
-+.. code-block:: ini
+@@ -3172,7 +3198,9 @@ section in the Yocto Project Test Environment Manual.
  
-    # CONFIG_SMP is not set
- 
-@@ -1136,7 +1200,9 @@ It is simple to create a configuration fragment. One method is to use
- shell commands. For example, issuing the following from the shell
- creates a configuration fragment file named ``my_changes.cfg`` that enables
- multi-processor support within the kernel and disables the FPGA
--Configuration Framework::
-+Configuration Framework:
+ This class supports running automated tests against software development
+ kits (SDKs). The :ref:`ref-classes-testsdk` class runs tests on an SDK when called
+-using the following::
++using the following:
 +
 +.. code-block:: console
  
-    $ echo "CONFIG_SMP=y" >> my_changes.cfg
-    $ echo "# CONFIG_FPGA is not set" >> my_changes.cfg
-@@ -1155,7 +1221,9 @@ To create a configuration fragment using this method, follow these
- steps:
+    $ bitbake -c testsdk image
  
- #. *Complete a Build Through Kernel Configuration:* Complete a build at
--   least through the kernel configuration task as follows::
-+   least through the kernel configuration task as follows:
+@@ -3378,7 +3406,9 @@ There are three ways to configure the recipe for your machine:
+ 
+    -  ``UBOOT_CONFIG_BINARY[config]``: binary to select as the one to deploy in
+       :term:`DEPLOY_DIR_IMAGE`. The output of a U-Boot build may be more than
+-      one binary, for example::
++      one binary, for example:
 +
-+   .. code-block:: console
++      .. code-block:: text
  
-       $ bitbake linux-yocto -c kernel_configme -f
+          u-boot.bin
+          u-boot-with-spl.bin
+@@ -3445,7 +3475,9 @@ There are three ways to configure the recipe for your machine:
  
-@@ -1164,7 +1232,9 @@ steps:
-    your build state might become unknown, it is best to run this task
-    prior to starting ``menuconfig``.
- 
--#. *Launch menuconfig:* Run the ``menuconfig`` command::
-+#. *Launch menuconfig:* Run the ``menuconfig`` command:
+    -  ``binary``: binary to select as the one to deploy in
+       :term:`DEPLOY_DIR_IMAGE`. The output of a U-Boot build may be more than
+-      one binary, for example::
++      one binary, for example:
 +
-+   .. code-block:: console
++      .. code-block:: text
  
-       $ bitbake linux-yocto -c menuconfig
+          u-boot.bin
+          u-boot-with-spl.bin
+@@ -3862,7 +3894,9 @@ If an image is built it will generate a report in :term:`DEPLOY_DIR_IMAGE` for
+ all the packages used, it will also generate a file for all recipes used in the
+ build.
  
-@@ -1172,7 +1242,9 @@ steps:
-    to prepare a configuration fragment. The resulting file
-    ``fragment.cfg`` is placed in the
-    ``${``\ :term:`WORKDIR`\ ``}``
--   directory::
-+   directory:
-+
-+   .. code-block:: console
- 
-       $ bitbake linux-yocto -c diffconfig
- 
-@@ -1217,7 +1289,9 @@ Validating Configuration
- 
- You can use the
- :ref:`ref-tasks-kernel_configcheck`
--task to provide configuration validation::
-+task to provide configuration validation:
+-Example usage::
++Example usage:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto -c kernel_configcheck -f
+    $ bitbake -c generate_vex openssl
  
-@@ -1344,7 +1418,9 @@ To streamline the configuration, do the following:
-    successfully. Use this configuration file as your baseline.
+diff --git a/documentation/ref-manual/devtool-reference.rst b/documentation/ref-manual/devtool-reference.rst
+index 3445d1b4e8f6..79450b7dd456 100644
+--- a/documentation/ref-manual/devtool-reference.rst
++++ b/documentation/ref-manual/devtool-reference.rst
+@@ -22,7 +22,9 @@ Getting Help
  
- #. *Run Configure and Check Tasks:* Separately run the
--   :ref:`ref-tasks-kernel_configme` and :ref:`ref-tasks-kernel_configcheck` tasks::
-+   :ref:`ref-tasks-kernel_configme` and :ref:`ref-tasks-kernel_configcheck` tasks:
+ The ``devtool`` command line is organized similarly to Git in that it
+ has a number of sub-commands for each function. You can run
+-``devtool --help`` to see all the commands::
++``devtool --help`` to see all the commands:
++
++.. code-block:: console
+ 
+    $ devtool --help
+    NOTE: Starting bitbake server...
+@@ -73,7 +75,9 @@ has a number of sub-commands for each function. You can run
+ 
+ As directed in the general help output, you can
+ get more syntax on a specific command by providing the command name and
+-using ``--help``::
++using ``--help``:
++
++.. code-block:: console
+ 
+    $ devtool add --help
+    NOTE: Starting bitbake server...
+@@ -165,7 +169,9 @@ you. The source files the recipe uses should exist in an external area.
+ 
+ The following example creates and adds a new recipe named ``jackson`` to
+ a workspace layer the tool creates. The source code built by the recipes
+-resides in ``/home/user/sources/jackson``::
++resides in ``/home/user/sources/jackson``:
++
++.. code-block:: console
+ 
+    $ devtool add jackson /home/user/sources/jackson
+ 
+@@ -193,7 +199,9 @@ unpacking files from a remote URI. In some cases, you might want to
+ specify a source revision by branch, tag, or commit hash. You can
+ specify these options when using the ``devtool add`` command:
+ 
+--  To specify a source branch, use the ``--srcbranch`` option::
++-  To specify a source branch, use the ``--srcbranch`` option:
 +
 +   .. code-block:: console
  
-       $ bitbake linux-yocto -c kernel_configme -f
-       $ bitbake linux-yocto -c kernel_configcheck -f
-@@ -1377,7 +1453,9 @@ Expanding Variables
+       $ devtool add --srcbranch &DISTRO_NAME_NO_CAP; jackson /home/user/sources/jackson
  
- Sometimes it is helpful to determine what a variable expands to during a
- build. You can examine the value of a variable by running the ``bitbake-getvar``
+@@ -201,7 +209,9 @@ specify these options when using the ``devtool add`` command:
+    branch.
+ 
+ -  To specify a specific tag or commit hash, use the ``--srcrev``
+-   option::
++   option:
++
++   .. code-block:: console
+ 
+       $ devtool add --srcrev &DISTRO_REL_TAG; jackson /home/user/sources/jackson
+       $ devtool add --srcrev some_commit_hash /home/user/sources/jackson
+@@ -259,7 +269,9 @@ The ``devtool modify`` command extracts the source for a recipe, sets it
+ up as a Git repository if the source had not already been fetched from
+ Git, checks out a branch for development, and applies any patches from
+ the recipe as commits on top. You can use the following command to
+-checkout the source files::
++checkout the source files:
++
++.. code-block:: console
+ 
+    $ devtool modify recipe
+ 
+@@ -295,7 +307,9 @@ compile, and test the code.
+ 
+ When you are satisfied with the results and you have committed your
+ changes to the Git repository, you can then run the
+-``devtool update-recipe`` to create the patches and update the recipe::
++``devtool update-recipe`` to create the patches and update the recipe:
++
++.. code-block:: console
+ 
+    $ devtool update-recipe recipe
+ 
+@@ -306,7 +320,9 @@ Often, you might want to apply customizations made to your software in
+ your own layer rather than apply them to the original recipe. If so, you
+ can use the ``-a`` or ``--append`` option with the
+ ``devtool update-recipe`` command. These options allow you to specify
+-the layer into which to write an append file::
++the layer into which to write an append file:
++
++.. code-block:: console
+ 
+    $ devtool update-recipe recipe -a base-layer-directory
+ 
+@@ -356,7 +372,9 @@ variables in package recipes.
+       in the recipe).
+ 
+ As with all ``devtool`` commands, you can get help on the individual
 -command::
 +command:
 +
 +.. code-block:: console
  
-    $ bitbake-getvar -r virtual/kernel VARIABLE
+    $ devtool check-upgrade-status -h
+    NOTE: Starting bitbake server...
+@@ -374,7 +392,9 @@ command::
+ Unless you provide a specific recipe name on the command line, the
+ command checks all recipes in all configured layers.
  
-@@ -1393,13 +1471,17 @@ source directory. Follow these steps to clean up the version string:
+-Here is a partial example table that reports on all the recipes::
++Here is a partial example table that reports on all the recipes:
++
++.. code-block:: console
  
- #. *Discover the Uncommitted Changes:* Go to the kernel's locally cloned
-    Git repository (source directory) and use the following Git command
--   to list the files that have been changed, added, or removed::
-+   to list the files that have been changed, added, or removed:
+    $ devtool check-upgrade-status
+    ...
+@@ -456,7 +476,9 @@ files have been modified, the command preserves the modified files in a
+ separate "attic" subdirectory under the workspace layer.
+ 
+ Here is an example that resets the workspace directory that contains the
+-``mtr`` recipe::
++``mtr`` recipe:
++
++.. code-block:: console
+ 
+    $ devtool reset mtr
+    NOTE: Cleaning sysroot for recipe mtr...
+@@ -472,7 +494,9 @@ specified recipe in the specified layer and remove it from your workspace.
+ 
+ This is roughly equivalent to the ``devtool update-recipe`` command followed by
+ the ``devtool reset`` command. The changes must have been committed to the git
+-repository created by ``devtool``. Here is an example::
++repository created by ``devtool``. Here is an example:
++
++.. code-block:: console
+ 
+   $ devtool finish <recipe> <path/to/custom/layer>
+ 
+@@ -488,7 +512,9 @@ Use the ``devtool build`` command to build your recipe. The
+ When you use the ``devtool build`` command, you must supply the root
+ name of the recipe (i.e. do not provide versions, paths, or extensions).
+ You can use either the ``-s`` or the ``--disable-parallel-make`` options to
+-disable parallel makes during the build. Here is an example::
++disable parallel makes during the build. Here is an example:
++
++.. code-block:: console
+ 
+    $ devtool build recipe
+ 
+@@ -504,7 +530,9 @@ device for testing. For proper integration into a final image, you need
+ to edit your custom image recipe appropriately.
+ 
+ When you use the ``devtool build-image`` command, you must supply the
+-name of the image. This command has no command line options::
++name of the image. This command has no command line options:
++
++.. code-block:: console
+ 
+    $ devtool build-image image
+ 
+@@ -514,7 +542,9 @@ Deploying Your Software on the Target Machine
+ =============================================
+ 
+ Use the ``devtool deploy-target`` command to deploy the recipe's build
+-output to the live target machine::
++output to the live target machine:
++
++.. code-block:: console
+ 
+    $ devtool deploy-target recipe target
+ 
+@@ -585,7 +615,9 @@ Use the ``devtool undeploy-target`` command to remove deployed build
+ output from the target machine. For the ``devtool undeploy-target``
+ command to work, you must have previously used the
+ ":ref:`devtool deploy-target <ref-manual/devtool-reference:deploying your software on the target machine>`"
+-command::
++command:
++
++.. code-block:: console
+ 
+    $ devtool undeploy-target recipe target
+ 
+@@ -604,13 +636,17 @@ new workspace layer, it is populated with the ``README`` file and the
+ ``conf`` directory only.
+ 
+ The following example creates a new workspace layer in your current
+-working and by default names the workspace layer "workspace"::
++working and by default names the workspace layer "workspace":
++
++.. code-block:: console
+ 
+    $ devtool create-workspace
+ 
+ You can create a workspace layer anywhere by supplying a pathname with
+ the command. The following command creates a new workspace layer named
+-"new-workspace"::
++"new-workspace":
++
++.. code-block:: console
+ 
+    $ devtool create-workspace /home/user/new-workspace
+ 
+@@ -623,13 +659,17 @@ Use the ``devtool status`` command to list the recipes currently in your
+ workspace. Information includes the paths to their respective external
+ source trees.
+ 
+-The ``devtool status`` command has no command-line options::
++The ``devtool status`` command has no command-line options:
++
++.. code-block:: console
+ 
+    $ devtool status
+ 
+ Here is sample output after using
+ :ref:`devtool add <ref-manual/devtool-reference:adding a new recipe to the workspace layer>`
+-to create and add the ``mtr_0.86.bb`` recipe to the ``workspace`` directory::
++to create and add the ``mtr_0.86.bb`` recipe to the ``workspace`` directory:
++
++.. code-block:: console
+ 
+    $ devtool status
+    mtr:/home/user/bitbake-builds/build/workspace/sources/mtr (/home/user/bitbake-builds/build/workspace/recipes/mtr/mtr_0.86.bb)
+diff --git a/documentation/ref-manual/faq.rst b/documentation/ref-manual/faq.rst
+index 7dec928827d5..e9b47e26efb2 100644
+--- a/documentation/ref-manual/faq.rst
++++ b/documentation/ref-manual/faq.rst
+@@ -237,7 +237,9 @@ file.
+ 
+ Here is the applicable code for setting various proxy types in the
+ ``.wgetrc`` file. By default, these settings are disabled with comments.
+-To use them, remove the comments::
++To use them, remove the comments:
++
++.. code-block:: text
+ 
+    # You can set the default proxies for Wget to use for http, https, and ftp.
+    # They will override the value in the environment.
+@@ -312,7 +314,9 @@ Why does the build fail with ``iconv.h`` problems?
+ 
+ When you try to build a native recipe, you may get an error message that
+ indicates that GNU ``libiconv`` is not in use but ``iconv.h`` has been
+-included from ``libiconv``::
++included from ``libiconv``:
++
++.. code-block:: text
+ 
+    #error GNU libiconv not in use but included iconv.h is from libiconv
+ 
+@@ -514,7 +518,9 @@ directly to the build machine's root file system. Consequently, the build
+ system uses paths within the Build Directory for ``DESTDIR``, ``bindir``
+ and related variables. To better understand this, consider the following
+ two paths (artificially broken across lines for readability) where the
+-first is relatively normal and the second is not::
++first is relatively normal and the second is not:
++
++.. code-block:: text
+ 
+    /home/user/poky-bootchart2/build/tmp/work/i586-poky-linux/zlib/
+       1.2.8-r0/sysroot-destdir/usr/bin
+@@ -578,7 +584,9 @@ How do I disable the cursor on my touchscreen device?
+ You need to create a form factor file as described in the
+ ":ref:`bsp-manual/bsp:miscellaneous bsp-specific recipe files`" section in
+ the Yocto Project Board Support Packages (BSP) Developer's Guide. Set
+-the ``HAVE_TOUCHSCREEN`` variable equal to one as follows::
++the ``HAVE_TOUCHSCREEN`` variable equal to one as follows:
++
++.. code-block:: shell
+ 
+    HAVE_TOUCHSCREEN=1
+ 
+@@ -592,7 +600,9 @@ to add a BSP-specific netbase that includes an interfaces file. See the
+ the Yocto Project Board Support Packages (BSP) Developer's Guide for
+ information on creating these types of miscellaneous recipe files.
+ 
+-For example, add the following files to your layer::
++For example, add the following files to your layer:
++
++.. code-block:: text
+ 
+    meta-MACHINE/recipes-bsp/netbase/netbase/MACHINE/interfaces
+    meta-MACHINE/recipes-bsp/netbase/netbase_5.0.bbappend
+diff --git a/documentation/ref-manual/features.rst b/documentation/ref-manual/features.rst
+index 89143344a841..e26062df3742 100644
+--- a/documentation/ref-manual/features.rst
++++ b/documentation/ref-manual/features.rst
+@@ -26,7 +26,9 @@ One method you can use to determine which recipes are checking to see if
+ a particular feature is contained or not is to ``grep`` through the
+ :term:`Metadata` for the feature. Here is an example that
+ discovers the recipes whose build is potentially changed based on a
+-given feature::
++given feature:
++
++.. code-block:: console
+ 
+    $ cd openembedded-core
+    $ git grep 'contains.*MACHINE_FEATURES.*feature'
+diff --git a/documentation/ref-manual/fragments.rst b/documentation/ref-manual/fragments.rst
+index c5640b826eae..5be08a5cdfb0 100644
+--- a/documentation/ref-manual/fragments.rst
++++ b/documentation/ref-manual/fragments.rst
+@@ -70,25 +70,33 @@ From the list obtained with the :ref:`ref-bitbake-config-build-list-fragments`
+ command, you can determine which fragments can be enabled for your build.
+ 
+ For example, the following command would enable the
+-:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment::
++:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build enable-fragment core/yocto/sstate-mirror-cdn
+ 
+ .. note::
+ 
+-   Multiple fragments can be enabled at once with the same command::
++   Multiple fragments can be enabled at once with the same command:
 +
 +   .. code-block:: console
  
-       $ git status
+       $ bitbake-config-build enable-fragment <fragment1> <fragment2> ...
  
- #. *Commit the Changes:* You should commit those changes to the kernel
-    source tree regardless of whether or not you will save, export, or
--   use the changes::
-+   use the changes:
+ :term:`Built-in fragments <Built-in Fragment>` are enabled the same way, and
+ their values are defined from the command-line directly. For example, the
+ following command sets the ``qemuarm64`` :term:`MACHINE` through the
+-:ref:`ref-fragments-builtin-core-machine` fragment::
++:ref:`ref-fragments-builtin-core-machine` fragment:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build enable-fragment machine/qemuarm64
+ 
+ This fragment can be overridden from the command-line by setting it to another
+-value, for example::
++value, for example:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build enable-fragment machine/qemux86-64
+ 
+@@ -116,18 +124,24 @@ command. The list of enabled fragments can be obtained with
+ :ref:`ref-bitbake-config-build-list-fragments`.
+ 
+ For example, the following command disables the
+-:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment::
++:ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build disable-fragment core/yocto/sstate-mirror-cdn
+ 
+ Likewise, :term:`Built-in Fragments <Built-in Fragment>` are disabled the
+-same way. For example, this would disable the ``machine/qemuarm64`` fragment::
++same way. For example, this would disable the ``machine/qemuarm64`` fragment:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build disable-fragment machine/qemuarm64
+ 
+ .. note::
+ 
+-   Multiple fragments can be disabled at once with the same command::
++   Multiple fragments can be disabled at once with the same command:
 +
 +   .. code-block:: console
  
-       $ git add
-       $ git commit -s -a -m "getting rid of -dirty"
-@@ -1451,7 +1533,9 @@ Here are some basic steps you can use to work with your own sources:
-    ``defconfig`` file or configuration fragment files in your layer.
-    When you use the ``linux-yocto-custom.bb`` recipe, you must specify a
-    configuration. If you do not have a ``defconfig`` file, you can run
--   the following::
-+   the following:
+       $ bitbake-config-build disable-fragment <fragment1> <fragment2>
+ 
+@@ -140,7 +154,9 @@ The :ref:`ref-bitbake-config-build-disable-all-fragments` command disables all o
+ currently enabled fragments.  The list of enabled fragments can be obtained with
+ :ref:`ref-bitbake-config-build-list-fragments`.
+ 
+-This command is run without arguments::
++This command is run without arguments:
++
++.. code-block:: console
+ 
+    $ bitbake-config-build disable-all-fragments
+ 
+diff --git a/documentation/ref-manual/images.rst b/documentation/ref-manual/images.rst
+index 8b287505c8f3..72fbdd61b9c8 100644
+--- a/documentation/ref-manual/images.rst
++++ b/documentation/ref-manual/images.rst
+@@ -28,7 +28,9 @@ image you want.
+        INCOMPATIBLE_LICENSE:pn-your-image-name = "GPL-3.0* LGPL-3.0*"
+ 
+ From within the :term:`OpenEmbedded-Core (OE-Core)` Git repository, you can use the following
+-command to display the list of directories that contain image recipe files::
++command to display the list of directories that contain image recipe files:
++
++.. code-block:: console
+ 
+    $ ls meta*/recipes*/images/*.bb
+ 
+diff --git a/documentation/ref-manual/qa-checks.rst b/documentation/ref-manual/qa-checks.rst
+index 14e3632ce6b8..586eda09c791 100644
+--- a/documentation/ref-manual/qa-checks.rst
++++ b/documentation/ref-manual/qa-checks.rst
+@@ -354,7 +354,9 @@ see the section describing the
+ 
+ The ``/usr/share/info/dir`` should not be packaged. Add the following
+ line to your :ref:`ref-tasks-install` task or to your
+-``do_install:append`` within the recipe as follows::
++``do_install:append`` within the recipe as follows:
++
++.. code-block:: text
+ 
+    rm ${D}${infodir}/dir
+ 
+@@ -530,7 +532,9 @@ This check looks for evidence of "fuzz" when applying patches within the :ref:`r
+ task. Patch fuzz is a situation when the ``patch`` tool ignores some of the context
+ lines in order to apply the patch. Consider this example:
+ 
+-Patch to be applied::
++Patch to be applied:
++
++.. code-block:: diff
+ 
+    --- filename
+    +++ filename
+@@ -542,7 +546,9 @@ Patch to be applied::
+     context line 5
+     context line 6
+ 
+-Original source code::
++Original source code:
++
++.. code-block:: text
+ 
+    different context line 1
+    different context line 2
+@@ -551,7 +557,9 @@ Original source code::
+    different context line 5
+    different context line 6
+ 
+-Outcome (after applying patch with fuzz)::
++Outcome (after applying patch with fuzz):
++
++.. code-block:: text
+ 
+    different context line 1
+    different context line 2
+@@ -571,14 +579,18 @@ patched file to still compile without errors.
+ *How to eliminate patch fuzz warnings*
+ 
+ Use the ``devtool`` command as explained by the warning. First, unpack the
+-source into devtool workspace::
++source into devtool workspace:
++
++.. code-block:: console
+ 
+    $ devtool modify <recipe>
+ 
+ This will apply all of the patches, and create new commits out of them in
+ the workspace --- with the patch context updated.
+ 
+-Then, replace the patches in the recipe layer::
++Then, replace the patches in the recipe layer:
++
++.. code-block:: console
+ 
+    $ devtool finish --force-patch-refresh <recipe> <layer_path>
+ 
+diff --git a/documentation/ref-manual/structure.rst b/documentation/ref-manual/structure.rst
+index 676d274c9af3..b8266b228503 100644
+--- a/documentation/ref-manual/structure.rst
++++ b/documentation/ref-manual/structure.rst
+@@ -156,7 +156,9 @@ When you run this script, your Yocto Project environment is set up, a
+ :term:`Build Directory` is created, your working directory becomes the
+ :term:`Build Directory`, and you are presented with some simple
+ suggestions as to what to do next, including a list of some possible
+-targets to build. Here is an example::
++targets to build. Here is an example:
++
++.. code-block:: console
+ 
+    $ source oe-init-build-env
+ 
+@@ -200,7 +202,9 @@ you provide a :term:`Build Directory` argument when you ``source`` the script,
+ you direct the OpenEmbedded build system to create a :term:`Build Directory` of
+ your choice. For example, the following command creates a
+ :term:`Build Directory` named ``mybuilds/`` that is outside of the
+-:term:`Source Directory`::
++:term:`Source Directory`:
++
++.. code-block:: console
+ 
+    $ source oe-init-build-env ~/mybuilds
+ 
+@@ -321,7 +325,9 @@ The source ``local.conf.sample`` file used depends on the
+ Because the script variable points to the source of the
+ ``local.conf.sample`` file, this implies that you can configure your
+ build environment from any layer by setting the variable in the
+-top-level build environment setup script as follows::
++top-level build environment setup script as follows:
++
++.. code-block:: shell
+ 
+    TEMPLATECONF=your_layer/conf/templates/your_template_name
+ 
+@@ -355,7 +361,9 @@ file used depends on the :term:`TEMPLATECONF` script variable, which
+ defaults to :oecore_path:`meta/conf/templates/default` . Because the script
+ variable points to the source of the ``bblayers.conf.sample`` file, this
+ implies that you can base your build from any layer by setting the
+-variable in the top-level build environment setup script as follows::
++variable in the top-level build environment setup script as follows:
++
++.. code-block:: shell
+ 
+    TEMPLATECONF=your_layer/conf/templates/your_template_name
+ 
+@@ -382,7 +390,9 @@ want to access downloaded files (:term:`DL_DIR`).
+ This file can be shared for multiple build directories. For example,
+ :doc:`bitbake-setup <bitbake:bitbake-user-manual/bitbake-user-manual-environment-setup>`
+ makes the :ref:`structure-build-conf-site.conf` file a symbolic link to a common
+-:ref:`structure-build-conf-auto.conf` file::
++:ref:`structure-build-conf-auto.conf` file:
++
++.. code-block:: text
+ 
+    ├── poky-master-poky-distro_poky-machine_qemux86-64/
+    │   └── build/
+@@ -571,7 +581,9 @@ image again.
+ If you do accidentally delete files here, you will need to force them to
+ be re-created. In order to do that, you will need to know the target
+ that produced them. For example, these commands rebuild and re-create
+-the kernel files::
++the kernel files:
++
++.. code-block:: console
+ 
+    $ bitbake -c clean virtual/kernel
+    $ bitbake virtual/kernel
+@@ -666,7 +678,9 @@ recipe-specific :term:`WORKDIR` directories. Thus, the
+ This directory holds information that BitBake uses for accounting
+ purposes to track what tasks have run and when they have run. The
+ directory is sub-divided by architecture, package name, and version.
+-Here is an example::
++Here is an example:
++
++.. code-block:: text
+ 
+       stamps/all-poky-linux/distcc-config/1.0-r0.do_build-2fdd....2do
+ 
+diff --git a/documentation/ref-manual/system-requirements.rst b/documentation/ref-manual/system-requirements.rst
+index 71abdd62fae7..b41b7a9f6c1b 100644
+--- a/documentation/ref-manual/system-requirements.rst
++++ b/documentation/ref-manual/system-requirements.rst
+@@ -478,7 +478,9 @@ The ``install-buildtools`` script is the easiest of the three methods by
+ which you can get these tools. It downloads a pre-built :term:`buildtools`
+ installer and automatically installs the tools for you:
+ 
+-#. Execute the ``install-buildtools`` script. Here is an example::
++#. Execute the ``install-buildtools`` script. Here is an example:
 +
 +   .. code-block:: console
  
-       $ make defconfig
+       $ cd /path/to/bitbake-builds
+       $ ./layers/openembedded-core/scripts/install-buildtools \
+@@ -493,26 +495,34 @@ installer and automatically installs the tools for you:
+    installation is functional.
  
-@@ -1587,7 +1671,9 @@ Typically, you will need to set the following variables:
- 
- Depending on the build system used by the module sources, you might need
- to make some adjustments. For example, a typical module ``Makefile``
--looks much like the one provided with the ``hello-mod`` template::
-+looks much like the one provided with the ``hello-mod`` template:
-+
-+.. code-block:: make
- 
-    obj-m := hello.o
- 
-@@ -1666,26 +1752,36 @@ Here is an example that looks at what has changed in the ``emenlow``
- branch of the ``linux-yocto-3.19`` kernel. The lower commit range is the
- commit associated with the ``standard/base`` branch, while the upper
- commit range is the commit associated with the ``standard/emenlow``
--branch::
-+branch:
-+
-+.. code-block:: console
- 
-    $ git whatchanged origin/standard/base..origin/standard/emenlow
- 
--To see short, one line summaries of changes use the ``git log`` command::
-+To see short, one line summaries of changes use the ``git log`` command:
-+
-+.. code-block:: console
- 
-    $ git log --oneline origin/standard/base..origin/standard/emenlow
- 
--Use this command to see code differences for the changes::
-+Use this command to see code differences for the changes:
-+
-+.. code-block:: console
- 
-    $ git diff origin/standard/base..origin/standard/emenlow
- 
- Use this command to see the commit log messages and the text
--differences::
-+differences:
-+
-+.. code-block:: console
- 
-    $ git show origin/standard/base..origin/standard/emenlow
- 
- Use this command to create individual patches for each change. Here is
- an example that creates patch files for each commit and places them
--in your ``Documents`` directory::
-+in your ``Documents`` directory:
-+
-+.. code-block:: console
- 
-    $ git format-patch -o $HOME/Documents origin/standard/base..origin/standard/emenlow
- 
-@@ -1694,13 +1790,17 @@ Showing a Particular Feature or Branch Change
- 
- Tags in the Yocto Project kernel tree divide changes for significant
- features or branches. The ``git show`` tag command shows changes based
--on a tag. Here is an example that shows ``systemtap`` changes::
-+on a tag. Here is an example that shows ``systemtap`` changes:
-+
-+.. code-block:: console
- 
-    $ git show systemtap
- 
- You can use the ``git branch --contains`` tag command to
- show the branches that contain a particular feature. This command shows
--the branches that contain the ``systemtap`` feature::
-+the branches that contain the ``systemtap`` feature:
-+
-+.. code-block:: console
- 
-    $ git branch --contains systemtap
- 
-@@ -1755,7 +1855,9 @@ build.
-          searched during the build as potential feature directories.
- 
-    Continuing with the example, suppose the "test.scc" feature you are
--   adding has a ``test.scc`` file in the following directory::
-+   adding has a ``test.scc`` file in the following directory:
+    To avoid the need of ``sudo`` privileges, the ``install-buildtools``
+-   script will by default tell the installer to install in::
++   script will by default tell the installer to install in:
 +
 +   .. code-block:: text
  
-       my_recipe
-       |
-diff --git a/documentation/kernel-dev/concepts-appx.rst b/documentation/kernel-dev/concepts-appx.rst
-index 34b5628b5b98..27cd2dbbd5ea 100644
---- a/documentation/kernel-dev/concepts-appx.rst
-+++ b/documentation/kernel-dev/concepts-appx.rst
-@@ -343,7 +343,9 @@ To determine whether or not a given option is "hardware" or
- "non-hardware", the kernel Metadata in ``yocto-kernel-cache`` contains
- files that classify individual or groups of options as either hardware
- or non-hardware. To better show this, consider a situation where the
--``yocto-kernel-cache`` contains the following files::
-+``yocto-kernel-cache`` contains the following files:
+       /path/to/bitbake-builds/buildtools
+ 
+    If your host development system needs the additional tools provided
+    in the :term:`buildtools-extended` tarball, you can instead execute the
+-   ``install-buildtools`` script with the default parameters::
++   ``install-buildtools`` script with the default parameters:
++
++   .. code-block:: console
+ 
+       $ cd /path/to/bitbake-builds
+       $ ./layers/openembedded-core/scripts/install-buildtools
+ 
+    Alternatively if your host development system has a broken ``make``
+    version such that you only need a known good version of ``make``,
+-   you can use the ``--make-only`` option::
++   you can use the ``--make-only`` option:
++
++   .. code-block:: console
+ 
+       $ cd /path/to/bitbake-builds
+       $ ./layers/openembedded-core/scripts/install-buildtools --make-only
+ 
+ #. Source the tools environment setup script by using a command like the
+-   following::
++   following:
++
++   .. code-block:: console
+ 
+       $ source /path/to/bitbake-builds/buildtools/environment-setup-x86_64-pokysdk-linux
+ 
+@@ -536,15 +546,21 @@ steps:
+    and to :term:`buildtools`, :term:`buildtools-extended` or :term:`buildtools-make`.
+ 
+ #. Execute the installation script. Here is an example for the
+-   traditional installer::
++   traditional installer:
++
++   .. code-block:: console
+ 
+       $ sh ~/Downloads/x86_64-buildtools-nativesdk-standalone-&DISTRO;.sh
+ 
+-   Here is an example for the extended installer::
++   Here is an example for the extended installer:
++
++   .. code-block:: console
+ 
+       $ sh ~/Downloads/x86_64-buildtools-extended-nativesdk-standalone-&DISTRO;.sh
+ 
+-   An example for the make-only installer::
++   An example for the make-only installer:
++
++   .. code-block:: console
+ 
+       $ sh ~/Downloads/x86_64-buildtools-make-nativesdk-standalone-&DISTRO;.sh
+ 
+@@ -553,7 +569,9 @@ steps:
+    ``/home/your-username/buildtools``
+ 
+ #. As instructed by the installer script, you will have to source the tools
+-   environment setup script::
++   environment setup script:
++
++   .. code-block:: console
+ 
+       $ source /home/your_username/buildtools/environment-setup-x86_64-pokysdk-linux
+ 
+@@ -581,15 +599,21 @@ installer:
+    your build environment with the setup script
+    (:ref:`structure-core-script`).
+ 
+-#. Run the BitBake command to build the tarball::
++#. Run the BitBake command to build the tarball:
++
++   .. code-block:: console
+ 
+       $ bitbake buildtools-tarball
+ 
+-   or to build the extended tarball::
++   or to build the extended tarball:
++
++   .. code-block:: console
+ 
+       $ bitbake buildtools-extended-tarball
+ 
+-   or to build the make-only tarball::
++   or to build the make-only tarball:
++
++   .. code-block:: console
+ 
+       $ bitbake buildtools-make-tarball
+ 
+@@ -607,15 +631,21 @@ installer:
+    does not meet the Git, tar, or Python (or gcc) requirements.
+ 
+ #. On this machine, run the ``.sh`` file to install the tools. Here is an
+-   example for the traditional installer::
++   example for the traditional installer:
++
++   .. code-block:: console
+ 
+       $ sh ~/Downloads/x86_64-buildtools-nativesdk-standalone-&DISTRO;.sh
+ 
+-   For the extended installer::
++   For the extended installer:
++
++   .. code-block:: console
+ 
+       $ sh ~/Downloads/x86_64-buildtools-extended-nativesdk-standalone-&DISTRO;.sh
+ 
+-   And for the make-only installer::
++   And for the make-only installer:
++
++   .. code-block:: console
+ 
+       $ sh ~/Downloads/x86_64-buildtools-make-nativesdk-standalone-&DISTRO;.sh
+ 
+@@ -624,7 +654,9 @@ installer:
+    ``/home/your_username/buildtools``
+ 
+ #. Source the tools environment setup script by using a command like the
+-   following::
++   following:
++
++   .. code-block:: console
+ 
+       $ source /home/your_username/buildtools/environment-setup-x86_64-poky-linux
+ 
+diff --git a/documentation/ref-manual/tasks.rst b/documentation/ref-manual/tasks.rst
+index ca6d30ca8ca8..82148eb384ef 100644
+--- a/documentation/ref-manual/tasks.rst
++++ b/documentation/ref-manual/tasks.rst
+@@ -316,11 +316,15 @@ Patch files, by default, are ``*.patch`` and ``*.diff`` files created
+ and kept in a subdirectory of the directory holding the recipe file. For
+ example, consider the
+ :oe_git:`bluez5 </openembedded-core/tree/meta/recipes-connectivity/bluez5>`
+-recipe from the :term:`OpenEmbedded-Core (OE-Core)` layer::
++recipe from the :term:`OpenEmbedded-Core (OE-Core)` layer:
 +
 +.. code-block:: text
  
-    yocto-kernel-cache/features/drm-psb/hardware.cfg
-    yocto-kernel-cache/features/kgdb/hardware.cfg
-@@ -382,7 +384,9 @@ Here are explanations for the various files:
-    (i.e. ``hardware.kcf`` or ``non-hardware.kcf``).
+    meta/recipes-connectivity/bluez5
  
- Here is a specific example using the
--``kernel-cache/bsp/mti-malta32/hardware.cfg``::
-+``kernel-cache/bsp/mti-malta32/hardware.cfg``:
+-This recipe has two patch files located here::
++This recipe has two patch files located here:
 +
 +.. code-block:: text
  
-    CONFIG_SERIAL_8250
-    CONFIG_SERIAL_8250_CONSOLE
-diff --git a/documentation/kernel-dev/maint-appx.rst b/documentation/kernel-dev/maint-appx.rst
-index 36ce77e89074..f49e12b4ae08 100644
---- a/documentation/kernel-dev/maint-appx.rst
-+++ b/documentation/kernel-dev/maint-appx.rst
-@@ -28,7 +28,9 @@ in the Yocto Project Linux kernel in any clone of the Yocto Project
- Linux kernel source repository and ``yocto-kernel-cache`` Git trees. For
- example, the following commands clone the Yocto Project baseline Linux
- kernel that branches off ``linux.org`` version 4.12 and the
--``yocto-kernel-cache``, which contains stores of kernel Metadata::
-+``yocto-kernel-cache``, which contains stores of kernel Metadata:
+    meta/recipes-connectivity/bluez5/bluez5
+ 
+@@ -497,7 +501,9 @@ Removes all output files for a target from the
+ :ref:`ref-tasks-install`, and
+ :ref:`ref-tasks-package`).
+ 
+-You can run this task using BitBake as follows::
++You can run this task using BitBake as follows:
 +
 +.. code-block:: console
  
-    $ git clone https://git.yoctoproject.org/linux-yocto-4.12
-    $ git clone https://git.yoctoproject.org/yocto-kernel-cache
-@@ -41,14 +43,18 @@ section.
+    $ bitbake -c clean recipe
  
- Once you have cloned the kernel Git repository and the cache of Metadata
- on your local machine, you can discover the branches that are available
--in the repository using the following Git command::
-+in the repository using the following Git command:
+@@ -522,20 +528,26 @@ downloaded source files for a target (i.e. the contents of
+ identical to the :ref:`ref-tasks-cleansstate` task
+ with the added removal of downloaded source files.
+ 
+-You can run this task using BitBake as follows::
++You can run this task using BitBake as follows:
 +
 +.. code-block:: console
  
-    $ git branch -a
+    $ bitbake -c cleanall recipe
  
- Checking out a branch allows you to work with a particular Yocto Linux
- kernel. For example, the following commands check out the
- "standard/beagleboard" branch of the Yocto Linux kernel repository and
--the "yocto-4.12" branch of the ``yocto-kernel-cache`` repository::
-+the "yocto-4.12" branch of the ``yocto-kernel-cache`` repository:
+ You should never use the :ref:`ref-tasks-cleanall` task in a normal
+ scenario. If you want to start fresh with the :ref:`ref-tasks-fetch` task,
+-use instead::
++use instead:
 +
 +.. code-block:: console
  
-    $ cd ~/linux-yocto-4.12
-    $ git checkout -b my-kernel-4.12 remotes/origin/standard/beagleboard
-@@ -108,7 +114,9 @@ patch, or BSP:
+   $ bitbake -f -c fetch recipe
  
-    For a typical build, the target of the search is a feature
-    description in an ``.scc`` file whose name follows this format (e.g.
--   ``beaglebone-standard.scc`` and ``beaglebone-preempt-rt.scc``)::
-+   ``beaglebone-standard.scc`` and ``beaglebone-preempt-rt.scc``):
+ .. note::
+ 
+    The reason to prefer ``bitbake -f -c fetch`` is that the
+-   :ref:`ref-tasks-cleanall` task would break in some cases, such as::
++   :ref:`ref-tasks-cleanall` task would break in some cases, such as:
 +
-+   .. code-block:: text
++   .. code-block:: console
  
-       bsp_root_name-kernel_type.scc
+       $ bitbake -c fetch    recipe
+       $ bitbake -c cleanall recipe-native
+@@ -562,7 +574,9 @@ target. Essentially, the :ref:`ref-tasks-cleansstate` task is identical to the
+ shared state (:ref:`sstate <overview-manual/concepts:shared state cache>`)
+ cache.
  
-@@ -218,7 +226,9 @@ build process generates a build tree that is separate from your kernel's
- local Git source repository tree. This build tree has a name that uses
- the following form, where ``${MACHINE}`` is the metadata name of the
- machine (BSP) and "kernel_type" is one of the Yocto Project supported
--kernel types (e.g. "standard")::
-+kernel types (e.g. "standard"):
+-You can run this task using BitBake as follows::
++You can run this task using BitBake as follows:
 +
-+.. code-block:: text
++.. code-block:: console
  
-    linux-${MACHINE}-kernel_type-build
+    $ bitbake -c cleansstate recipe
+ 
+@@ -586,7 +600,9 @@ scratch is guaranteed.
+ 
+    The :ref:`ref-tasks-cleansstate` task cannot remove sstate from a remote sstate
+    mirror. If you need to build a target from scratch using remote mirrors, use
+-   the "-f" option as follows::
++   the "-f" option as follows:
++
++   .. code-block:: console
+ 
+       $ bitbake -f -c do_cleansstate target
+ 
+@@ -725,7 +741,9 @@ changes made by the user with other methods (i.e. using
+ (:ref:`ref-tasks-menuconfig`). Once the
+ file of differences is created, it can be used to create a config
+ fragment that only contains the differences. You can invoke this task
+-from the command line as follows::
++from the command line as follows:
++
++.. code-block:: console
+ 
+    $ bitbake linux-yocto -c diffconfig
+ 
+@@ -755,7 +773,9 @@ Validates the configuration produced by the
+ configuration does not appear in the final ``.config`` file or when you
+ override a policy configuration in a hardware configuration fragment.
+ You can run this task explicitly and view the output by using the
+-following command::
++following command:
++
++.. code-block:: console
+ 
+    $ bitbake linux-yocto -c kernel_configcheck -f
+ 
+@@ -817,7 +837,9 @@ instead of the default defconfig. The saved defconfig contains the
+ differences between the default defconfig and the changes made by the
+ user using other methods (i.e. the
+ :ref:`ref-tasks-menuconfig` task. You
+-can invoke the task using the following command::
++can invoke the task using the following command:
++
++.. code-block:: console
+ 
+    $ bitbake linux-yocto -c savedefconfig
+ 
+diff --git a/documentation/ref-manual/terms.rst b/documentation/ref-manual/terms.rst
+index 7ace5a0f96a6..2af9290e3581 100644
+--- a/documentation/ref-manual/terms.rst
++++ b/documentation/ref-manual/terms.rst
+@@ -26,7 +26,9 @@ universal, the list includes them just in case:
+ 
+       When you name an append file, you can use the "``%``" wildcard character
+       to allow for matching recipe names. For example, suppose you have an
+-      append file named as follows::
++      append file named as follows:
++
++      .. code-block:: text
+ 
+          busybox_1.21.%.bbappend
+ 
+@@ -144,7 +146,9 @@ universal, the list includes them just in case:
+       </bitbake/tree/bin/bitbake-config-build>` command-line utility.
+ 
+       When declared, a built-in fragment follows the following naming
+-      convention::
++      convention:
++
++      .. code-block:: text
+ 
+          <fragment>:<variable name>
+ 
+@@ -154,7 +158,9 @@ universal, the list includes them just in case:
+       -  ``<variable name>`` is the name of the variable to be modified by this
+          fragment.
+ 
+-      For example::
++      For example:
++
++      .. code-block:: text
+ 
+          machine:MACHINE
+ 
+@@ -162,7 +168,9 @@ universal, the list includes them just in case:
+       the :term:`MACHINE` variable.
+ 
+       Setting the :term:`MACHINE` variable through this fragment must follow
+-      this syntax::
++      this syntax:
++
++      .. code-block:: text
+ 
+          machine/qemux86-64
+ 
+diff --git a/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst b/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst
+index 1c99a9e35124..0ec7677d2b18 100644
+--- a/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst
++++ b/documentation/ref-manual/ubuntu-debian-host-packages-nodocs.rst
+@@ -4,12 +4,16 @@ with a supported Ubuntu or Debian Linux distribution:
+ .. literalinclude:: ../tools/host_packages_scripts/ubuntu_essential.sh
+    :language: shell
+ 
+-You also need to ensure you have the ``en_US.UTF-8`` locale enabled::
++You also need to ensure you have the ``en_US.UTF-8`` locale enabled:
++
++.. code-block:: console
+ 
+    $ locale --all-locales | grep en_US.utf8
+ 
+ If this is not the case, you can reconfigure the ``locales`` package to add it
+-(requires an interactive shell)::
++(requires an interactive shell):
++
++.. code-block:: console
+ 
+    $ sudo dpkg-reconfigure locales
+ 
+@@ -18,7 +22,9 @@ If this is not the case, you can reconfigure the ``locales`` package to add it
+    -  If you are not in an interactive shell, ``dpkg-reconfigure`` will
+       not work as expected. To add the locale you will need to edit
+       ``/etc/locale.gen`` file to add/uncomment the ``en_US.UTF-8`` locale.
+-      A simple way to do this as root is::
++      A simple way to do this as root is:
++
++      .. code-block:: console
+ 
+          $ echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
+          $ locale-gen
+@@ -26,7 +32,9 @@ If this is not the case, you can reconfigure the ``locales`` package to add it
+    -  If your build system has the ``oss4-dev`` package installed, you
+       might experience QEMU build failures due to the package installing
+       its own custom ``/usr/include/linux/soundcard.h`` on the Debian
+-      system. If you run into this situation, try either of these solutions::
++      system. If you run into this situation, try either of these solutions:
++
++      .. code-block:: console
+ 
+          $ sudo apt build-dep qemu
+          $ sudo apt remove oss4-dev
+diff --git a/documentation/ref-manual/variables.rst b/documentation/ref-manual/variables.rst
+index 88438fd5210a..2a14a663bf51 100644
+--- a/documentation/ref-manual/variables.rst
++++ b/documentation/ref-manual/variables.rst
+@@ -203,7 +203,9 @@ system and gives an overview of their function and contents.
+       system. Separate multiple entries using spaces.
+ 
+       As an example, use the following form to add an ``shlib`` provider of
+-      shlibname in packagename with the optional version::
++      shlibname in packagename with the optional version:
++
++      .. code-block:: text
+ 
+          shlibname:packagename[_version]
+ 
+@@ -978,7 +980,9 @@ system and gives an overview of their function and contents.
+       BitBake remote server.
+ 
+       Use the following format to export the variable to the BitBake
+-      environment::
++      environment:
++
++      .. code-block:: console
+ 
+          $ export BBSERVER=localhost:$port
+ 
+@@ -1031,7 +1035,9 @@ system and gives an overview of their function and contents.
+    :term:`BP`
+       The base recipe name and version but without any special recipe name
+       suffix (i.e. ``-native``, ``lib64-``, and so forth). :term:`BP` is
+-      comprised of the following::
++      comprised of the following:
++
++      .. code-block:: text
+ 
+          ${BPN}-${PV}
+ 
+@@ -2152,7 +2158,9 @@ system and gives an overview of their function and contents.
+       The destination directory. The location in the :term:`Build Directory`
+       where components are installed by the
+       :ref:`ref-tasks-install` task. This location defaults
+-      to::
++      to:
++
++      .. code-block:: text
+ 
+          ${WORKDIR}/image
+ 
+@@ -2646,7 +2654,9 @@ system and gives an overview of their function and contents.
+       You can set this directory by defining the :term:`DL_DIR` variable in the
+       :ref:`structure-build-conf-local.conf` file. This directory is self-maintaining and you
+       should not have to touch it. By default, the directory is
+-      ``downloads`` in the :term:`Build Directory`::
++      ``downloads`` in the :term:`Build Directory`:
++
++      .. code-block:: text
+ 
+          #DL_DIR ?= "${TOPDIR}/downloads"
+ 
+@@ -3044,7 +3054,9 @@ system and gives an overview of their function and contents.
+       The set list of commands you can configure using the
+       :term:`EXTRA_USERS_PARAMS` is shown in the
+       :ref:`ref-classes-extrausers` class. These commands map to the normal
+-      Unix commands of the same names::
++      Unix commands of the same names:
++
++      .. code-block:: text
+ 
+          # EXTRA_USERS_PARAMS = "\
+          # useradd -p '' tester; \
+@@ -3059,7 +3071,9 @@ system and gives an overview of their function and contents.
+       ``useradd`` or ``usermod``, but only hashed.
+ 
+       Here is an example that adds two users named "tester-jim" and "tester-sue" and assigns
+-      passwords. First on host, create the (escaped) password hash::
++      passwords. First on host, create the (escaped) password hash:
++
++      .. code-block:: text
+ 
+          printf "%q" $(mkpasswd -m sha256crypt tester01)
+ 
+@@ -3337,7 +3351,9 @@ system and gives an overview of their function and contents.
+ 
+       You can take advantage of this searching behavior in useful ways. For
+       example, consider a case where there is the following directory structure
+-      for general and machine-specific configurations::
++      for general and machine-specific configurations:
++
++      .. code-block:: text
+ 
+          files/defconfig
+          files/MACHINEA/defconfig
+@@ -3808,7 +3824,9 @@ system and gives an overview of their function and contents.
+ 
+       -  Use the script file from the U-Boot shell. The name of the script in
+          FIT image is ``bootscr-${FIT_UBOOT_ENV}``. This example loads the FIT
+-         image from a TFTP server::
++         image from a TFTP server:
++
++         .. code-block:: shell
+ 
+             tftp $loadaddr $fit_tftp_path
+             source $loadaddr#bootscr-boot.cmd
+@@ -4510,7 +4528,9 @@ system and gives an overview of their function and contents.
+    :term:`IMAGE_MANIFEST`
+       The manifest file for the image. This file lists all the installed
+       packages that make up the image. The file contains package
+-      information on a line-per-package basis as follows::
++      information on a line-per-package basis as follows:
++
++      .. code-block:: text
+ 
+           packagename packagearch version
+ 
+@@ -4701,7 +4721,9 @@ system and gives an overview of their function and contents.
+       the generated image, a requested size for the image, and requested
+       additional free disk space to be added to the image. Programatically,
+       the build system determines the final size of the generated image as
+-      follows::
++      follows:
++
++      .. code-block:: text
+ 
+          if (image-du * overhead) < rootfs-size:
+              internal-rootfs-size = rootfs-size + xspace
+@@ -5826,7 +5848,9 @@ system and gives an overview of their function and contents.
+       Provides a short description of a configuration fragment. You use
+       this variable in the ``.scc`` file that describes a configuration
+       fragment file. Here is the variable used in a file named ``smp.scc``
+-      to describe SMP being enabled::
++      to describe SMP being enabled:
++
++      .. code-block:: text
+ 
+           define KFEATURE_DESCRIPTION "Enable SMP"
+ 
+@@ -5878,7 +5902,9 @@ system and gives an overview of their function and contents.
+ 
+       -  ``prefer-modules``: prefer a kernel configuration to be set as ``m``
+          instead of the default value ``y`` if the kernel configuration was
+-         defined as follows::
++         defined as follows:
++
++         .. code-block:: ini
+ 
+             CONFIG_FOO=y # OVERRIDE:$MODULE_OR_Y
+ 
+@@ -6099,7 +6125,9 @@ system and gives an overview of their function and contents.
+          LICENSE_FLAGS_DETAILS[FooBar-EULA] = "For further details, see https://example.com/eula."
+ 
+       If ``Foobar-EULA`` isn't in :term:`LICENSE_FLAGS_ACCEPTED`, the
+-      error message is more useful::
++      error message is more useful:
++
++      .. code-block:: text
+ 
+         Has a restricted license 'FooBar-EULA' which is not listed in your LICENSE_FLAGS_ACCEPTED.
+         For further details, see https://example.com/eula.
+@@ -6153,7 +6181,9 @@ system and gives an overview of their function and contents.
+       Defining this variable essentially sets the Linux kernel
+       configuration item ``CONFIG_LOCALVERSION``, which is visible through
+       the ``uname`` command. Here is an example that shows the extension
+-      assuming it was set as previously shown::
++      assuming it was set as previously shown:
++
++      .. code-block:: console
+ 
+          $ uname -r
+          3.7.0-rc8-custom
+@@ -6577,7 +6607,9 @@ system and gives an overview of their function and contents.
+       target systems to be put into different subdirectories of the same
+       output directory.
+ 
+-      The default value of this variable is::
++      The default value of this variable is:
++
++      .. code-block:: text
+ 
+          ${PACKAGE_ARCH}${TARGET_VENDOR}-${TARGET_OS}
+ 
+@@ -6937,7 +6969,9 @@ system and gives an overview of their function and contents.
+          Project Development Tasks Manual for more information.
+ 
+    :term:`P`
+-      The recipe name and version. :term:`P` is comprised of the following::
++      The recipe name and version. :term:`P` is comprised of the following:
++
++      .. code-block:: text
+ 
+          ${PN}-${PV}
+ 
+@@ -7291,7 +7325,9 @@ system and gives an overview of their function and contents.
+       recipe on a per-recipe basis. :term:`PACKAGECONFIG` blocks are defined in
+       recipes when you specify features and then arguments that define
+       feature behaviors. Here is the basic block structure (broken over
+-      multiple lines for readability)::
++      multiple lines for readability):
++
++      .. code-block:: text
+ 
+          PACKAGECONFIG ??= "f1 f2 f3 ..."
+          PACKAGECONFIG[f1] = "\
+@@ -7375,13 +7411,17 @@ system and gives an overview of their function and contents.
+ 
+       Consider the following example of a :ref:`ref-classes-cmake` recipe with a systemd service
+       in which :term:`PACKAGECONFIG` is used to transform the systemd service
+-      into a feature that can be easily enabled or disabled via :term:`PACKAGECONFIG`::
++      into a feature that can be easily enabled or disabled via :term:`PACKAGECONFIG`:
++
++      .. code-block:: text
+ 
+          example.c
+          example.service
+          CMakeLists.txt
+ 
+-      The ``CMakeLists.txt`` file contains::
++      The ``CMakeLists.txt`` file contains:
++
++      .. code-block:: cmake
+ 
+          if(WITH_SYSTEMD)
+             install(FILES ${PROJECT_SOURCE_DIR}/example.service DESTINATION /etc/systemd/systemd)
+@@ -7431,7 +7471,9 @@ system and gives an overview of their function and contents.
+ 
+    :term:`PACKAGES`
+       The list of packages the recipe creates. The default value is the
+-      following::
++      following:
++
++      .. code-block:: text
+ 
+          ${PN}-src ${PN}-dbg ${PN}-staticdev ${PN}-dev ${PN}-doc ${PN}-locale ${PACKAGE_BEFORE_PN} ${PN}
+ 
+@@ -7619,7 +7661,9 @@ system and gives an overview of their function and contents.
+    :term:`PKGD`
+       Points to the destination directory for files to be packaged before
+       they are split into individual packages. This directory defaults to
+-      the following::
++      the following:
++
++      .. code-block:: text
+ 
+          ${WORKDIR}/package
+ 
+@@ -7631,7 +7675,9 @@ system and gives an overview of their function and contents.
+       :ref:`ref-tasks-packagedata` task packages data
+       for each recipe and installs it into this shared area.
+       This directory defaults to the following, which you should not
+-      change::
++      change:
++
++      .. code-block:: text
+ 
+          ${TMPDIR}/pkgdata/${MACHINE}
+ 
+@@ -7644,7 +7690,9 @@ system and gives an overview of their function and contents.
+    :term:`PKGDEST`
+       Points to the parent directory for files to be packaged after they
+       have been split into individual packages. This directory defaults to
+-      the following::
++      the following:
++
++      .. code-block:: text
+ 
+          ${WORKDIR}/packages-split
+ 
+@@ -7655,7 +7703,9 @@ system and gives an overview of their function and contents.
+    :term:`PKGDESTWORK`
+       Points to a temporary work area where the
+       :ref:`ref-tasks-package` task saves package metadata.
+-      The :term:`PKGDESTWORK` location defaults to the following::
++      The :term:`PKGDESTWORK` location defaults to the following:
++
++      .. code-block:: text
+ 
+          ${WORKDIR}/pkgdata
+ 
+@@ -8912,7 +8962,9 @@ system and gives an overview of their function and contents.
+       As an example, assume a :term:`Source Directory`
+       top-level folder named ``bitbake-builds`` and a default :term:`Build Directory` at
+       ``bitbake-builds/build``. In this case, the work directory the build system
+-      uses to keep the unpacked recipe for ``db`` is the following::
++      uses to keep the unpacked recipe for ``db`` is the following:
++
++      .. code-block:: text
+ 
+          bitbake-builds/build/tmp/work/qemux86-poky-linux/db/5.1.19-r3/sources/db-5.1.19
+ 
+@@ -9067,7 +9119,9 @@ system and gives an overview of their function and contents.
+       The manifest file for the host part of the SDK. This file lists all
+       the installed packages that make up the host part of the SDK. The
+       file contains package information on a line-per-package basis as
+-      follows::
++      follows:
++
++      .. code-block:: text
+ 
+          packagename packagearch version
+ 
+@@ -9198,7 +9252,9 @@ system and gives an overview of their function and contents.
+       The manifest file for the target part of the SDK. This file lists all
+       the installed packages that make up the target part of the SDK. The
+       file contains package information on a line-per-package basis as
+-      follows::
++      follows:
++
++      .. code-block:: text
+ 
+          packagename packagearch version
+ 
+@@ -9278,7 +9334,9 @@ system and gives an overview of their function and contents.
+ 
+    :term:`SDKIMAGE_FEATURES`
+       Equivalent to :term:`IMAGE_FEATURES`. However, this variable applies to
+-      the SDK generated from an image using the following command::
++      the SDK generated from an image using the following command:
++
++      .. code-block:: console
+ 
+          $ bitbake -c populate_sdk imagename
+ 
+@@ -9406,7 +9464,9 @@ system and gives an overview of their function and contents.
+ 
+        SIGGEN_LOCKEDSIGS += "bc:do_compile:09772aa4532512baf96d433484f27234d4b7c11dd9cda0d6f56fa1b7ce6f25f0"
+ 
+-     You can obtain the signature of all the tasks for the recipe ``bc`` using::
++     You can obtain the signature of all the tasks for the recipe ``bc`` using:
++
++     .. code-block:: console
+ 
+        $ bitbake -S none bc
+ 
+@@ -9556,14 +9616,18 @@ system and gives an overview of their function and contents.
+ 
+          The recommended way to do that is by setting the following parameters
+          in ``$HOME/.netrc`` (``$HOME`` being the :term:`build host` home
+-         directory)::
++         directory):
++
++         .. code-block:: text
+ 
+             machine example.com
+             login <user>
+             password <password>
+ 
+          This file requires permissions set to ``400`` or ``600`` to prevent
+-         other users from reading the file::
++         other users from reading the file:
++
++         .. code-block:: console
+ 
+             $ chmod 600 "$HOME/.netrc"
+ 
+@@ -9637,7 +9701,9 @@ system and gives an overview of their function and contents.
+          ANNOTATION2 = "Second annotation for recipe"
+          SPDX_CUSTOM_ANNOTATION_VARS = "ANNOTATION1 ANNOTATION2"
+ 
+-      This will add a new block to the recipe ``.sdpx.json`` output::
++      This will add a new block to the recipe ``.sdpx.json`` output:
++
++      .. code-block:: json
+ 
+          "annotations": [
+            {
+@@ -10080,7 +10146,9 @@ system and gives an overview of their function and contents.
+ 
+       To make such a change, it is recommended to customize the
+       ``psplash`` recipe in a custom layer. Here is an example structure for
+-      an ``ACME`` board::
++      an ``ACME`` board:
++
++      .. code-block:: text
+ 
+           meta-acme/recipes-core/psplash
+           ├── files
+@@ -11347,7 +11415,9 @@ system and gives an overview of their function and contents.
+       packages specified by this variable are part of the toolchain set
+       that runs on the :term:`SDKMACHINE`, and each
+       package should usually have the prefix ``nativesdk-``. For example,
+-      consider the following command when building an SDK::
++      consider the following command when building an SDK:
++
++      .. code-block:: console
+ 
+          $ bitbake -c populate_sdk imagename
+ 
+@@ -11612,7 +11682,9 @@ system and gives an overview of their function and contents.
+          UBOOT_CONFIG_BINARY[bar] = "binary2"
+ 
+       It specifies the binary to select as the one to deploy in :term:`DEPLOY_DIR_IMAGE`.
+-      The output of a U-Boot build may be more than one binary, for example::
++      The output of a U-Boot build may be more than one binary, for example:
++
++      .. code-block:: text
+ 
+          u-boot.bin
+          u-boot-with-spl.bin
+@@ -12855,7 +12927,9 @@ system and gives an overview of their function and contents.
+       :term:`TMPDIR` directory structure and is specific to
+       the recipe being built and the system for which it is being built.
+ 
+-      The :term:`WORKDIR` directory is defined as follows::
++      The :term:`WORKDIR` directory is defined as follows:
++
++      .. code-block:: text
+ 
+          ${TMPDIR}/work/${MULTIMACH_TARGET_SYS}/${PN}/${EXTENDPE}${PV}-${PR}
+ 
+@@ -12874,7 +12948,9 @@ system and gives an overview of their function and contents.
+       ``qemux86-poky-linux`` machine target system. Furthermore, suppose
+       your recipe is named ``foo_1.3.0-r0.bb``. In this case, the work
+       directory the build system uses to build the package would be as
+-      follows::
++      follows:
++
++      .. code-block:: text
+ 
+          bitbake-builds/build/tmp/work/qemux86-poky-linux/foo/1.3.0-r0
  
 -- 
 2.50.0.173.g8b6f19ccfc3a
