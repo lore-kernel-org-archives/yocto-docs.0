@@ -1,104 +1,116 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.37924.1796223391988015180
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.39709.1796228178646524156
  for <docs@lists.yoctoproject.org>;
- Wed, 02 Dec 2026 06:56:32 -0800
+ Wed, 02 Dec 2026 08:16:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=adOmiAVY;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 4B981C01332
-	for <docs@lists.yoctoproject.org>; Wed,  2 Dec 2026 14:56:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4C8886075F
-	for <docs@lists.yoctoproject.org>; Wed,  2 Dec 2026 14:56:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 784D911EA1BDE;
-	Wed, 02 Dec 2026 15:56:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796223384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=X7UwxnnCCa5I93wGxZRYuCuSdUO5taZjv2RMU2ocUfY=;
-	b=adOmiAVYggi1Jfb1lrTom/EQwUMMMMqCW1xlH0uEY+0hfiT5QsWcsCXQ1m81/Kr3pj2SK9
-	kVhjhRo/a/gswaXy9JyOtT1II2OqmFefZc9dDskYf0l4miLUX+LuYCTnKnQ9HyuKWvDbMb
-	wS9GqkWe4tKmN0vCz3YaknuaB/GaqXs3RMVozXsDAPsmMgtM8lRtHtPKA2DdXfP9ACGmK7
-	kTLVZr8QxgU0BeYrBlCal73rl12jsptSEyrOoBONIpf4RtIRJPN9MjCbNZ/y92H5pRucX0
-	uK7r3YMBAmDitmDH9gEkvtJk4VbdEQZcz5USM/QEyS3CXiuPXuJmbHd8pnyy/g==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Wed, 02 Dec 2026 15:55:53 +0100
-Subject: [PATCH 18/18] test-manual/runtime-testing.rst: fix wrong BBPATH
- statements
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-layer-conf-changes-v1-18-da34d4c770c6@bootlin.com>
-References: <20261202-layer-conf-changes-v1-0-da34d4c770c6@bootlin.com>
-In-Reply-To: <20261202-layer-conf-changes-v1-0-da34d4c770c6@bootlin.com>
-To: docs@lists.yoctoproject.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1963;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=cmfPTNDlUDZZJIiJoH/pUKPS3H0FjJ8q3Eo3Jh8r1uU=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrEDFvneRbz3sCjXyPugBeMw+5v+T9Zv1Q2m7M9
- 6LofG0eGPuJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAxbwAKCRDRgEFAKaOo
- Np1aEADCN9VySnl39k2wnIKYRfSOlzx64fwWGVmMNXtbzzO3hDIzb4dIQOKF4kpDYooBZCYHBrZ
- jv/t9InRAUy6r4jT8Z+j3Qf3LBNQr7e+f2QRYV+sHMG6eNcNFB9JjFg6OcRkVWbaybeSh+Eo2dj
- kJGb7DLmKtID0WyZmsI0f4JFqY87ZBAnJlCJm9fdzKoRZDt7ZWftLHPG3i1Xgl/Syvs+ICaeT49
- duNIOSi5Ci4pgGRPTU4BpXWJCS09C9+MGvqjT3FBXS1MmYa77+ghjuXH9eOU6icnFj20fkaI/kO
- 4wd63KprTc0kFh1hwUw5YxZp4mvx4UGtHjE7SvfrU/Ye3nZSBUXDdkFB+6/No6bTbkFV2P1txoP
- V041qFsWeThkImaQyEqI3RSbuipvU214FOB2PPUdczWkLhkxHb03TZSoi4MbniSRTqiDapE2a8M
- lnt+fnLGcPwpNq5xlMM88nhBpRQnPlEGxrdNLaZVtTnUdR4dz14HVurThMM1uZn7NCi92qBk7hw
- f8/ckoqw3tJPXk2E3KLphQntJTHRwJoAFajjI6mUYH70gqUHoaTutBjBvaDd6nuGNqVzCjL/ivr
- smwm+SONqdJS7LuVc5btnL31DiZx7wg6UCaj6dxCHn8cwQO++KJ9OsUi2qxQgHwH6DAXd4LxFvR
- hr6oa7Ygfrw7WWA==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=Etjl/EiL;
+ dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=Dc5b8wGv;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.156, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id D24747A01C5
+	for <docs@lists.yoctoproject.org>; Wed,  2 Dec 2026 11:16:17 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 11:16:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796228177;
+	 x=1796314577; bh=eUYnCfco6DgHXCsxaBOm+Ld/do2XiGUBaK8X7nnwcEM=; b=
+	Etjl/EiLQaKp/rm2McIeukjPdFBBeiYnZtDeYmdNTUbOYExtKrqt64eOkm2hJ8Z7
+	OgRaWAOOUWY6ZcBpMaiVDTSJTs7x7EDuFch1d5RUw/pFho+jLSHYGk8aVAEmdRJz
+	a7La3gtgnFjkMSOa4/4/N4RaqpqpOYRtyLdeWlVNkfS9eKGNExvY4+gjjevdykFR
+	FQmiqW7D/HL+Iwf1ynM1vcMKJ+TBUJgJAui9eC07tEhV4ilNX9MpLS/4rMDhGtsI
+	W6mP9iRoEdPdaADaBReRwOECqGTFoa8FCd4JDJT/Z5fbEDclRWP+ptKkq7E6EK/5
+	cy7IYSgEZTnVc3gwfqPifQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796228177; x=1796314577; bh=e
+	UYnCfco6DgHXCsxaBOm+Ld/do2XiGUBaK8X7nnwcEM=; b=Dc5b8wGvivtJAKkct
+	LjC9Q9q1kE1maUgXHinbKWUw+twL+us65SSn8gmFyoJGwnvndDa2yABAoUdPb+Es
+	Yzr54E7Yv7hEABO7fVH7kpvSpzkk7Xshrx1551QMn/6H80rE5daaVa17rmBiySLj
+	UKT0cZyn44hzFgjnIzquF0iXAt06MQylznNT5ycZFPJGESFUMvsyrNB2RaUpiogB
+	2fFMVCqMSR7uWmMmq6lf1T9usfU4exDrDisfaIizv3igsFl4PhpwNkEScx47WFv+
+	YIX8Sgdp95FhVLJB89o7T7/eGx3xQjMt8z2LKqsl5NxEMDXhXf113EGOhviWqOeo
+	kLQQg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796228177; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
+	rt=PGRvY3NAbGlzdHMueW9jdG9wcm9qZWN0Lm9yZz4=;
+	s=fm2:rsa-sha256:Sii+wxeMw5DClM6w0zTspPxTFBtrLZ9rY0WCuWNLFDDH3Rm
+	LenOInuhe8Apmkw7BUrkGnkTU4oaRx5ea6pyt7m2MiskxKRIPQJRngSpAfPanxFE
+	UYtkmc41ws97aCHo6UULAUE/deKrFWmDvsKj4Pb+wxvtfSQC0VVxFXYVARwX+Umq
+	vfhtzs8mISImRb6ykusfVafehseCJB1F4jTWwrUYhIrK7pWfnx64HnsIJ9KwlS9Q
+	jY/cyZcqOuRtZ4qXyxP2tImjOQTeh4vGIv4MQGi1NMb/8CsbhDGzSZI2rRaJYIPn
+	O3263HHVsdCTC8mp0DuCAf2FpWaOd3i83jqCboA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:7flQNWAdxTvDreDYl439KuFH4Y79aztDQfSLGuDhE1c=:fFRxlbiZv7Tkjq0p3e1xylEO8SEYUt1UQ4gJeduyzMQ=;
+X-ME-Sender: <xms:UUQQa-IyctJR9IjCqxuqfqOjM3ijT0HZ5zSL_eO7HYk8i3sBLL7S-g>
+    <xme:UUQQa8JVQvHsaaYff3J1zeh-AvLGURelyz7zKrkAG2DQVfbETS1rOHd5_d38fQ4RS
+    DCNi5AjzijpMmTgqIoDn8zBlESFV7mZfwwBZrDtU96E-smxXFyjRiIa>
+X-ME-Received: <xmr:UUQQa8XFa9GJ9liUkqCm1hS5cUUldGHFH4xxHeTzA0OU_dASLtaHbIWz1A61i4iG9U11hDzVrOIRv0r1hu9Cr58CxOM4>
+X-ME-Proxy-Cause: dmFkZTEUx1B++8FcQ5bBFQHduNoZtDaB3htxYfvQXbaNJoDIURvMWKNlI3MfnqcTVsZRKB
+    0TaKVxTrQZ4w4r2hGeJmNGzqwfXmszl+Ql7mdlU8fCxeNbz8XqqNE1wRg8Xpgw+3j8oJZH
+    ILlhzf5nP03X7iSS5MJEc6er154Lc2bo3mA0pO/c4aLaxnn3/U+h8M+Uf2F4xnow0e1mgc
+    yKH/pIzA6ZlbHAFSxSjLyAo43+lDAl2PgPlTU3enKlhISUvWOBeKkxwYzPRgoJMfSKycY4
+    i//BuiQ0uufk6nu0ldQKDRn9CEY6buBE7hJUMaUp8A8lBLnnz1Hp6JxAkM6bT7I2flKhDY
+    9XZcN6dVCDqdfPkYuSBaT8+vKWSzeWmZRox3B+NrZZV8HVdshB0Jb+qQYGaoOgrC0Qjp2A
+    H13Aa79d9Sy4npm7GlsE7Apjq3qpXaPSNTRx6eamDmMEHKnE+auHlHSms5C8YP8ceEMWJP
+    c06z1YYbg+GVJII7tBz5VZKzE4TNkLIbRjYcCyHnd7jvcszoP66mNQ6ifnvVsNM2riKdCh
+    E2cZRh/fobWtzpIUomH5snyKnuikFsKZU8NoO76d/YMKHlQyDPXAYhaFwu1+Szwf9nxvbd
+    kkO5UQkS4ZO7U0QcCZDD0tXdL3qY3e1wxJMn7QIk7roZss3+vNsX9Z8dggQg
+X-ME-Proxy: <xmx:UUQQa-h7CE5EkoZMxY5CSZ3kB5RNsVFHo8zssrv4qwsc_Y2lLwAa3g>
+    <xmx:UUQQa3-vlSxdcEQ6yufFmUeAlNtyVhSOjtN5ZJGX0TncqSPCqrgGng>
+    <xmx:UUQQa4C-EwC7zR_OxDOh1I--csiAS9Ij3k0-YYvRiKKJS7iZdtW2xA>
+    <xmx:UUQQa0LPIz-C02oTb3oPdPq_2HSVUleig5lj2S_iMYgUSIcSaaJjYA>
+    <xmx:UUQQa_R1SkjizQdDikOxjEFlp8QYPbFjIhR3lKNzOlqS0IULaFYUADq1>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 11:16:16 -0500 (EST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 16:16:15 +0000
+Message-Id: <DNADQW56GCE0.1NJII1C6469MT@pbarker.dev>
+To: "Adarsh Jagadish Kamini" <adarsh.jagadish.kamini@est.tech>,
+ <docs@lists.yoctoproject.org>
+Subject: Re: [PATCH docs v2] docs: document the GPG_SIGN_SERIALIZE variable
+From: "Paul Barker" <paul@pbarker.dev>
+X-Mailer: aerc 0.22.0
+References: <20261202130047.312119-1-adarsh.jagadish.kamini@est.tech>
+In-Reply-To: <20261202130047.312119-1-adarsh.jagadish.kamini@est.tech>
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 02 Dec 2026 14:56:33 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10905
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 02 Dec 2026 16:16:25 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10906
 
-The statements used to say the testimage was looking for tests with
-BBPATH: this is wrong. In testimage.bbclass:get_runtime_paths(), the
-code iterates directly with BBLAYERS variable.
+On Wed Dec 2, 2026 at 1:00 PM GMT, Adarsh Jagadish Kamini wrote:
+> OE-Core now serializes GnuPG signing by default. Document the opt-out
+> and how to configure gpg-agent before using it.
+>
+> [YOCTO #16480]
+>
+> AI-Generated: Uses Kiro (claude-opus-5.5)
+> Signed-off-by: Adarsh Jagadish Kamini <adarsh.jagadish.kamini@est.tech>
 
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
----
- documentation/test-manual/runtime-testing.rst | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Hi Adarsh,
 
-diff --git a/documentation/test-manual/runtime-testing.rst b/documentation/test-manual/runtime-testing.rst
-index 5a7193f01..951017c18 100644
---- a/documentation/test-manual/runtime-testing.rst
-+++ b/documentation/test-manual/runtime-testing.rst
-@@ -344,10 +344,10 @@ directly to a Python module. Each test module may contain a number of
- individual tests. Tests are usually grouped together by the area tested
- (e.g tests for systemd reside in ``meta/lib/oeqa/runtime/cases/systemd.py``).
- 
--You can add tests to any layer provided you place them in the proper
--area and you extend :term:`BBPATH` in
--the :ref:`structure-build-conf-local.conf` file as normal. Be sure that tests reside in
--``layer/lib/oeqa/runtime/cases``.
-+You can add tests to any layer provided you place them in
-+``<layer>/lib/oeqa/runtime/cases``. The :ref:`ref-classes-testimage` class
-+iterates through the :term:`BBLAYERS` variable and tries to find this
-+directory for each layer.
- 
- .. note::
- 
-@@ -449,9 +449,8 @@ Writing New Tests
- As mentioned previously, all new test files need to be in the proper
- place for the build system to find them. New tests for additional
- functionality outside of the core should be added to the layer that adds
--the functionality, in ``layer/lib/oeqa/runtime/cases`` (as long as
--:term:`BBPATH` is extended in the
--layer's ``layer.conf`` file as normal). Just remember the following:
-+the functionality, in ``layer/lib/oeqa/runtime/cases``. Just remember the
-+following:
- 
- -  Filenames need to map directly to test (module) names.
- 
+When sending docs patches for OE-core changes which haven't merged yet,
+please make that clear to help Antonin.
 
--- 
-2.56.0
+These docs relate to
+  https://lore.kernel.org/openembedded-core/20261202125343.310035-1-adarsh.=
+jagadish.kamini@est.tech/T/
+
+Best regards,
+
+--=20
+Paul Barker
 
