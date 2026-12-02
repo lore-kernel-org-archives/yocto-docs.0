@@ -1,85 +1,111 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.37214.1796221529094521985
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36787.1796221529846951858
  for <docs@lists.yoctoproject.org>;
- Wed, 02 Dec 2026 06:25:29 -0800
+ Wed, 02 Dec 2026 06:25:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=MKcZ9g0k;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=MZa8zYtJ;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 67856C01332
-	for <docs@lists.yoctoproject.org>; Wed,  2 Dec 2026 14:25:37 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id CC9B24E41846
+	for <docs@lists.yoctoproject.org>; Wed,  2 Dec 2026 14:25:27 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6831E6075F;
-	Wed,  2 Dec 2026 14:25:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CB34111EA1B47;
-	Wed, 02 Dec 2026 15:25:24 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9C9426075F;
+	Wed,  2 Dec 2026 14:25:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C210F11EA1B48;
+	Wed, 02 Dec 2026 15:25:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796221526; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=cQjHtVyAptllcU1Q9GTvkAgtW/jy/IHis16Al/gZNhc=;
-	b=MKcZ9g0ky6vEza1QJVk+TSHlHeL/GvJ77Db9CdTPqnvj7VLWBtNb33015kRMpHg6Rvc8wg
-	MV/e9pilKvKX9YrTwcmtM1HZs0Guae2pRVuCtumhjmaYVgOUTRYg2cATRkaxP4L1aRuz/h
-	4mzJwBjMVhpVBcpW8Ii4JTZ5K9oLL3i1f3YDtxIhj5Ur5oZFmU1U/IfpDqQsMQszcj9vY3
-	mYg93An7P9ibkvpSpTx4MaRYVBQbPU7WECnLLYNWPIt/dYUDUjvVZTFGjC4JuZyYr5uYDc
-	n1MYZSn4UTq8LHsVAtUOXg664Bc39ur4X76E5fHuhQw6oqLPHUHrbmc9t3lxPw==
+	t=1796221527; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=KNrPFZ4dPljdhVh0m+gSCfGoaZI2dBBOhpuLucuAIDM=;
+	b=MZa8zYtJY9VfemF7HeMhpToin5iTzKCY90Rf10XRjbGK3gSB7ft7dBuJq/Ft44PUTPInpD
+	oiFkpsS6k8lgVvBR1TgNTRi5zDOEsK8EDcVRl8PHjxEniLdwzi3ZX7NWqM/epwm09PAEQ3
+	hN4ikpeX9iZ7ff1/lD6kxNINXdZNCz/AxPErokXe/3Kzu8KJS6389PvVJOFDEAXCgHkTKv
+	+oG4onUQHVdgu4yImRx88bJXTkkK9iBQzOY/Y6SgUzotHB1jeW4lXHLkjiX0UnxsYVPG79
+	NVdtTS4ccyt45zbBuF1q2/QoBZivfrJ7gt01T0qXXKStZdcPFkf9Te6Lz8GWcw==
 From: Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH 0/9] doc: refresh after layer configuration format changes
-Date: Wed, 02 Dec 2026 15:25:03 +0100
-Message-Id: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
+Date: Wed, 02 Dec 2026 15:25:05 +0100
+Subject: [PATCH 2/9] doc/bitbake-user-manual-ref-variables: rework the
+ DEFAULT_PREFERENCE definition
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQNFCiVxEXyWSiI5JIxopSe
- ndju/zgvX8B5SascBoWaPwWlVo67GEAuoVyZZTUDaMZJ2udwUf4ckOqJWOqhPtI0VufYzi6xOS
- gn5+Ns3y28PmyW+d4Z3r9a7CuPx3vLz56AAAA
-X-Change-ID: 20261130-layer-conf-doc-changes-818fba93dec3
+Message-Id: <20261202-layer-conf-doc-changes-v1-2-266a5f5d51ad@bootlin.com>
+References: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
+In-Reply-To: <20261202-layer-conf-doc-changes-v1-0-266a5f5d51ad@bootlin.com>
 To: bitbake-devel@lists.openembedded.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1437;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2481;
  i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=iuhOEjzFSJOt4lW1e+bjApKZgiODAMzo6symU0of/r4=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpIiuZEiE+oaXCGbmpKhitycKEEsntKQcEdP
- Tzqs6UoL6GJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSAAKCRDRgEFAKaOo
- NhQDEACvb0U3NvKlUndGWKTPfmtq8I8zVnA+Gna0oksVjbwCYBgZ4J+Aw2dmaZoxUf7f92vvKA3
- VQkykIcbXXGMiHGRUgxp56OL4tjJrQsGnoLI/BMU/5ZJ0vvcCrfthyNfgsPlf05tDuSoX23LEk1
- z4wELIJ2Yy6JX/WxEtz77iesAUfikUJ8pdtn+VuROhgAZo3d9tWOj7HIiOqpLRSiIWDZDAe+Bc5
- ZaNQFAl6NEAlYSR/Ji5wksT/lbX19aUFhftO7RmxpehbGeqSvW9rR7m0ll6J3lcv7Cr9nmYboBV
- 3SLQ8bFOy7A0GueGQRH25BL52xgPDK2a9DR8i1xMid/gt9L8VNmsY+jA3i/iyEInmPPAcyfJMEu
- LQmH13hziYG9zMiK376py90eJs9Z1riMZcaBEqSq8L+MLyhUEJGiUZ399SQwnNSOjUs/ZIF3pZB
- 2BsAEYGFpeNph5qnuVrsKG1/l5259+eYBpR5sKtbPiPVT6CXL/py7yQIJ5xcgxXFPjx16r9mTMe
- TF8JJn0Md8NqdWSZL3TmnfiMRCq7t1++rkg2sfPh2YGs7RkioP3CzQ7Sqco5/rLbO0qO2J6/bQs
- qiBz9iGTGpFL6s0mHTtVuZn6/l0ATNag+BWO9k5U29oLHjKHDZwP8sxq8i8WhHW+/T5ipuevgoC
- sNFbkvC69Vs+nmQ==
+ bh=C7+41DssSsJr2ZYyxl9Tpjk90SpkxQex8YRUf2UmLtQ=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrECpJA+f4KoHprM4FD6Q6L2OiONnCIRKrTw3sm
+ zllMNgrJxeJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxAqSQAKCRDRgEFAKaOo
+ Nh3ND/9Zy5Eb78SNwz0qnq3/iD3gqmTS/Plkt4Uxz/vadC0pHHjZPAsL0KOD8SyggzrFScxWS1k
+ rz4VH2cIIXSly7iKBZRirjdOPfH7qkBVSH76sjnVwkwBQ3cfWRckucxtBHnEFgifFKUQhoyx3m9
+ 0ilVAwPJeFToohBYjvsPsKgveg6oZMFgnbWFyVg6DaMdiDrfjN4Y20Xk7rqcYD+gHolLvf8ncig
+ b7jbCS7I6u2trkTFP2jKI8JEmmw27AoKQ+Mo0eGecv9113/7s+59TSmyvTJKNLN0GxIybC5uA2T
+ MlSpYRWBGoPsTtm/FiFoBpfLFwGn4H1YWeoQwvYKV9Dz02k7OVf8Tr9hYKARFlgnFMkyHudaZgS
+ 07kOaYuNSc8dR9/75n0YbgvdaCgkfHrj4YWB0Lt1Gwr4ZEhMQGArsFyT+BQ7d6j6+AGfkZA8qGp
+ BlKvJEpYE83rMw3MZnN3MZrqPOKeVslLW+QWPvLhAylfnUU7qOFIDupo37vcb6fiRjdyAxrtfEG
+ mOVUlZnT1nsQbRguaMoqDjJYeMk4ZOBb/stsMx8XOS7k+qwO+nkdGGqAbA85C89VRXVW1mcM9Fx
+ 3s+wAfBt19JvLQ2g9Iey7TSWy8MQmyvraBIarY4/z7im6Xix1wYEqZOjtBIQyqovjOJ/tWb+bgp
+ T1/4CY1HSG9rGoA==
 X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
  fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 02 Dec 2026 14:25:41 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10878
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 02 Dec 2026 14:25:42 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10879
+
+The bitbake-user-manual-execution.rst contained a better explanation for
+how this variable works, so move this explanation here. Also remove the
+BBFILE_PRIORITY mention as this is not supported anymore, after the
+layer configuration format changes.
 
 Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
-Antonin Godard (9):
-      doc/bitbake-user-manual-ref-variables: document LAYERSERIES_CORENAMES
-      doc/bitbake-user-manual-ref-variables: rework the DEFAULT_PREFERENCE definition
-      doc/bitbake-user-manual-ref-variables: refresh LAYER* variables
-      doc/bitbake-user-manual-ref-variables: BBMASK: refresh definition
-      doc/bitbake-user-manual-ref-variables: drop documentation for BBFILES_DYNAMIC
-      doc/bitbake-user-manual-hello: refresh the layer creation walkthrough
-      doc/bitbake-user-manual-execution: refresh the Locating Recipes section
-      doc/bitbake-user-manual-execution: add a Dynamic Recipes section
-      doc/bitbake-user-manual-execution: add a Parsing Order and Priorities section
+ .../bitbake-user-manual-ref-variables.rst          | 26 +++++++++++-----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
- .../bitbake-user-manual-execution.rst              | 149 ++++++++++++++++----
- .../bitbake-user-manual-hello.rst                  |  26 ++--
- .../bitbake-user-manual-ref-variables.rst          | 152 ++++++++++-----------
- .../svg/layer-dependencies-1.mmd                   |  14 ++
- .../svg/layer-dependencies-1.svg                   |   1 +
- .../svg/layer-dependencies-2.mmd                   |  15 ++
- .../svg/layer-dependencies-2.svg                   |   1 +
- 7 files changed, 236 insertions(+), 122 deletions(-)
----
-base-commit: 4a1b464811e14dd8ad311e86d7299c8d98dd4428
-change-id: 20261130-layer-conf-doc-changes-818fba93dec3
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+index 8dcda6431..fa5dc9b35 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+@@ -1177,19 +1177,19 @@ overview of their function and contents.
+       so it does not need to be parsed every time BitBake is started.
+ 
+    :term:`DEFAULT_PREFERENCE`
+-      Specifies a weak bias for recipe selection priority.
+-
+-      The most common usage of this is variable is to set it to "-1" within
+-      a recipe for a development version of a piece of software. Using the
+-      variable in this way causes the stable version of the recipe to build
+-      by default in the absence of :term:`PREFERRED_VERSION` being used to
+-      build the development version.
+-
+-      .. note::
+-
+-         The bias provided by DEFAULT_PREFERENCE is weak and is overridden by
+-         :term:`BBFILE_PRIORITY` if that variable is different between two
+-         layers that contain different versions of the same recipe.
++      Specifies a weak bias for recipe selection priority, when the same recipe
++      is provided by different layers.
++
++      By default, recipes have a preference of "0". Setting
++      :term:`DEFAULT_PREFERENCE` to "-1" makes the recipe unlikely to be used
++      unless it is explicitly selected. Setting :term:`DEFAULT_PREFERENCE` to
++      "1" makes it likely the recipe is used. :term:`PREFERRED_VERSION`
++      overrides any :term:`DEFAULT_PREFERENCE` setting, if the same recipe is
++      provided with different versions among the different layers.
++
++      :term:`DEFAULT_PREFERENCE` is often used to mark newer and more
++      experimental recipe versions until they have undergone sufficient testing
++      to be considered stable.
+ 
+    :term:`DEPENDS`
+       Lists a recipe's build-time dependencies (i.e. other recipe files).
+
+-- 
+2.56.0
 
