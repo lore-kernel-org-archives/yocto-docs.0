@@ -1,237 +1,373 @@
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.537.1796232647192769192
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8357.1796279061712415605
  for <docs@lists.yoctoproject.org>;
- Wed, 02 Dec 2026 09:30:47 -0800
+ Wed, 02 Dec 2026 22:24:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Kt9JVmt1;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.42, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so140116545e9.0
-        for <docs@lists.yoctoproject.org>; Wed, 02 Dec 2026 09:30:46 -0800 (PST)
+ dkim=pass header.i=@intel.com header.s=Intel header.b=WAd69r8g;
+ spf=pass (domain: intel.com, ip: 192.198.163.19, mailfrom: chee.yang.lee@intel.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796232646; x=1796837446; darn=lists.yoctoproject.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=nUcNyw9SATXqCHG9FUGdMuoovkrkdc8Vy4ESfhhft9s=;
-        b=Kt9JVmt1kMt2LrqM+7p5zaxamrkYBJb930HPgbTU3s4ZXpaUf56O4wfOE7Ul67f+ey
-         tVaWtGvsRh0LSl10Xk+aGm+a7w2DzKsvI/3OGrrTca8pvUNl36FWR2OqsZqHAvJ+icz5
-         F6DqokDZSqZg1sgF4W1J1mPAW1lq93unhDNzI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232646; x=1796837446;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nUcNyw9SATXqCHG9FUGdMuoovkrkdc8Vy4ESfhhft9s=;
-        b=CNgHE2Lje7jpiJVB7g3NLZRzuwAFzW6w8oog5Pr4vBx0bvzSRvGREzYokiU7P86pGy
-         ZWsbF6UjEI1xjVO1zK1LDbQ8vI6uALBZSkJEIEgPoXofG+CbQupFCfvzk2je1lcXKB8J
-         q2RHJuoTc8T0d9GX6Na4PjJU+n+Y49LOpN91fiFvK00d/CppZOMCr9JOsMnYKGdSeQkS
-         cWpy5vWNXV0MAhWEIIz5OrjyCGjupPoax6I5RiIwWx5JZpeMI46+ynm8+/ZKDLl2KQJq
-         M/S9lua381E2LQn+UW09LXEr2aD6H717c+fu/wQ5ehwXmhQnIYiUw+k/G6L7D16qZetE
-         iY/w==
-X-Forwarded-Encrypted: i=1; AL+hErEnz3Nq+S5RrbxvdXHSqrPRXAslwLcKsFQyeWYoLvBfe0A3nZ25BbBl/AMcc/1rur3HWjMd@lists.yoctoproject.org
-X-Gm-Message-State: APuU4Z9Qa4hznjU7Nu7bmbjwpziQwHJ1YK5PXKrQhRiOvTS70oRQYhLi
-	mcOUXP+k3SiAFbnX4BzMtEwS26KWaZGtqIcu3FgfANYriqi+u9afyG1TaHFrXTmJRzU=
-X-Gm-Gg: AZFdTZf4Vc5vIK1h+mZw2fiwJQJXr+sMBqHe9tkYgnVJZxEUfMykRMS7iwSXUMRSLQ1
-	aLMYqHgfq3WnjW0kLhBZmI65FuAw5PIHeTvbRv7+A8eZpJ1BTKdyWHgP5KfdteOyUkzZrUFP/15
-	v2OMw9OtibvzTuAI7E8cHnnydOE+yPbLnRPphMC6U4fC/IuoT/lo0MmWX1c1A2Kn1MenrhaO9xu
-	P9glKrsZN1MZJF1Z1MaVgEKUeXd7DKcjBHElA3d/W1pPlv36TwKfv95KP7B7lURkdzlIAv2jhzc
-	WO3lYfrfrOqGsWcwd3PcNa5bRHIy8Vm/7v6nnO+F69eX0+JQDB0ZyExBvbKfGRptM3Dtf4SPpqG
-	ORZ/IsPRaDkVlDx1UTLXSlGRI6IXOB/405cjA8LCeTJ9tDPX8O/UneGUsYdZfARsGCVi99UTBRH
-	sKaMsPOIutF3dbuUJFIhv/y7bsm+xkD5HBet+2ai8hM9iMub4OUc3BeMgrcTlvVM+IH78DlQOJB
-	BWesuvSC3bdu8nekD3mH9anUCeO4unvHvN3qyfStDItPjPyT0PbPOpU8CMvH79LAAv+p7qlqmZX
-	Bg0MBzrpsDgsukJBHqefxp6eQyK1AY+NBFJ2FOpTK/3oNF+gUN04ZJ1DuGZTfwBwfRhRNcYjn5N
-	T1v4cHlmyYX+etsC6vw==
-X-Received: by 2002:a05:600c:46cc:b0:4bb:6f41:399f with SMTP id 5b1f17b1804b1-4bb888236a3mr843504725e9.24.1796232645560;
-        Wed, 02 Dec 2026 09:30:45 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:4afb:ca07:c420:e54d? ([2001:8b0:aba:5f3c:4afb:ca07:c420:e54d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b1ed8b6a05sm52212227f8f.43.2026.12.02.09.30.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:30:44 -0800 (PST)
-Message-ID: <9727e5083660211b7fa5b17ae02ae26acc93db81.camel@linuxfoundation.org>
-Subject: Re: [docs] [PATCH 01/18] ref-manual/layers.rst: add document
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: antonin.godard@bootlin.com, docs@lists.yoctoproject.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Wed, 02 Dec 2026 17:30:41 +0000
-In-Reply-To: <20261202-layer-conf-changes-v1-1-da34d4c770c6@bootlin.com>
-References: <20261202-layer-conf-changes-v1-0-da34d4c770c6@bootlin.com>
-	 <20261202-layer-conf-changes-v1-1-da34d4c770c6@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796279062; x=1827815062;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=On9BDaIGD42Ei21HLJ0yz5oKbvZcbYAKotOdxdRsZOc=;
+  b=WAd69r8gq170g5SOHKf4TXFKo0gdEZpsLN1l/uPQ3q70f9Wc5bn1lA5l
+   rbcEl9u90lXg2xf2DjzCA9F49yVMMzIi922JbHvc8E88fW/9MhW3aujKt
+   d/ssXKfgXzEfH8IuD7iAr+2rM1d4o/Cq9fveGOUFuzJqqb+v9WMmcF487
+   VtuOm9xYhW8H7TFiRQOfbb5xQ1Ykag6ex3vWRRReQ1GT3klcduz3kMEF2
+   T/q6VZcmhJKCug6WHxAuySr730oiTTXFWqqoGugC1FvlsjLB5U1BLveFt
+   GUowR7rWxXmYC4jDfQXCAMkJMkfRi1zAs7OowAoUkGm1orxvPnOk612bD
+   A==;
+X-CSE-ConnectionGUID: 3Y5UhZhJSxKAKrQpIePWGw==
+X-CSE-MsgGUID: Qz6qOIdLTCqm6k9p4Wrxug==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242056"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5242056"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:24:22 -0800
+X-CSE-ConnectionGUID: 4V84KQBuRpiIBa0OVE0YKQ==
+X-CSE-MsgGUID: UZmXnbh1Qp2phkFFrww2Dg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13663506"
+Received: from cheeyang-desk4.png.intel.com ([10.107.249.123])
+  by fmviesa004.fm.intel.com with ESMTP; 02 Dec 2026 22:24:20 -0800
+From: chee.yang.lee@intel.com
+To: docs@lists.yoctoproject.org
+Subject: [PATCH 1/2] migration-guide: add release notes for 6.0.5
+Date: Thu,  3 Dec 2026 14:23:30 +0800
+Message-ID: <20261203062331.1046241-1-chee.yang.lee@intel.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 02 Dec 2026 17:30:54 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10908
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 03 Dec 2026 06:24:24 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10909
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, 2026-12-02 at 15:55 +0100, Antonin Godard via docs wrote:
-> +
-> +At a minimum, this file should contain the following variable assignment=
-s::
-> +
-> +=C2=A0=C2=A0 LAYERNAME =3D "meta-example"
-> +=C2=A0=C2=A0 LAYERVERSION =3D "1"
-> +=C2=A0=C2=A0 LAYERDEPENDS =3D "oe-core ..."
-> +=C2=A0=C2=A0 LAYERSERIES_COMPAT =3D "garburn"
+From: Lee Chee Yang <chee.yang.lee@intel.com>
 
+Signed-off-by: Lee Chee Yang <chee.yang.lee@intel.com>
+---
+ .../migration-guides/release-6.0.rst          |   1 +
+ .../migration-guides/release-notes-6.0.5.rst  | 299 ++++++++++++++++++
+ 2 files changed, 300 insertions(+)
+ create mode 100644 documentation/migration-guides/release-notes-6.0.5.rst
 
-Technically, you don't need LAYERVERSION since it defaults to 1. It
-depends whether this is what is the actual minimal or recommended...
-
-
-> +See each variable's definition in the :doc:`variable glossary
-> +</ref-manual/variables>` for more information.
-> +
-> +In addition to these variables:
-> +
-> +-=C2=A0 Only the variable prefixes listed in :term:`LAYER_PASSTHROUGH_VA=
-RS_PREFIXES`
-> +=C2=A0=C2=A0 are allowed to be set from the :ref:`structure-conf-layer.c=
-onf` file. The
-> +=C2=A0=C2=A0 :term:`OpenEmbedded-Core (OE-Core)` layer sets this variabl=
-e.
-> +
-> +=C2=A0=C2=A0 .. note::
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 While not recommended, a layer can overri=
-de the
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 :term:`LAYER_PASSTHROUGH_VARS_PREFIXES` v=
-ariable to allow other variables
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 to be set from the :ref:`structure-conf-l=
-ayer.conf` file.
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 This layer must set *the entire list* of =
-prefixes with a regular ``=3D``
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 assignment. It also must be the first one=
- setting the
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 :term:`LAYER_PASSTHROUGH_VARS_PREFIXES` v=
-ariable in the :term:`BBLAYERS`
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 list. As a consequence, any other stateme=
-nt made by another layer setting
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 or appending the :term:`LAYER_PASSTHROUGH=
-_VARS_PREFIXES` variable is
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ignored.
-
-I'd like to suggest people use +=3D on the values. This makes it clearer
-to people it will get appended.
-
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 If setting a global variable is required,=
- it is recommended to do so from
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 a distro :term:`configuration file` or fr=
-om a :term:`configuration
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fragment`.
-> +
-> +=C2=A0=C2=A0 .. warning::
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Any other variables set in this file will=
- have no effect! To set a
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 variable from a layer configuration file,=
- which only affects the scope of
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 the :term:`metadata` part of the layer, s=
-ee the
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 :ref:`structure-conf-layervars.conf` file=
- definition.
-> +
-> +-=C2=A0 The :ref:`addpylib <bitbake-user-manual/bitbake-user-manual-meta=
-data:Extending
-> +=C2=A0=C2=A0 Python Library Code>` directive can be used to make an inte=
-rnal Python
-> +=C2=A0=C2=A0 library available to the :term:`metadata`.
-> +
-> +.. _structure-conf-layervars.conf:
-> +
-> +``conf/layervars.conf``
-> +-----------------------
-> +
-> +The :ref:`structure-conf-layervars.conf` is, like
-> +:ref:`structure-conf-layer.conf`, part of the layer's ``conf/`` director=
-y, and
-> +can contain variable assignments. Those assignments only affect the
-> +:term:`metadata` part of the layer itself *without affecting the global =
-scope*.
-> +
-> +For example, if a layer provides a global :doc:`class </ref-manual/class=
-es>`,
-> +but this class only makes sense for the recipes part of the layer, then =
-one
-> +could write the following in :ref:`structure-conf-layervars.conf`::
-> +
-> +=C2=A0=C2=A0 INHERIT +=3D "myclass"
-> +
-> +This class would be inherited only by the recipes part of the layer cont=
-aining
-> +the file, but other recipes *not* part of the layer would not inherit th=
-at
-> +class.
-
-Should we note it does not apply to bbappend files?
-
-> +Layer Metadata
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +A layer can contain various forms of :term:`metadata`. The aim of this s=
-ection
-> +is not to explain what each of these types of :term:`metadata` do, but r=
-ather
-> +enumerate and link to each part of the documentation associated with the=
-m:
-> +
-> +-=C2=A0 Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-i=
-ntro:Recipes`
-> +=C2=A0=C2=A0 section for more information.
-> +
-> +-=C2=A0 Append files (bbappends): see the :ref:`bitbake:append-bbappend-=
-files`
-> +=C2=A0=C2=A0 section for information.
-> +
-> +-=C2=A0 Configuration files:
-> +
-> +=C2=A0=C2=A0 -=C2=A0 Machine configuration files, see the :ref:`bsp-manu=
-al/bsp:Hardware
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Configuration Options` section for more i=
-nformation.
-> +
-> +=C2=A0=C2=A0 -=C2=A0 Distro configuration files, see the :doc:`/dev-manu=
-al/custom-distribution`
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 section for more information.
-> +
-> +=C2=A0=C2=A0 -=C2=A0 Configuration Fragments: see the :doc:`/dev-manual/=
-creating-fragments`
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 section for more information.
-> +
-> +-=C2=A0 :doc:`classes </ref-manual/classes>`: expected to be found by
-> +=C2=A0=C2=A0 :term:`BitBake` in any of the ``classes/``, ``classes-globa=
-l/``, and
-> +=C2=A0=C2=A0 ``classes-recipe/`` directories at the root of the layer.
-> +
-> +=C2=A0=C2=A0 See the :doc:`/ref-manual/classes` section for more informa=
-tion on classes.
-> +
-> +-=C2=A0 Internal Python libraries: see the
-> +=C2=A0=C2=A0 :ref:`bitbake-user-manual/bitbake-user-manual-metadata:Exte=
-nding
-> +=C2=A0=C2=A0 Python Library Code` section for more information.
-> +
-> +Additional Information on Layers
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +The BitBake User Manual contains additional information on layers which =
-can be
-> +found here:
-> +
-> +-=C2=A0 :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating=
- and Parsing Recipes`.
-> +-=C2=A0 :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic =
-Recipes and Append Files`.
-> +-=C2=A0 :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing =
-Order And Priorities`.
-
-Should we recommend yocto-check-layer here somewhere?
-
-Cheers,
-
-Richard
+diff --git a/documentation/migration-guides/release-6.0.rst b/documentation/migration-guides/release-6.0.rst
+index 676f2fb2c8..8c0c58671c 100644
+--- a/documentation/migration-guides/release-6.0.rst
++++ b/documentation/migration-guides/release-6.0.rst
+@@ -12,3 +12,4 @@ Release 6.0 (wrynose)
+    release-notes-6.0.2
+    release-notes-6.0.3
+    release-notes-6.0.4
++   release-notes-6.0.5
+diff --git a/documentation/migration-guides/release-notes-6.0.5.rst b/documentation/migration-guides/release-notes-6.0.5.rst
+new file mode 100644
+index 0000000000..20f3d0dcee
+--- /dev/null
++++ b/documentation/migration-guides/release-notes-6.0.5.rst
+@@ -0,0 +1,299 @@
++.. SPDX-License-Identifier: CC-BY-SA-2.0-UK
++
++Release notes for Yocto-6.0.5 (Wrynose)
++---------------------------------------
++
++dropbear added follow-up patches for :cve_nist:`2019-6111` now change 
++"`scp -r host:dir <existing dir>`" to errors instead of doing something that could be exploited.
++
++python3-urllib3 patches for :cve_nist:`2026-97687` may throw a new warning in a configuration that
++will be unsupported in futur release. User code will keep working but change might be needed to
++avoid the warning.
++
++rsync has been updated to 3.5.1 to fix CVEs for which were too difficult to patch.
++
++
++Security Fixes in Yocto-6.0.5
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++-  alsa-lib: Fix :cve_nist:`2026-90781`
++-  bind: Fix :cve_nist:`2026-19033`, :cve_nist:`2026-19630`, :cve_nist:`2026-19662`,
++   :cve_nist:`2026-19666`, :cve_nist:`2026-19667`, :cve_nist:`2026-19668`, :cve_nist:`2026-19941`,
++   :cve_nist:`2026-75029`, :cve_nist:`2026-76163`, :cve_nist:`2026-77119`, :cve_nist:`2026-77692`,
++   :cve_nist:`2026-78301`, :cve_nist:`2026-80274`, :cve_nist:`2026-81563`, :cve_nist:`2026-81736`,
++   :cve_nist:`2026-94300`, :cve_nist:`2026-96888` and :cve_nist:`2026-97313`
++-  bluez5: fix :cve_nist:`2026-19774`
++-  boost: patch :cve_nist:`2023-34399`
++-  curl: Fix :cve_nist:`2026-18924`, :cve_nist:`2026-80230`, :cve_nist:`2026-82208`,
++   :cve_nist:`2026-86409`, :cve_nist:`2026-87864`, :cve_nist:`2026-92388` and :cve_nist:`2026-92389`
++-  curl: Ignore :cve_nist:`2026-19931` if krb5 negotiate-auth not enabled
++-  dropbear: Fix :cve_nist:`2019-6111` (follow-up fixes)
++-  dropbear: Fix :cve_nist:`2026-35385`
++-  expat: Fix :cve_nist:`2026-66046`, :cve_nist:`2026-76641`, :cve_nist:`2026-76956`,
++   :cve_nist:`2026-76957`, :cve_nist:`2026-77214`, :cve_nist:`2026-93990` and
++   :cve_nist:`2026-102633`
++-  ffmpeg: Fix :cve_nist:`2026-66036` and :cve_nist:`2026-66041`
++-  gcc: Fix :cve_nist:`2026-102010`
++-  glib-2.0: Fix :cve_nist:`2026-16118`
++-  glibc: Ignore :cve_nist:`2011-0536` and :cve_nist:`2025-0577`
++-  glibc: Fix :cve_nist:`2026-86805` and :cve_nist:`2026-95818`
++-  gnupg: Fix :cve_nist:`2026-105712`
++-  gnutls: Fix :cve_nist:`2026-5260`, :cve_nist:`2026-42012`, :cve_nist:`2026-42013`,
++   :cve_nist:`2026-42014` and :cve_nist:`2026-42015`
++-  gnutls: Ignore :cve_nist:`2023-0361`
++-  go: Fix :cve_nist:`2026-56857`, :cve_nist:`2026-56866`, :cve_nist:`2026-78659`,
++   :cve_nist:`2026-78660`, :cve_nist:`2026-78663`, :cve_nist:`2026-78667`, :cve_nist:`2026-78669`,
++   :cve_nist:`2026-94439`, :cve_nist:`2026-94440`, :cve_nist:`2026-94444`, :cve_nist:`2026-94447`,
++   :cve_nist:`2026-94448`, :cve_nist:`2026-97030`, :cve_nist:`2026-97031`, :cve_nist:`2026-97032`
++   and :cve_nist:`2026-111943`
++-  graphene: Ignore :cve_nist:`2026-81281`
++-  libarchive: Fix :cve_nist:`2026-15028`
++-  libarchive: Ignore :cve_nist:`2026-4424`
++-  libgcrypt: Fix :cve_nist:`2026-41989` and :cve_nist:`2026-41990`
++-  libpcre2: Fix :cve_nist:`2026-86145`, :cve_nist:`2026-89156`, :cve_nist:`2026-89157`,
++   :cve_nist:`2026-89158`, :cve_nist:`2026-89160`, :cve_nist:`2026-89161`, :cve_nist:`2026-89162`
++   and :cve_nist:`2026-103111`
++-  libpng: Fix :cve_nist:`2026-33416`, :cve_nist:`2026-34757` and :cve_nist:`2026-46675`
++-  libsolv: Fix :cve_nist:`2026-48863`
++-  nasm: Fix :cve_nist:`2026-6067` and :cve_nist:`2026-6068`
++-  nfs-utils: Ignore :cve_nist:`2025-12801`
++-  openssh: Fix :cve_nist:`2026-73281`, :cve_nist:`2026-73282`, :cve_nist:`2026-73283` and
++   :cve_nist:`2026-123158`
++-  openssh: Ignore :cve_nist:`2026-55654` and :cve_nist:`2026-55655`
++-  openssl: Ignore :cve_nist:`2015-3216`
++-  openssl: Fix :cve_nist:`2026-35189`, :cve_nist:`2026-35191`, :cve_nist:`2026-42772`,
++   :cve_nist:`2026-54872`, :cve_nist:`2026-54873`, :cve_nist:`2026-54875`, :cve_nist:`2026-72897`,
++   :cve_nist:`2026-75804`, :cve_nist:`2026-75805`, :cve_nist:`2026-75806`, :cve_nist:`2026-77696`,
++   :cve_nist:`2026-84782` and :cve_nist:`2026-84784`
++-  ovmf: Ignore :cve_nist:`2017-5731` and :cve_nist:`2019-14584`
++-  perl: Fix :cve_nist:`2026-8376`, :cve_nist:`2026-13221`, :cve_nist:`2026-42496`,
++   :cve_nist:`2026-57432` and :cve_nist:`2026-57433`
++-  popt: Fix :cve_nist:`2026-18739` and :cve_nist:`2026-18743`
++-  ppp: Ignore :cve_nist:`2020-15704`
++-  pulseaudio: Ignore :cve_nist:`2020-15710` and :cve_nist:`2020-16123`
++-  python3-cryptography: fix :cve_nist:`2026-69247`
++-  python3-urllib3: Fix :cve_nist:`2026-44432`, :cve_nist:`2026-97687`, :cve_nist:`2026-97688` and
++   :cve_nist:`2026-97689`
++-  python3: Fix :cve_nist:`2026-114583` and :cve_nist:`2026-115557`
++-  rsync: Fix :cve_nist:`2026-53783`, :cve_nist:`2026-53784`, :cve_nist:`2026-53785`,
++   :cve_nist:`2026-53786`, :cve_nist:`2026-53788`, :cve_nist:`2026-53789`, :cve_nist:`2026-53790`,
++   :cve_nist:`2026-53791`, :cve_nist:`2026-53792`, :cve_nist:`2026-53793`, :cve_nist:`2026-53794`,
++   :cve_nist:`2026-53795`, :cve_nist:`2026-53796`, :cve_nist:`2026-53797`, :cve_nist:`2026-53798`,
++   :cve_nist:`2026-53799`, :cve_nist:`2026-53800`, :cve_nist:`2026-53801`, :cve_nist:`2026-53802`,
++   :cve_nist:`2026-53803`, :cve_nist:`2026-70452`, :cve_nist:`2026-70453`, :cve_nist:`2026-70454`,
++   :cve_nist:`2026-70455`, :cve_nist:`2026-70456`, :cve_nist:`2026-70457`, :cve_nist:`2026-70458`,
++   :cve_nist:`2026-70459`, :cve_nist:`2026-70460`, :cve_nist:`2026-70461`, :cve_nist:`2026-70462`,
++   :cve_nist:`2026-70463` and :cve_nist:`2026-70464`
++-  u-boot: fix :cve_nist:`2026-29009`
++-  util-linux(-uuid): Fix :cve_nist:`2026-76642`, :cve_nist:`2026-78408` and :cve_nist:`2026-78410`
++-  vim: Fix :cve_nist:`2026-51400` and :cve_nist:`2026-51401`
++-  wget: Fix :cve_nist:`2026-15146`
++-  xserver-xorg: Ignore :cve_nist:`2026-55999` and :cve_nist:`2026-56000`
++-  xz: Fix :cve_nist:`2026-34743`
++
++Fixes in Yocto-6.0.5
++~~~~~~~~~~~~~~~~~~~~
++
++bitbake
++-----------
++-  ast: Make PyLibNode support submodules in BBIMPORTS
++
++oecore
++-----------
++-  barebox: inherit upstream-stable-release-point
++-  barebox: upgrade to 2026.04.2
++-  bind: upgrade to 9.20.30
++-  bluez5: Abort continuing response on fragmented CT replies
++-  bluez5: Fix ABORT response being discarded
++-  bluez5: Fix error handling for AVDTP_OPEN cmd
++-  bluez5: Fix GET_CONFIGURATION cmd
++-  bluez5: Fix u128_to_string skipping data[4]
++-  bluez5: Return correct error when SEP is inuse
++-  build-appliance-image: Update to wrynose head revisions
++-  ca-certificates: Disable compromised CA certificates
++-  devtool: standard: fix update-recipe/finish --initial-rev override
++-  glib-2.0: upgrade to 2.88.4
++-  glibc: stable 2.43 branch updates to 562cd7badd
++-  go: upgrade to 1.26.10
++-  groff: build less in groff-native
++-  gstreamer1.0-plugins-bad: use gtk+3 dependency name
++-  gstreamer: skip test_queue:test_leaky_downstream test as it's flakey
++-  kernel-fit-image: add FIT_LOADABLE_* variables to do_compile vardeps
++-  kernel-fit-image: reference the boot script as "script"
++-  libaio: update :term:`SRC_URI`
++-  libgcrypt: upgrade to 1.12.4
++-  libpcre2: update to release branch hash c084f99ae0
++-  libpng: upgrade to 1.6.59
++-  linux-yocto/6.18: aufs: refresh to upstream aufs6.18
++-  linux-yocto/6.18: update to v6.18.59
++-  lttng-modules: upgrade to 2.14.7
++-  lttng-tools: upgrade to 2.14.3
++-  lttng-ust: upgrade to 2.14.3
++-  oeqa/selftest/devtool: cover update-recipe --initial-rev
++-  openssl: upgrade to 3.5.9
++-  package: no longer modify paths in save_debugsources_info()
++-  perl-cross: add patches for perl-5.42.3
++-  perl: upgrade to 5.42.3
++-  piglit: fix build with Python 3.14.9
++-  populate_sdk_ext: Fix locale error handling in SDK
++-  pseudo: upgrade to 1.9.12+git
++-  python3-certifi: upgrade to 2026.10.19
++-  python3-click: depend on python3-shell for shlex
++-  python3-pip: patch the vendored python3-certifi
++-  python3-pyelftools: add missing runtime dependencies
++-  python3: skip test.test_readline.TestHistoryManipulation on musl
++-  python3: upgrade to 3.14.10
++-  qemuriscv.inc: default to fw_dynamic.elf as QEMU BIOS
++-  recipe_sanity: Drop rename overwrite detection
++-  rsync: upgrade to 3.5.1
++-  scripts/install-buildtools: Update to 6.0.4
++-  spdx30_tasks: Fix duplicated revision in Git PURLs
++-  spdx_common: In get_patched_src() ensure kernel dir name to be ${BP}
++-  spdx_common: modify :term:`UNPACKDIR` instead of :term:`WORKDIR` in get_patched_src()
++-  spdx_common: simplify get_patched_src() implementation
++-  systemd: add iproute2-devlink runtime dependency to udev
++-  systemd: fix mDNS hostname changes
++-  tzcode/tzdata: fix upstream version check
++-  tzdata/tzcode-native: upgrade to 2026e
++-  util-linux(-uuid): upgrade to 2.41.6
++-  weston: fix VNC backend build with aml 1.0
++-  xz: upgrade to 5.8.4
++
++meta-yocto
++-----------
++-  Fix :term:`LICENSE` file and licensing
++-  poky.conf: Bump version for 6.0.5 release
++-  yocto-bsps: update to v6.18.59
++
++yocto-docs
++-----------
++-  AGENTS.md: add file
++-  AGENTS.md: tell the agent about conventions and standards
++-  contributor-guide: Adopt new AI-Assisted Contribution Policy
++-  dev-manual/devtool: fix non-patch local file handling docs
++-  dev-manual: correct directory name for oe-core wic files
++-  docs-wide: convert diagrams that use Nimbus Roman to use Nimbus Sans
++-  migration-guide: add release notes for 5.0.21 6.0.4
++-  ref-manual/release-process.rst: add textual legend
++-  ref-manual/svg/releases.svg: update diagram
++-  ref-manual: drop "partition" as a wic kickstart command
++-  standards.md: recommend Nimbus Sans instead of Nimbus Roman
++-  standards.md: update our admonitions encouraged usage
++-  theme_overrides.css: rework admonition colors
++
++
++Known Issues in Yocto-6.0.5
++~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++- N/A
++
++Contributors to Yocto-6.0.5
++~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++
++Thanks to the following people who contributed to this release:
++
++-  Adarsh Jagadish Kamini
++-  Adrian Freihofer
++-  Alexander Kanavin
++-  Ankur Tyagi
++-  Antonin Godard
++-  Ashishkumar Parmar
++-  Babanpreet Singh
++-  Benjamin Robin
++-  Bhavesh R Maheshwari
++-  Bruce Ashfield
++-  Daniel Turull
++-  Darsh Kelaiya
++-  Deepak Rathore
++-  Deepesh Varatharajan
++-  Frieder Schrempf
++-  Ghanshyam Banait
++-  Harish Sadineni
++-  Hemanth Kumar M D
++-  Hetvi Thakar
++-  Jaipaul Cheernam
++-  Jakub Szczudlo (Nokia)
++-  Jeroen Hofstee
++-  Jinwang Li
++-  KAZUYOSHI AKIYAMA (秋山 和慶)
++-  Kris Gavvala
++-  Lee Chee Yang
++-  Lucas Stach
++-  Paul Barker
++-  Peter Kjellerstedt
++-  Peter Marko
++-  Peter Tatrai
++-  Richard Purdie
++-  Robert P. J. Day
++-  Roopa Kalmath
++-  Ross Burton
++-  Sergio Prado
++-  Shantanu Majumdar
++-  Shuai Zhang
++-  Theo Gaige (Schneider Electric)
++-  Tim Orling
++-  Trevor Woerner
++-  Vijay Anusuri
++-  Yoann Congal
++-  Yogita Urade
++
++Repositories / Downloads for Yocto-6.0.5
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++yocto-docs
++
++-  Repository Location: :yocto_git:`/yocto-docs`
++-  Branch: :yocto_git:`wrynose </yocto-docs/log/?h=wrynose>`
++-  Tag:  :yocto_git:`yocto-6.0.5 </yocto-docs/log/?h=yocto-6.0.5>`
++-  Git Revision: :yocto_git:`a361ccfc75eb853805e5acd4ab32b439f6d0af06 </yocto-docs/commit/?id=a361ccfc75eb853805e5acd4ab32b439f6d0af06>`
++-  Release Artefact: yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06
++-  sha: b2eba6096fc161a3d3c949c83c5401770a9917ccc440504dea6cfe3428c45562
++-  Download Locations:
++
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2
++
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2
++
++openembedded-core
++
++-  Repository Location: :oe_git:`/openembedded-core`
++-  Branch: :oe_git:`wrynose </openembedded-core/log/?h=wrynose>`
++-  Tag:  :oe_git:`yocto-6.0.5 </openembedded-core/log/?h=yocto-6.0.5>`
++-  Git Revision: :oe_git:`16a03ed6c2db2fa1d7edac4f288a74958a00eb9f </openembedded-core/commit/?id=16a03ed6c2db2fa1d7edac4f288a74958a00eb9f>`
++-  Release Artefact: oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
++-  sha: da6ec2519f24a9569542e53683d8ef8ea322d397b307828fd95d6cbff395b738
++-  Download Locations:
++
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2
++
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2
++
++meta-yocto
++
++-  Repository Location: :yocto_git:`/meta-yocto`
++-  Branch: :yocto_git:`wrynose </meta-yocto/log/?h=wrynose>`
++-  Tag:  :yocto_git:`yocto-6.0.5 </meta-yocto/log/?h=yocto-6.0.5>`
++-  Git Revision: :yocto_git:`e941c69844c28fc40c4f149251f7281207525abe </meta-yocto/commit/?id=e941c69844c28fc40c4f149251f7281207525abe>`
++-  Release Artefact: meta-yocto-e941c69844c28fc40c4f149251f7281207525abe
++-  sha: 25d91edab30fbb62adf4d12fc53fdd5752821cebd0d59495f29c3080463bf29b
++-  Download Locations:
++
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2
++
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2
++
++bitbake
++
++-  Repository Location: :oe_git:`/bitbake`
++-  Branch: :oe_git:`2.18 </bitbake/log/?h=2.18>`
++-  Tag:  :oe_git:`yocto-6.0.5 </bitbake/log/?h=yocto-6.0.5>`
++-  Git Revision: :oe_git:`6e260eb6ab1631607ea414d9ff8ede1155faa5d9 </bitbake/commit/?id=6e260eb6ab1631607ea414d9ff8ede1155faa5d9>`
++-  Release Artefact: bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9
++-  sha: 68487a19ca53f4ddca6d84380301ebce19ffc14d2d1cdb63873329f42893f81a
++-  Download Locations:
++
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2
++
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2
++
+-- 
+2.43.0
 
