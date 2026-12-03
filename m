@@ -1,264 +1,242 @@
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
  by mx.groups.io with SMTP id smtpd.msgproc01-g2.8357.1796279061712415605
  for <docs@lists.yoctoproject.org>;
- Wed, 02 Dec 2026 22:24:21 -0800
+ Wed, 02 Dec 2026 22:24:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@intel.com header.s=Intel header.b=WAd69r8g;
+ dkim=pass header.i=@intel.com header.s=Intel header.b=bAwh6Wfz;
  spf=pass (domain: intel.com, ip: 192.198.163.19, mailfrom: chee.yang.lee@intel.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796279062; x=1827815062;
-  h=from:to:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=On9BDaIGD42Ei21HLJ0yz5oKbvZcbYAKotOdxdRsZOc=;
-  b=WAd69r8gq170g5SOHKf4TXFKo0gdEZpsLN1l/uPQ3q70f9Wc5bn1lA5l
-   rbcEl9u90lXg2xf2DjzCA9F49yVMMzIi922JbHvc8E88fW/9MhW3aujKt
-   d/ssXKfgXzEfH8IuD7iAr+2rM1d4o/Cq9fveGOUFuzJqqb+v9WMmcF487
-   VtuOm9xYhW8H7TFiRQOfbb5xQ1Ykag6ex3vWRRReQ1GT3klcduz3kMEF2
-   T/q6VZcmhJKCug6WHxAuySr730oiTTXFWqqoGugC1FvlsjLB5U1BLveFt
-   GUowR7rWxXmYC4jDfQXCAMkJMkfRi1zAs7OowAoUkGm1orxvPnOk612bD
+  t=1796279063; x=1827815063;
+  h=from:to:subject:date:message-id:in-reply-to:references:
+   mime-version:content-transfer-encoding;
+  bh=/kX+srjaLGFWySV6LlUzu0w37yWqWE0rY68+uYCL5mE=;
+  b=bAwh6WfzahlxZfhQ1hynQzjHKmjg8LriDkZw3f95AIq3+2pyZDnkHsAo
+   vjy8R6jbbQv1kZAwWeFmaQTgttWHF+AK4A0o1ffhJ7yxTR/rFD4Ne/htR
+   rY88ZWZik5FvOM6/EnvG2ABD6c0NQb1QoLa6njClD82BGyEakSGUt3byq
+   qj8nONoBIaTNg7ZaYOx+6hHOj9ktLLl35bbI/prcWK6TmeO+Zbo7bXqKU
+   wrcOpFKgl6SB06+SLiREc/x3x/98wgPxZoj/BGB2IdCP6hRkFXdEDEwqN
+   OUOofJ+qZmTDCCjFrpqb6FjRoine4dVU3x5frJBdyTBT5AxOhxI5yGjE6
    A==;
-X-CSE-ConnectionGUID: 3Y5UhZhJSxKAKrQpIePWGw==
-X-CSE-MsgGUID: Qz6qOIdLTCqm6k9p4Wrxug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242056"
+X-CSE-ConnectionGUID: 0cu6iDeMTASzRcJltjnVVw==
+X-CSE-MsgGUID: sOPDLbyZSgCClbt2NjjBPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242057"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5242056"
+   d="scan'208";a="5242057"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:24:22 -0800
-X-CSE-ConnectionGUID: 4V84KQBuRpiIBa0OVE0YKQ==
-X-CSE-MsgGUID: UZmXnbh1Qp2phkFFrww2Dg==
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:24:23 -0800
+X-CSE-ConnectionGUID: eQcUvDcYTDeCx1/93GfjRg==
+X-CSE-MsgGUID: QDxRT5gWR2S4hn+PO6U4CA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13663506"
+   d="scan'208";a="13663508"
 Received: from cheeyang-desk4.png.intel.com ([10.107.249.123])
-  by fmviesa004.fm.intel.com with ESMTP; 02 Dec 2026 22:24:20 -0800
+  by fmviesa004.fm.intel.com with ESMTP; 02 Dec 2026 22:24:21 -0800
 From: chee.yang.lee@intel.com
 To: docs@lists.yoctoproject.org
-Subject: [PATCH 1/2] migration-guide: add release notes for 6.0.5
-Date: Thu,  3 Dec 2026 14:23:30 +0800
-Message-ID: <20261203062331.1046241-1-chee.yang.lee@intel.com>
+Subject: [PATCH 2/2] migration-guide: add release notes for 6.1.1
+Date: Thu,  3 Dec 2026 14:23:31 +0800
+Message-ID: <20261203062331.1046241-2-chee.yang.lee@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203062331.1046241-1-chee.yang.lee@intel.com>
+References: <20261203062331.1046241-1-chee.yang.lee@intel.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 03 Dec 2026 06:24:24 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10909
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10910
 Content-Type: text/plain; charset="utf-8"
 
 From: Lee Chee Yang <chee.yang.lee@intel.com>
 
 Signed-off-by: Lee Chee Yang <chee.yang.lee@intel.com>
 ---
- .../migration-guides/release-6.0.rst          |   1 +
- .../migration-guides/release-notes-6.0.5.rst  | 299 ++++++++++++++++++
- 2 files changed, 300 insertions(+)
- create mode 100644 documentation/migration-guides/release-notes-6.0.5.rst
+ .../migration-guides/release-6.1.rst          |   1 +
+ .../migration-guides/release-notes-6.1.1.rst  | 263 ++++++++++++++++++
+ 2 files changed, 264 insertions(+)
+ create mode 100644 documentation/migration-guides/release-notes-6.1.1.rst
 
-diff --git a/documentation/migration-guides/release-6.0.rst b/documentation/migration-guides/release-6.0.rst
-index 676f2fb2c8..8c0c58671c 100644
---- a/documentation/migration-guides/release-6.0.rst
-+++ b/documentation/migration-guides/release-6.0.rst
-@@ -12,3 +12,4 @@ Release 6.0 (wrynose)
-    release-notes-6.0.2
-    release-notes-6.0.3
-    release-notes-6.0.4
-+   release-notes-6.0.5
-diff --git a/documentation/migration-guides/release-notes-6.0.5.rst b/documentation/migration-guides/release-notes-6.0.5.rst
+diff --git a/documentation/migration-guides/release-6.1.rst b/documentation/migration-guides/release-6.1.rst
+index f238a26d41..f41ce16fd9 100644
+--- a/documentation/migration-guides/release-6.1.rst
++++ b/documentation/migration-guides/release-6.1.rst
+@@ -8,3 +8,4 @@ Release 6.1 (blacksail)
+ 
+    release-notes-6.1
+    migration-6.1
++   release-notes-6.1.1
+diff --git a/documentation/migration-guides/release-notes-6.1.1.rst b/documentation/migration-guides/release-notes-6.1.1.rst
 new file mode 100644
-index 0000000000..20f3d0dcee
+index 0000000000..b35e4b7b86
 --- /dev/null
-+++ b/documentation/migration-guides/release-notes-6.0.5.rst
-@@ -0,0 +1,299 @@
++++ b/documentation/migration-guides/release-notes-6.1.1.rst
+@@ -0,0 +1,263 @@
 +.. SPDX-License-Identifier: CC-BY-SA-2.0-UK
 +
-+Release notes for Yocto-6.0.5 (Wrynose)
-+---------------------------------------
++Release notes for Yocto-6.1.1 (Blacksail)
++-----------------------------------------
 +
-+dropbear added follow-up patches for :cve_nist:`2019-6111` now change 
-+"`scp -r host:dir <existing dir>`" to errors instead of doing something that could be exploited.
-+
-+python3-urllib3 patches for :cve_nist:`2026-97687` may throw a new warning in a configuration that
-+will be unsupported in futur release. User code will keep working but change might be needed to
-+avoid the warning.
-+
-+rsync has been updated to 3.5.1 to fix CVEs for which were too difficult to patch.
-+
-+
-+Security Fixes in Yocto-6.0.5
++Security Fixes in Yocto-6.1.1
 +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
 +-  alsa-lib: Fix :cve_nist:`2026-90781`
-+-  bind: Fix :cve_nist:`2026-19033`, :cve_nist:`2026-19630`, :cve_nist:`2026-19662`,
-+   :cve_nist:`2026-19666`, :cve_nist:`2026-19667`, :cve_nist:`2026-19668`, :cve_nist:`2026-19941`,
-+   :cve_nist:`2026-75029`, :cve_nist:`2026-76163`, :cve_nist:`2026-77119`, :cve_nist:`2026-77692`,
-+   :cve_nist:`2026-78301`, :cve_nist:`2026-80274`, :cve_nist:`2026-81563`, :cve_nist:`2026-81736`,
-+   :cve_nist:`2026-94300`, :cve_nist:`2026-96888` and :cve_nist:`2026-97313`
-+-  bluez5: fix :cve_nist:`2026-19774`
-+-  boost: patch :cve_nist:`2023-34399`
-+-  curl: Fix :cve_nist:`2026-18924`, :cve_nist:`2026-80230`, :cve_nist:`2026-82208`,
-+   :cve_nist:`2026-86409`, :cve_nist:`2026-87864`, :cve_nist:`2026-92388` and :cve_nist:`2026-92389`
-+-  curl: Ignore :cve_nist:`2026-19931` if krb5 negotiate-auth not enabled
-+-  dropbear: Fix :cve_nist:`2019-6111` (follow-up fixes)
-+-  dropbear: Fix :cve_nist:`2026-35385`
-+-  expat: Fix :cve_nist:`2026-66046`, :cve_nist:`2026-76641`, :cve_nist:`2026-76956`,
-+   :cve_nist:`2026-76957`, :cve_nist:`2026-77214`, :cve_nist:`2026-93990` and
-+   :cve_nist:`2026-102633`
-+-  ffmpeg: Fix :cve_nist:`2026-66036` and :cve_nist:`2026-66041`
-+-  gcc: Fix :cve_nist:`2026-102010`
-+-  glib-2.0: Fix :cve_nist:`2026-16118`
-+-  glibc: Ignore :cve_nist:`2011-0536` and :cve_nist:`2025-0577`
-+-  glibc: Fix :cve_nist:`2026-86805` and :cve_nist:`2026-95818`
-+-  gnupg: Fix :cve_nist:`2026-105712`
-+-  gnutls: Fix :cve_nist:`2026-5260`, :cve_nist:`2026-42012`, :cve_nist:`2026-42013`,
-+   :cve_nist:`2026-42014` and :cve_nist:`2026-42015`
-+-  gnutls: Ignore :cve_nist:`2023-0361`
++-  bind: Fix :cve_nist:`2026-19630`, :cve_nist:`2026-94300`, :cve_nist:`2026-96888` and
++   :cve_nist:`2026-97313`
++-  bison: Fix :cve_nist:`2026-56390`
++-  boost: Fix :cve_nist:`2023-34399`
++-  cups: Fix :cve_nist:`2025-55480`, :cve_nist:`2026-61702`, :cve_nist:`2026-87875`,
++   :cve_nist:`2026-87876`, :cve_nist:`2026-55453`, :cve_nist:`2026-55467` and
++   :cve_nist:`2026-105326`
++-  curl: fix :cve_nist:`2026-92388` and :cve_nist:`2026-92389`
++-  expat: Fix :cve_nist:`2026-77214` and :cve_nist:`2026-102633`
++-  gcc: Fix for :cve_nist:`2026-102010`
++-  glibc: Fix :cve_nist:`2026-8674`, :cve_nist:`2026-18374`, :cve_nist:`2026-86805`,
++   :cve_nist:`2026-89092`, :cve_nist:`2026-95818` and :cve_nist:`2026-97399`
 +-  go: Fix :cve_nist:`2026-56857`, :cve_nist:`2026-56866`, :cve_nist:`2026-78659`,
 +   :cve_nist:`2026-78660`, :cve_nist:`2026-78663`, :cve_nist:`2026-78667`, :cve_nist:`2026-78669`,
 +   :cve_nist:`2026-94439`, :cve_nist:`2026-94440`, :cve_nist:`2026-94444`, :cve_nist:`2026-94447`,
 +   :cve_nist:`2026-94448`, :cve_nist:`2026-97030`, :cve_nist:`2026-97031`, :cve_nist:`2026-97032`
 +   and :cve_nist:`2026-111943`
-+-  graphene: Ignore :cve_nist:`2026-81281`
-+-  libarchive: Fix :cve_nist:`2026-15028`
-+-  libarchive: Ignore :cve_nist:`2026-4424`
-+-  libgcrypt: Fix :cve_nist:`2026-41989` and :cve_nist:`2026-41990`
-+-  libpcre2: Fix :cve_nist:`2026-86145`, :cve_nist:`2026-89156`, :cve_nist:`2026-89157`,
-+   :cve_nist:`2026-89158`, :cve_nist:`2026-89160`, :cve_nist:`2026-89161`, :cve_nist:`2026-89162`
-+   and :cve_nist:`2026-103111`
-+-  libpng: Fix :cve_nist:`2026-33416`, :cve_nist:`2026-34757` and :cve_nist:`2026-46675`
-+-  libsolv: Fix :cve_nist:`2026-48863`
-+-  nasm: Fix :cve_nist:`2026-6067` and :cve_nist:`2026-6068`
-+-  nfs-utils: Ignore :cve_nist:`2025-12801`
-+-  openssh: Fix :cve_nist:`2026-73281`, :cve_nist:`2026-73282`, :cve_nist:`2026-73283` and
-+   :cve_nist:`2026-123158`
-+-  openssh: Ignore :cve_nist:`2026-55654` and :cve_nist:`2026-55655`
-+-  openssl: Ignore :cve_nist:`2015-3216`
-+-  openssl: Fix :cve_nist:`2026-35189`, :cve_nist:`2026-35191`, :cve_nist:`2026-42772`,
-+   :cve_nist:`2026-54872`, :cve_nist:`2026-54873`, :cve_nist:`2026-54875`, :cve_nist:`2026-72897`,
-+   :cve_nist:`2026-75804`, :cve_nist:`2026-75805`, :cve_nist:`2026-75806`, :cve_nist:`2026-77696`,
-+   :cve_nist:`2026-84782` and :cve_nist:`2026-84784`
-+-  ovmf: Ignore :cve_nist:`2017-5731` and :cve_nist:`2019-14584`
-+-  perl: Fix :cve_nist:`2026-8376`, :cve_nist:`2026-13221`, :cve_nist:`2026-42496`,
-+   :cve_nist:`2026-57432` and :cve_nist:`2026-57433`
++-  libpng: Fix :cve_nist:`2026-46675`
++-  nasm: Fix :cve_nist:`2026-6067`
++-  openssh: Fix :cve_nist:`2026-123158`
 +-  popt: Fix :cve_nist:`2026-18739` and :cve_nist:`2026-18743`
-+-  ppp: Ignore :cve_nist:`2020-15704`
-+-  pulseaudio: Ignore :cve_nist:`2020-15710` and :cve_nist:`2020-16123`
-+-  python3-cryptography: fix :cve_nist:`2026-69247`
-+-  python3-urllib3: Fix :cve_nist:`2026-44432`, :cve_nist:`2026-97687`, :cve_nist:`2026-97688` and
-+   :cve_nist:`2026-97689`
++-  python3-mako: Fix :cve_nist:`2026-102991`
 +-  python3: Fix :cve_nist:`2026-114583` and :cve_nist:`2026-115557`
-+-  rsync: Fix :cve_nist:`2026-53783`, :cve_nist:`2026-53784`, :cve_nist:`2026-53785`,
-+   :cve_nist:`2026-53786`, :cve_nist:`2026-53788`, :cve_nist:`2026-53789`, :cve_nist:`2026-53790`,
-+   :cve_nist:`2026-53791`, :cve_nist:`2026-53792`, :cve_nist:`2026-53793`, :cve_nist:`2026-53794`,
-+   :cve_nist:`2026-53795`, :cve_nist:`2026-53796`, :cve_nist:`2026-53797`, :cve_nist:`2026-53798`,
-+   :cve_nist:`2026-53799`, :cve_nist:`2026-53800`, :cve_nist:`2026-53801`, :cve_nist:`2026-53802`,
-+   :cve_nist:`2026-53803`, :cve_nist:`2026-70452`, :cve_nist:`2026-70453`, :cve_nist:`2026-70454`,
-+   :cve_nist:`2026-70455`, :cve_nist:`2026-70456`, :cve_nist:`2026-70457`, :cve_nist:`2026-70458`,
-+   :cve_nist:`2026-70459`, :cve_nist:`2026-70460`, :cve_nist:`2026-70461`, :cve_nist:`2026-70462`,
-+   :cve_nist:`2026-70463` and :cve_nist:`2026-70464`
-+-  u-boot: fix :cve_nist:`2026-29009`
-+-  util-linux(-uuid): Fix :cve_nist:`2026-76642`, :cve_nist:`2026-78408` and :cve_nist:`2026-78410`
-+-  vim: Fix :cve_nist:`2026-51400` and :cve_nist:`2026-51401`
-+-  wget: Fix :cve_nist:`2026-15146`
-+-  xserver-xorg: Ignore :cve_nist:`2026-55999` and :cve_nist:`2026-56000`
-+-  xz: Fix :cve_nist:`2026-34743`
 +
-+Fixes in Yocto-6.0.5
++Fixes in Yocto-6.1.1
 +~~~~~~~~~~~~~~~~~~~~
 +
 +bitbake
 +-----------
-+-  ast: Make PyLibNode support submodules in BBIMPORTS
++-  server/process: Fix lock owner prefix check during shutdown
 +
 +oecore
 +-----------
++-  README: Add blacksail subject-prefix to git-send-email suggestion
++-  archiver.bbclass: fix format string argument mismatch in fatal message
++-  b4-config: add send-prefixes for blacksail
 +-  barebox: inherit upstream-stable-release-point
-+-  barebox: upgrade to 2026.04.2
 +-  bind: upgrade to 9.20.30
-+-  bluez5: Abort continuing response on fragmented CT replies
-+-  bluez5: Fix ABORT response being discarded
-+-  bluez5: Fix error handling for AVDTP_OPEN cmd
-+-  bluez5: Fix GET_CONFIGURATION cmd
-+-  bluez5: Fix u128_to_string skipping data[4]
-+-  bluez5: Return correct error when SEP is inuse
-+-  build-appliance-image: Update to wrynose head revisions
++-  bluez5: fix obexd/pbap u128_to_string skipping data[4]
++-  build-appliance-image: Update to blacksail head revisions
 +-  ca-certificates: Disable compromised CA certificates
-+-  devtool: standard: fix update-recipe/finish --initial-rev override
-+-  glib-2.0: upgrade to 2.88.4
-+-  glibc: stable 2.43 branch updates to 562cd7badd
-+-  go: upgrade to 1.26.10
-+-  groff: build less in groff-native
++-  cups: upgrade to 2.4.20
++-  devtool: ide-sdk: honor XDG_DATA_HOME for the CMake kits
++-  elfutils: fix handling of DWARF5 compilation units
++-  erofs-utils: Make reproducible for different :term:`BUILD_ARCH`
++-  glibc: stable 2.44 branch updates to 34106fee69
++-  go: skip internal/cgrouptest when cpu.max is not available
++-  go: upgrade to 1.27.3
 +-  gstreamer1.0-plugins-bad: use gtk+3 dependency name
-+-  gstreamer: skip test_queue:test_leaky_downstream test as it's flakey
++-  insane: fix unimplemented-ptest error handling
++-  kea: Upgrade to 3.2.1
 +-  kernel-fit-image: add FIT_LOADABLE_* variables to do_compile vardeps
-+-  kernel-fit-image: reference the boot script as "script"
-+-  libaio: update :term:`SRC_URI`
-+-  libgcrypt: upgrade to 1.12.4
-+-  libpcre2: update to release branch hash c084f99ae0
++-  lib/oe/recipeutils: honor stable_upgrade for :term:`UPSTREAM_CHECK_COMMITS` recipes
++-  libfyaml: Detect the need for libatomic at configure time
++-  libfyaml: Link with libatomic on targets lacking 64-bit atomics
++-  libical: upgrade to 4.0.7
++-  libpcre2: Remove testoutput3C file
++-  libpcre2: upgrade to 10.49
++-  libpcre2-ptest: add testoutput3C for locale variant
 +-  libpng: upgrade to 1.6.59
 +-  linux-yocto/6.18: aufs: refresh to upstream aufs6.18
 +-  linux-yocto/6.18: update to v6.18.59
-+-  lttng-modules: upgrade to 2.14.7
-+-  lttng-tools: upgrade to 2.14.3
-+-  lttng-ust: upgrade to 2.14.3
-+-  oeqa/selftest/devtool: cover update-recipe --initial-rev
-+-  openssl: upgrade to 3.5.9
-+-  package: no longer modify paths in save_debugsources_info()
-+-  perl-cross: add patches for perl-5.42.3
-+-  perl: upgrade to 5.42.3
++-  linux-yocto/7.2: aufs: refresh to upstream aufs7.2
++-  linux-yocto/7.2: update to v7.2.13
++-  linux-yocto/7.2: yaffs2: backport upstream fixes and restore remount handling
++-  lttng-tools: skip kernel cases when kernel tests are disabled
++-  oe-selftest: devtool: do not add ide-sdk test kits to the user's CMake kits
++-  oe-selftest: devtool: retry lldb batch on handshake timeout
++-  oe.patch: fix Git note identity in commitIgnored
++-  oe/reproducible: exclude __CACHED_SOURCE_DATE_EPOCH from task hash
++-  opensbi: Fix build with clang 23
++-  opkg: take the default architecture from the target CPU
++-  opkg: update Upstream-Status for a merged patch
++-  packagegroup-core-tools-testapps: Ignore gst-examples for rv32
++-  perlcross: Upgrade 1.6.4 -> 1.6.5
++-  perlcross: drop redundant LDFLAGS-when-linking-libperl patch
++-  piglit: Fix build with glibc 2.43+ and clang
 +-  piglit: fix build with Python 3.14.9
 +-  populate_sdk_ext: Fix locale error handling in SDK
-+-  pseudo: upgrade to 1.9.12+git
-+-  python3-certifi: upgrade to 2026.10.19
-+-  python3-click: depend on python3-shell for shlex
-+-  python3-pip: patch the vendored python3-certifi
-+-  python3-pyelftools: add missing runtime dependencies
++-  pseudo: Upgrade to 1.9.12+git (e627b0dcb6...)
++-  python3: Fix build arch reproducibility issues
++-  python3: ptest: skip flaky test_shutdown_no_wait_max_tasks_gh119592
 +-  python3: skip test.test_readline.TestHistoryManipulation on musl
 +-  python3: upgrade to 3.14.10
-+-  qemuriscv.inc: default to fw_dynamic.elf as QEMU BIOS
-+-  recipe_sanity: Drop rename overwrite detection
-+-  rsync: upgrade to 3.5.1
-+-  scripts/install-buildtools: Update to 6.0.4
-+-  spdx30_tasks: Fix duplicated revision in Git PURLs
-+-  spdx_common: In get_patched_src() ensure kernel dir name to be ${BP}
-+-  spdx_common: modify :term:`UNPACKDIR` instead of :term:`WORKDIR` in get_patched_src()
-+-  spdx_common: simplify get_patched_src() implementation
++-  python3-babel: Add python3-zoneinfo to :term:`RDEPENDS`
++-  python3-certifi: upgrade to 2026.10.19
++-  python3-click: depend on python3-shell for shlex
++-  python3-hypothesis: upgrade to 6.168.3
++-  python3-mako: upgrade to 1.4.3
++-  python3-numpy: call libm for ceil/floor/trunc on riscv64
++-  python3-pip: upgrade to 26.2.2
++-  python3-pyelftools: add missing runtime dependencies
++-  python3-pytz: upgrade to 2026.4
++-  python3-sphinx: Add python3-compile to :term:`RDEPENDS`
++-  python3-sphinxcontrib-applehelp: Add missing runtime dependencies
++-  python3targetconfig: Do not add the current directory to PYTHONPATH
++-  recipes-support/gnutls: disable slow tests for RISCV64
++-  rust-common: Use 64-bit time_t libc layouts for riscv32 musl
++-  scripts/install-buildtools: Update default to 6.1
++-  spdx_common: fix source inclusion with externalsrc
++-  sqlite3: Fix host include path leaking in with readline/editline
++-  sstatesig: write locked-sigs.inc atomically
++-  strace: skip qual_fault-syscall.test on riscv64
++-  stress-ng: Inherit pkgconfig
 +-  systemd: add iproute2-devlink runtime dependency to udev
-+-  systemd: fix mDNS hostname changes
-+-  tzcode/tzdata: fix upstream version check
++-  systemd: create the clock group for udev
++-  systemd: merge group members from /etc/group and nss-systemd
++-  tcl, tcl8: set override-specific ptest skips in SKIPPED_TESTS
++-  tcl, tcl8: skip binary-40.3 on RISC-V
++-  tcl: skip timing-sensitive clock tests
 +-  tzdata/tzcode-native: upgrade to 2026e
-+-  util-linux(-uuid): upgrade to 2.41.6
-+-  weston: fix VNC backend build with aml 1.0
-+-  xz: upgrade to 5.8.4
++-  util-linux: update flock test patch Upstream-Status to Backport
 +
 +meta-yocto
 +-----------
 +-  Fix :term:`LICENSE` file and licensing
-+-  poky.conf: Bump version for 6.0.5 release
++-  poky.conf: Bump version for 6.1.1 release
 +-  yocto-bsps: update to v6.18.59
++-  yocto-bsps: update to v7.2.13
 +
 +yocto-docs
 +-----------
 +-  AGENTS.md: add file
 +-  AGENTS.md: tell the agent about conventions and standards
 +-  contributor-guide: Adopt new AI-Assisted Contribution Policy
++-  dev-manual/devtool: add diagrams for the ide-sdk workflow and architecture
++-  dev-manual/devtool: convert add/modify/upgrade flow diagrams to Mermaid
 +-  dev-manual/devtool: fix non-patch local file handling docs
++-  dev-manual/devtool: update devtool ide-sdk section for recent features
 +-  dev-manual: correct directory name for oe-core wic files
++-  dev-manual: indent a list continuation so the code block ends
++-  dev-manual: update pre-release recipes section, drop ref to "irssi"
++-  dev-manual: update recommendations for build system
 +-  docs-wide: convert diagrams that use Nimbus Roman to use Nimbus Sans
++-  docs-wide: recommend a minimum of 16 CPU cores
++-  governance: Add start of project history and leadership sections
 +-  migration-guide: add release notes for 5.0.21 6.0.4
++-  migration-guides/release-notes-6.1.rst: add latest changes
++-  migration-guides/release-notes-6.1.rst: add recipe upgrades
++-  migration-guides/release-notes-6.1.rst: update contributors
++-  migration-guides/release-notes-6.1.rst: add CVE fixes
++-  ref-manual/faq: Add entry about emails on patch merging
++-  ref-manual/faq: Add entry about github pull requests
 +-  ref-manual/release-process.rst: add textual legend
 +-  ref-manual/svg/releases.svg: update diagram
 +-  ref-manual: drop "partition" as a wic kickstart command
++-  release-notes-6.1: update Downloads section
 +-  standards.md: recommend Nimbus Sans instead of Nimbus Roman
 +-  standards.md: update our admonitions encouraged usage
 +-  theme_overrides.css: rework admonition colors
 +
-+
-+Known Issues in Yocto-6.0.5
++Known Issues in Yocto-6.1.1
 +~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
 +- N/A
 +
-+Contributors to Yocto-6.0.5
++Contributors to Yocto-6.1.1
 +~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
 +
@@ -266,107 +244,95 @@ index 0000000000..20f3d0dcee
 +
 +-  Adarsh Jagadish Kamini
 +-  Adrian Freihofer
-+-  Alexander Kanavin
 +-  Ankur Tyagi
 +-  Antonin Godard
-+-  Ashishkumar Parmar
-+-  Babanpreet Singh
-+-  Benjamin Robin
-+-  Bhavesh R Maheshwari
++-  Bhavikkumar Girishbhai Ronvelia
 +-  Bruce Ashfield
 +-  Daniel Turull
 +-  Darsh Kelaiya
-+-  Deepak Rathore
-+-  Deepesh Varatharajan
++-  Francesco Valla
 +-  Frieder Schrempf
-+-  Ghanshyam Banait
-+-  Harish Sadineni
 +-  Hemanth Kumar M D
-+-  Hetvi Thakar
 +-  Jaipaul Cheernam
-+-  Jakub Szczudlo (Nokia)
-+-  Jeroen Hofstee
 +-  Jinwang Li
-+-  KAZUYOSHI AKIYAMA (秋山 和慶)
++-  João Marcos Costa
++-  Khem Raj
 +-  Kris Gavvala
 +-  Lee Chee Yang
++-  Luca Boccassi
 +-  Lucas Stach
++-  Martin Hundebøll
++-  Mathieu Dubois-Briand
++-  Maxin John
++-  OOHehir
++-  Owen O'Hehir
 +-  Paul Barker
 +-  Peter Kjellerstedt
 +-  Peter Marko
-+-  Peter Tatrai
++-  Pratik Farkase
++-  Reda Maher
++-  Ricardo Salveti
 +-  Richard Purdie
 +-  Robert P. J. Day
-+-  Roopa Kalmath
 +-  Ross Burton
-+-  Sergio Prado
++-  Roy Cohen
 +-  Shantanu Majumdar
-+-  Shuai Zhang
++-  Sunil Dora
 +-  Theo Gaige (Schneider Electric)
-+-  Tim Orling
 +-  Trevor Woerner
-+-  Vijay Anusuri
 +-  Yoann Congal
 +-  Yogita Urade
 +
-+Repositories / Downloads for Yocto-6.0.5
++Repositories / Downloads for Yocto-6.1.1
 +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
 +yocto-docs
 +
 +-  Repository Location: :yocto_git:`/yocto-docs`
-+-  Branch: :yocto_git:`wrynose </yocto-docs/log/?h=wrynose>`
-+-  Tag:  :yocto_git:`yocto-6.0.5 </yocto-docs/log/?h=yocto-6.0.5>`
-+-  Git Revision: :yocto_git:`a361ccfc75eb853805e5acd4ab32b439f6d0af06 </yocto-docs/commit/?id=a361ccfc75eb853805e5acd4ab32b439f6d0af06>`
-+-  Release Artefact: yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06
-+-  sha: b2eba6096fc161a3d3c949c83c5401770a9917ccc440504dea6cfe3428c45562
++-  Branch: :yocto_git:`blacksail </yocto-docs/log/?h=blacksail>`
++-  Tag:  :yocto_git:`yocto-6.1.1 </yocto-docs/log/?h=yocto-6.1.1>`
++-  Git Revision: :yocto_git:`28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc </yocto-docs/commit/?id=28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc>`
++-  Release Artefact: yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc
++-  sha: 193cdf17390a86e2fa958a30ad7c22b76d7106a1c7c71d0896b0de4ff797903b
 +-  Download Locations:
-+
-+   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2
-+
-+   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc.tar.bz2
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc.tar.bz2
 +
 +openembedded-core
 +
 +-  Repository Location: :oe_git:`/openembedded-core`
-+-  Branch: :oe_git:`wrynose </openembedded-core/log/?h=wrynose>`
-+-  Tag:  :oe_git:`yocto-6.0.5 </openembedded-core/log/?h=yocto-6.0.5>`
-+-  Git Revision: :oe_git:`16a03ed6c2db2fa1d7edac4f288a74958a00eb9f </openembedded-core/commit/?id=16a03ed6c2db2fa1d7edac4f288a74958a00eb9f>`
-+-  Release Artefact: oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
-+-  sha: da6ec2519f24a9569542e53683d8ef8ea322d397b307828fd95d6cbff395b738
++-  Branch: :oe_git:`blacksail </openembedded-core/log/?h=blacksail>`
++-  Tag:  :oe_git:`yocto-6.1.1 </openembedded-core/log/?h=yocto-6.1.1>`
++-  Git Revision: :oe_git:`5b458838c126051c884c8cb5225c7265d1483ea6 </openembedded-core/commit/?id=5b458838c126051c884c8cb5225c7265d1483ea6>`
++-  Release Artefact: oecore-5b458838c126051c884c8cb5225c7265d1483ea6
++-  sha: 2a0337e5cf600797a13a0c65fdac60fba13f3ac4079b638505b7e7669033fb3a
 +-  Download Locations:
-+
-+   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2
-+
-+   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/oecore-5b458838c126051c884c8cb5225c7265d1483ea6.tar.bz2
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/oecore-5b458838c126051c884c8cb5225c7265d1483ea6.tar.bz2
 +
 +meta-yocto
 +
 +-  Repository Location: :yocto_git:`/meta-yocto`
-+-  Branch: :yocto_git:`wrynose </meta-yocto/log/?h=wrynose>`
-+-  Tag:  :yocto_git:`yocto-6.0.5 </meta-yocto/log/?h=yocto-6.0.5>`
-+-  Git Revision: :yocto_git:`e941c69844c28fc40c4f149251f7281207525abe </meta-yocto/commit/?id=e941c69844c28fc40c4f149251f7281207525abe>`
-+-  Release Artefact: meta-yocto-e941c69844c28fc40c4f149251f7281207525abe
-+-  sha: 25d91edab30fbb62adf4d12fc53fdd5752821cebd0d59495f29c3080463bf29b
++-  Branch: :yocto_git:`blacksail </meta-yocto/log/?h=blacksail>`
++-  Tag:  :yocto_git:`yocto-6.1.1 </meta-yocto/log/?h=yocto-6.1.1>`
++-  Git Revision: :yocto_git:`c5b4882e75c926e44e141efcdb7e3f75945389ab </meta-yocto/commit/?id=c5b4882e75c926e44e141efcdb7e3f75945389ab>`
++-  Release Artefact: meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab
++-  sha: dfdd94054c4163fcdffe1fd039c3a1209ce513321f3be947373d547b4266e591
 +-  Download Locations:
-+
-+   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2
-+
-+   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab.tar.bz2
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab.tar.bz2
 +
 +bitbake
 +
 +-  Repository Location: :oe_git:`/bitbake`
-+-  Branch: :oe_git:`2.18 </bitbake/log/?h=2.18>`
-+-  Tag:  :oe_git:`yocto-6.0.5 </bitbake/log/?h=yocto-6.0.5>`
-+-  Git Revision: :oe_git:`6e260eb6ab1631607ea414d9ff8ede1155faa5d9 </bitbake/commit/?id=6e260eb6ab1631607ea414d9ff8ede1155faa5d9>`
-+-  Release Artefact: bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9
-+-  sha: 68487a19ca53f4ddca6d84380301ebce19ffc14d2d1cdb63873329f42893f81a
++-  Branch: :oe_git:`2.20 </bitbake/log/?h=2.20>`
++-  Tag:  :oe_git:`yocto-6.1.1 </bitbake/log/?h=yocto-6.1.1>`
++-  Git Revision: :oe_git:`7f7ae8cd58993a389adbd130b07ea5de8415d2f9 </bitbake/commit/?id=7f7ae8cd58993a389adbd130b07ea5de8415d2f9>`
++-  Release Artefact: bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9
++-  sha: d750c26845ced45de63226192302d18d97f27028cefbe1a59b0c62b8088cc531
 +-  Download Locations:
-+
-+   https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2
-+
-+   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2
++   https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9.tar.bz2
++   https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9.tar.bz2
 +
 -- 
 2.43.0
