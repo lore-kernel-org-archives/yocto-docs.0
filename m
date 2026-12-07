@@ -1,251 +1,263 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13025.1796636415736042802
+Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.29])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13076.1796637769593508372
  for <docs@lists.yoctoproject.org>;
- Mon, 07 Dec 2026 01:40:16 -0800
+ Mon, 07 Dec 2026 02:02:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=zRS6ltTc;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 867E01A19B6;
-	Mon,  7 Dec 2026 09:40:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5986A602E2;
-	Mon,  7 Dec 2026 09:40:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A86F211EA0778;
-	Mon, 07 Dec 2026 10:40:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796636412; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=0ZErhEBeplEmVLWbpai6oeVkoLoxK9ie13S+zKYSOeI=;
-	b=zRS6ltTchSjX90F942EqR5r6K3oNfne5oTFV6GaJkE8+wMVz3hhQnFVEmviI77V4qomBR4
-	I9TWKnhmWAQ+XYDFtb5Pm46upU5xtQ2AeY4YWXVKJNqY5qWM059lYs79xC5dAZ2ALKSMB4
-	IecnVoS5ZE02u4mZMNvyPyfJzfHt2L+BnILlZqXbXvVMrJJGiudo9ydiUc24gQGAS2XZOm
-	p/0sageto1ntBcvDuaDtIuCjKUysQkjvI5lYUUNk0k0AEkYdTVmXqnZEwFSLNCab5BLaw4
-	7Rdre6zUY39lp2hgzR72H0i3jNdY2iGrV0gpE4JuVPSuN0SmVCGQRUTcZ768Aw==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:40:10 +0100
-Message-Id: <DNEEGCRKJB1L.3SRN9ZBKR3D9O@bootlin.com>
+ dkim=pass header.i=@ericsson.com header.s=selector2 header.b=dkuUvK5r;
+ spf=pass (domain: ericsson.com, ip: 40.107.162.29, mailfrom: daniel.turull@ericsson.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YHlLFSFLIgs9Kx/4xA5CBG6b2MNeEkNm91j6AJe+IMRJn60x/6ltfm2xPHaRDqZIGwCI7zLofvSsN9LmWdP53LXVUQv9kXbHQ7W7msGoU2oaVLllFI3EKnxvMiEAeZX58SrZbr/fK29wir5jHzsXaNxcOZ6uoD2riX16Dxk727fxmQAdOV0iZLSbzoG54d4DQjPFnNgFhk5wjy8MbvNoM/hS/mq7W9dHTGVAHhTQX2p7jWpT6MzVfR6SYrXiXKVYi3fS06DO/iqzPulgLshDQQylT1ve24++c7ChwIlKjU81YLnVJZ0Zt7x40rFLZW1QuZFnqPWS7O6psOrPNaCwiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bWvVd8VDAXoU3q4l+jkOJxfqruYi1J+6YwaVaLPiHQ4=;
+ b=aLl1rsNsqRtWYF2wiEEWk7nif2SgidxAh41IpyPljMPPEQ1LP8M9m03tFPdYJwk9jokvmzYAoQspmWr462EqfkWsDpB4CvOrMlWcZhBVxxGI93etTmHwc6LaLOrC0kWfQbQirxGD4hgEK0mCsNbQ2k87+pILy5tRzGMEhKPPX3F3FvycnjFLfrmP3qaCMSduZEI8qxwvbhBgmLy3xgpvgtWALlIQiqz3w+4gVZw+vkYEk1VLXR2DjkjUgEe2TrAnJ3LmAKJnJOMy2PZ8jjN5peQFZal0gtyxlfM7+pwGKb8f0mbroGTyS68h6BqU9uFHXHHqieHP64ujYf24qR/IhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ericsson.com; dmarc=pass action=none header.from=ericsson.com;
+ dkim=pass header.d=ericsson.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ericsson.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bWvVd8VDAXoU3q4l+jkOJxfqruYi1J+6YwaVaLPiHQ4=;
+ b=dkuUvK5rHByd5WYnI4OoNQYBfs18g/+AqF1sW7YGBsnxFO1Rr2T9QJ1SbcgtrkUX1M7vYLCFUz6mP4gX5xbmpApqkMRFc3A3q21ghq/JhiPqV6oMAK45sKzJQVwiex7HLSa2AZC7o+b9mYaezfzotSsEHDy+R6LNT2aW5gJkwIPLGaf7GFnuMrNY/WydNGQl3fTg144z0dqJ+Q/FK+QqEfjphWxev6rStXo+SgcbdPDZFNepNQRjFf9GCMOn4pbAIAKYp1129gkxfNxe1uscL1bzNk5s2EJRL7A1OGr6mMdr3fMruiiqpWCY6f578bNsV+v7ZizXK5gh/kMnteDkzA==
+Received: from AM7PR07MB6437.eurprd07.prod.outlook.com (2603:10a6:20b:140::11)
+ by FRWPR07MB11472.eurprd07.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 10:02:45 +0000
+Received: from AM7PR07MB6437.eurprd07.prod.outlook.com
+ ([fe80::fb9c:237c:ec12:2db0]) by AM7PR07MB6437.eurprd07.prod.outlook.com
+ ([fe80::fb9c:237c:ec12:2db0%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 10:02:45 +0000
+From: Daniel Turull <daniel.turull@ericsson.com>
+To: "docs@lists.yoctoproject.org" <docs@lists.yoctoproject.org>,
+	"antonin.godard@bootlin.com" <antonin.godard@bootlin.com>
+CC: "paul@pbarker.dev" <paul@pbarker.dev>
 Subject: Re: [docs] [PATCH] contributor-guide/submit-changes.rst: document
  sending patches via B4 Relay
-Cc: <paul@pbarker.dev>
-From: "Antonin Godard" <antonin.godard@bootlin.com>
-To: <daniel.turull@ericsson.com>, <docs@lists.yoctoproject.org>
+Thread-Topic: [docs] [PATCH] contributor-guide/submit-changes.rst: document
+ sending patches via B4 Relay
+Thread-Index: AQHdhizCXtkpa/ZI/kq+rEi6aQ8VSLdRUY0AgAAGTgA=
+Date: Mon, 7 Dec 2026 10:02:45 +0000
+Message-ID: <ed96e470394bb02baef5fecb9ecbe6e2fb9cb53b.camel@ericsson.com>
 References: <20261207-b4-send-v1-1-4b718c6d2129@ericsson.com>
-In-Reply-To: <20261207-b4-send-v1-1-4b718c6d2129@ericsson.com>
-X-Last-TLS-Session-Version: TLSv1.3
+	 <DNEEGCRKJB1L.3SRN9ZBKR3D9O@bootlin.com>
+In-Reply-To: <DNEEGCRKJB1L.3SRN9ZBKR3D9O@bootlin.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ericsson.com;
+x-ms-traffictypediagnostic: AM7PR07MB6437:EE_|FRWPR07MB11472:EE_
+x-ms-publictraffictype: Email
+client-request-id: 5619c813-fc18-46b6-b849-db65e5cf65ac
+request-id: 48a12b57-8948-4754-5dba-08df54493dec
+x-ms-office365-filtering-correlation-id: 48a12b57-8948-4754-5dba-08df54493dec
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|10070799003|11063799006|4143699003|6133799003|261009223027099003|4133799003|13003099007|38070700021|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261021130227099003|261021123027099003|261021135927099003|261021133027099003|261021121427099003|261022075727099003|261022115727099003|261022113327099003|261022105027099003;
+x-microsoft-antispam-message-info: ZwarWQpq2peTYnli7h+048NXjqbH75+seygHv0q1gG7E1xJOamWJHf5dVe+1sDwdy8fUZLgHXfZpBxglNvsvmgHUkvorGseQJpx9ASdeQHz8mhrMqa9JtNBQ0Y4N7YgX8WEsjUSaOUFhP9HACBiPr2HeMFYQbs3OtJc3Ni2pw4cxRhzsvGBUo0bHWce3OygUZexwrcjtXxjFIWkueh82DS9ugkN6uB8aT2oxunXh7NZreW22rCVq5D72hUDX3u0WX5Q15GtiBwLm0m5AGQgRTfC1SirlGdU8QRdyXdQj7A67Xi1XMQe74q9duyrla8/vC+KO02mVXuDZyg8sFL0EO8KUXnv18X1RWhtiUKlIlRyNLPIx7Fwl0kWMS8PojIVI0D4eKHv4hut/3PJkFWF/Xy2onthmZt7eAUxpEj8L6qsbESAmEaYBURs1Ic6Av+kZXAl0k49FuW+Rqv4R+kXNWjsPLE/u7SvWl5cYzx/6EG20mc4GBMB6WO2HrIB31KIZACcB5OMcogn/AX+fYDThW0klHqpxsyNoZ/59/gcNtZw/JVTuGrFpgPjuprEPy48nghiJQYByaSY6JYX2C/CX4t1ZetwWgTNAs8uvlxiMnuccFpfxGWCAt5vLn2JWYcwshT0szeogSP5fX17/DpyNspa2iJQCyO7ygZX+7/YguPc=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(10070799003)(11063799006)(4143699003)(6133799003)(261009223027099003)(4133799003)(13003099007)(38070700021)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261021130227099003)(261021123027099003)(261021135927099003)(261021133027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261022113327099003)(261022105027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UlBmK3Y2c09UN3cyN0xnNTRqMGN6M0k2SnhOYVpiSUJ2SDJLSkxRT0p4eG9k?=
+ =?utf-8?B?bTJRTnpVYjhxbUQzN0dEOTZOVE1ybmU1YmR6KzliOVV2N1hHWExyN2swZ0pa?=
+ =?utf-8?B?ODhNcVNJTklVaEM0WWpzYVViWFdBRTZtdlNGcTJOeWpGdzZOUVJXdi9OS3RM?=
+ =?utf-8?B?dzRvTDluN240ZGVmckxPdEdrejBHVldzUDNkaTdNOHN0amdIOVllZWtHd1p0?=
+ =?utf-8?B?U1VtREJVS0NEVkNqdWV5eXNQcWxPOHVnNTFVblZnVk1tNmpZQVEyb2hBVjdY?=
+ =?utf-8?B?NjZ2YkZ2NmJOM0NNR05hTXVNaHMrc09UQmphOVRWcXpmYS9KUjBaQmliY01y?=
+ =?utf-8?B?RFFWcmxhTDhxVjVnT0JFWjRKR29SRFpkd3Q1UnoxMGRGcnVrbEc1R0dzcUpZ?=
+ =?utf-8?B?dnFzSXlLTm1HaC9BK1J6T3BRekNtaEtJVjR2WklQSHI4dlBKUjQ2YjdZSUJB?=
+ =?utf-8?B?WmpqNHNsTHZtQWR2ekFzdVA4Mk9rWTBHNzZFa2wwdHBBek5Fc280WThvaGo4?=
+ =?utf-8?B?UUhRSitKVXRhSWViQVhsTXBOZzFoUDVrOVlQS0d4LzBEV285cUhNQWdIdHp4?=
+ =?utf-8?B?TmRZejBvYkZ0K0NydlBIRDY5VEEveXNIeWs3akZKRXM3bklJeHNQQXhyaWFn?=
+ =?utf-8?B?MEpDNkpjc3FjV1gvZDR2S3JpdEVlRytGbzdFYlpITlRUUDdneVlCakoxKzIw?=
+ =?utf-8?B?K1lzMkVnSmxZbjE1MU00S0Jma2ZwbEFCZk5ydTRDNkJPWVRabDk4cUw1R1cx?=
+ =?utf-8?B?bTM0a2JlS2hscXdqWnlFYWFDQ2dqQjhTR3EwNjA1NmtyMzIxSU5XVVJkYSsr?=
+ =?utf-8?B?bmtsUnAybTdHL3BnVkd5MCsrekd6Ym5XNUJ6K1loZkJJekRTNWt0cmNwbXpI?=
+ =?utf-8?B?RWtGNTF5UHNUeXhrN1IvU1NIL2NpQ1JNd3Y5RmpSVmlDMzBxaUcyY1ZhaHZv?=
+ =?utf-8?B?enpyZ2VjWDBOd29tS3pubkhtZU1kclV3SlNvQUthOEgvOWp1ekFTbWtaMmJh?=
+ =?utf-8?B?emJ3VnNhaWJpU2Yra0tPaWdVdlZqeWozMGxKOFgyRUF6T08vcHllL1FvZGh0?=
+ =?utf-8?B?K3JSV3BITTRWYnV3Y3lQZUczTkNvSmRaaXhkRHRiWWdPUGs2SGZtdWJoTG1N?=
+ =?utf-8?B?WlBQSlNYMWxIZVBpRWFQd25Fd01DS2grSkg2UTdVYmNrVFVmZDJMcHpZTjg2?=
+ =?utf-8?B?Z0pVZmgwUHZkWkkyNkttRHByWkdhYUpCa2dXcllmc3Z5eHlENEFFUG9BenBl?=
+ =?utf-8?B?U1NQQ2YzYUlodXE4YWNabUdwNXlPTWUvSTVmRzBNbjFQS3loMTBRTWpHY1NW?=
+ =?utf-8?B?L3FXWklnV2lPcEVmRFliR0U1YWJzLzd5bjJhci90NENvU1F1bFk3eXlxSlI5?=
+ =?utf-8?B?KzZGL3VDV0J6cFpnUnVPZnJ5MmdreFFDMXdDM0JucHZOZlZqY0FscmJXQURs?=
+ =?utf-8?B?NW5hUHBDWjZkN2FYdTRham5qUnVKZkoxYU9Iem9tUzJMYXdKb2Z3TE4yaHI0?=
+ =?utf-8?B?TFVsQzhRQUJjdHFvZ1UrS3BaRVpWNHJJRGtZemMwVmdzK0hjMUpxYTNMcW0w?=
+ =?utf-8?B?bU9IYlY5djhMZk1BeE5xQ1hlbXJyU1lmSjk2NFAyS05ValEraUt4ZkJiNmxL?=
+ =?utf-8?B?a2c4Mk54aGJwenN2YXNCREl5V3JZWThCUXZNRjZFK1J0Uzk4cDhZeCtCQmRt?=
+ =?utf-8?B?N3FaWkp0MS9yamcvRE1VbUtJakNiODRSV3JoQ1hPOTJpSXhnK2Z5L1EvS0Nm?=
+ =?utf-8?B?SHh3QkN2bytoRWs2KzJ3M0VRWStrYUFoREdoZjJhNGFQellMMjh2SWZmb0M0?=
+ =?utf-8?B?Tm9ZR3IyVUJMdk90MXM2bGdQYThTZ2svRURKTXZWMjZrQllUcTVLNTdhRHZ4?=
+ =?utf-8?B?SVd4VVYvWFdVT09SS2pBL1UyS2Mvc0FSY3I3U0NIQ1BJdzZRbVlrdXdyU1d1?=
+ =?utf-8?B?WHFHdEloZ1R4dnVsTTA3UktpMmFsMTNWTGJGK1JxQXp6TVlRcFlML3E1MzVq?=
+ =?utf-8?B?WnlSWkVIMWZ2dnI1NXpBN0NqYXZobUxZSWdyVUxtYzduTkMxQmtneCtJVndh?=
+ =?utf-8?B?OHNpMXRLc0lndWEreWRFOXF1cHVWZHVXMFdBZENIbDVSTWVsK0hsVzlUTCt6?=
+ =?utf-8?B?VDhYSEdJNThPTXNidGdVbTlKekNlaGRIdjQ3UUc4UGJEMnY1b0JFSmhpaVdG?=
+ =?utf-8?B?b2hzenMrRytOU2JPcXhFMHBzM3NHeUR5N2hZSCtEM3MvQkhzRk5jSnpHOEFV?=
+ =?utf-8?B?QTUzZDVxVUcxa2EzRE4wbzhGM3V6NDZtMEFvWjQvRHdZR1ZVbmtQQW1pWmEv?=
+ =?utf-8?B?a3NmQWZRWnF1b3ZVZWRDL3VjK2VNbGRHREFZc015SU41a0F3ZldoMTNlQVdx?=
+ =?utf-8?Q?qXX8qUchVjUTsy6ZdjtPbMRNtHn9zixLaHAgDrGvD2jzh?=
+x-ms-exchange-antispam-messagedata-1: ZEwG1oj1uKDZY5tqwpsrs/nka5GaYm6n+tk=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <2F874B944F9A6D4CB93E60648D3809D3@eurprd07.prod.outlook.com>
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-OriginatorOrg: ericsson.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM7PR07MB6437.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 48a12b57-8948-4754-5dba-08df54493dec
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 10:02:45.8088
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 92e84ceb-fbfd-47ab-be52-080c6b87953f
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Lmaue0wnL1UiCzge4URvH6q4ZPlOn5hRj9kt7q4ShtM4z8oO6AuJ56eVq2KJ1EliGR9sKHM4Cfh0liPOqXwrrQ3pZDH/9qnipol2065JqCA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR07MB11472
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Mon, 07 Dec 2026 09:40:18 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10923
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Mon, 07 Dec 2026 10:02:59 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10924
 
-Hi,
-
-On Mon Dec 7, 2026 at 10:24 AM CET, Daniel Turull via docs wrote:
-> From: Daniel Turull <daniel.turull@ericsson.com>
->
-> Contributors who cannot use git send-email, for example because their
-> corporate SMTP server is unavailable or alters messages, have no document=
-ed
-> alternative. Add a section on sending patches with b4, using the B4 Relay=
- web
-> endpoint, based on Paul Barker's Yocto Project Summit presentation. It co=
-vers
-> the main workflow, the web relay setup and the Yocto Project specifics (t=
-he
-> .b4-config files, and --set-presubject for meta-openembedded).
->
-> AI-Generated: Uses Kiro CLI
-> Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
-> ---
->  documentation/contributor-guide/submit-changes.rst | 116 +++++++++++++++=
-++++++
->  1 file changed, 116 insertions(+)
->
-> diff --git a/documentation/contributor-guide/submit-changes.rst b/documen=
-tation/contributor-guide/submit-changes.rst
-> index 56e425043..0e43a02c3 100644
-> --- a/documentation/contributor-guide/submit-changes.rst
-> +++ b/documentation/contributor-guide/submit-changes.rst
-> @@ -538,6 +538,122 @@ with ``git send-email``, you can use Git configurat=
-ion settings.
-> =20
->        $ git config --local format.subjectprefix "meta-something][PATCH"
-> =20
-> +Sending the Patches via B4 Relay
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +If you cannot use ``git send-email`` because no SMTP server is available=
- to
-> +you, or because your mail server alters outgoing messages (re-wrapping l=
-ines
-> +or adding disclaimer footers), you can use
-> +`b4 <https://b4.docs.kernel.org/>`__ instead. Besides managing cover let=
-ters,
-> +recipients, subject prefixes and series versions, ``b4`` can send patche=
-s over
-> +HTTPS through the `B4 Relay` web endpoint run by kernel.org.
-> +
-> +See the `b4 documentation about sending patches
-> +<https://b4.docs.kernel.org/en/latest/contributor/send.html>`__ for deta=
-ils.
-> +Paul Barker's `Contributing with b4
-> +<https://pretalx.com/media/yocto-project-summit-2026-12/question_uploads=
-/q8157-ABF_BDRQ83L.pdf>`__
-> +presentation at the Yocto Project Summit summarizes the workflow below.
-
-Thanks for the contribution. I'm all for shining more light on b4, as it ma=
-kes
-contributing via email much easier IMO.
-
-However I'm not sure we should have this much documentation, most of it is
-already covered by the documentation of b4.
-
-So, I think the docs from here...
-
-> +Main Workflow
-> +-------------
-> +
-> +#. *Start a Branch:* Create a new ``b4/<name>`` branch from a reference
-> +   branch::
-> +
-> +      $ b4 prep -n <name> -f <ref-branch>
-> +
-> +   If you already work on a branch, enroll it instead::
-> +
-> +      $ b4 prep -e <ref-branch>
-> +
-> +#. *Commit Your Changes:* Make your changes and commit them on this bran=
-ch as
-> +   described in
-> +   ":ref:`contributor-guide/submit-changes:preparing changes for submiss=
-ion`".
-> +   ``b4`` sends every commit between the reference branch and the tip of=
- the
-> +   branch.
-> +
-> +#. *Write the Cover Letter:* ``b4`` stores it in an empty commit at the =
-base
-> +   of your branch::
-> +
-> +      $ b4 prep --edit-cover
-> +
-> +   If you have a single patch, give the cover letter a title, which ``b4=
-``
-> +   ignores when sending.
-> +
-> +#. *Preview the Patches:* Write the patches to a directory instead of
-> +   sending them::
-> +
-> +      $ b4 send -o <directory>
-> +
-> +   To send them to yourself, ignoring the ``To`` and ``Cc`` addresses, u=
-se::
-> +
-> +      $ b4 send --reflect
-> +
-> +#. *Send the Patches:* When you are happy with them, run::
-> +
-> +      $ b4 send
-> +
-> +   This also tags the sent series under ``sent/``, records its ``Message=
--ID``
-> +   and bumps the series version.
-> +
-> +#. *Revise the Patches:* Edit your branch, describe the changes since th=
-e
-> +   previous version in the cover letter with ``b4 prep --edit-cover``, a=
-nd
-> +   review them with ``b4 prep --compare-to v1``. Then run ``b4 send`` ag=
-ain:
-> +   ``b4`` automatically updates the subject to ``[PATCH v2]``,
-> +   ``[PATCH v3]`` and so on.
-> +
-> +#. *Clean Up:* After the maintainers merge the series or you abandon it,
-> +   delete the branch and
-> +   its ``sent/`` tags::
-> +
-> +      $ b4 prep --cleanup b4/<name>
-
-...to here could be replaced by a link to
-https://b4.docs.kernel.org/en/latest/contributor/prep.html.
-
-Then, from here...
-
-> +Setting up the Web Relay
-> +------------------------
-> +
-> +The web relay requires you to address the patches to at least one mailin=
-g
-> +list archived on https://lore.kernel.org. ``b4`` uses the web relay when=
- you
-> +set ``b4.send-endpoint-web`` and no ``sendemail.*`` Git settings::
-> +
-> +   $ git config --global b4.send-endpoint-web https://lkml.kernel.org/_b=
-4_submit
-> +
-> +You also need to register a signing key and your email address once:
-> +
-> +#. Generate a signing key, and add the configuration fragment it prints =
-to
-> +   your ``~/.gitconfig`` file::
-> +
-> +      $ patatt genkey
-> +
-> +#. Request a verification token, which ``b4`` sends to your email addres=
-s, and
-> +   then confirm it::
-> +
-> +      $ b4 send --web-auth-new
-> +      $ b4 send --web-auth-verify <token>
-> +
-> +If you configured ``sendemail.*`` for ``git send-email``, ``b4 send`` us=
-es it
-> +by default. Use ``b4 send --use-web-endpoint`` to force the web relay.
-
-...to here, could be replace by a link to
-https://b4.docs.kernel.org/en/latest/contributor/send.html#authenticating-w=
-ith-the-web-submission-endpoint.
-
-Unless I've missed something above that is YP specific!
-
-However, the following makes sense, thanks. Just see comments.
-
-> +Yocto Project Specifics
-> +-----------------------
-> +
-> +Repositories such as ``bitbake``, ``openembedded-core``, ``meta-yocto`` =
-and
-> +``yocto-docs`` have a ``.b4-config`` file at their top level, which sets=
- the
-> +mailing list for your patches. You do not need to pass the ``--to`` opti=
-on for
-> +these repositories.
-> +
-> +For :oe_git:`meta-openembedded </meta-openembedded/>`, set the layer nam=
-e as
-> +the subject prefix, to get subjects such as
-> +``[meta-oe][PATCH]``::
-> +
-> +   $ b4 prep --set-presubject "[meta-oe]"
-> +
-> +.. note::
-> +
-> +   The ``--set-presubject`` option requires ``b4`` 0.15 or later.
-
-Here, you can recommend the alternative approach which is to use --set-pref=
-ixes,
-which predates --set-presubject.
-
-Note that setting presubject/prefixes may very well be already set by the
-.b4-config file. You can say that, so that users can avoid it if not needed=
-.
-
-> +
-> +Before sending to the mailing list for the first time, run ``b4 send --r=
-eflect``
-> +to check the result in your mailbox.
-
-Thanks,
-Antonin
+T24gTW9uLCAyMDI2LTEyLTA3IGF0IDEwOjQwICswMTAwLCBBbnRvbmluIEdvZGFyZCB3cm90ZToN
+Cj4gSGksDQo+DQo+IE9uIE1vbiBEZWMgNywgMjAyNiBhdCAxMDoyNCBBTSBDRVQsIERhbmllbCBU
+dXJ1bGwgdmlhIGRvY3Mgd3JvdGU6DQo+ID4gRnJvbTogRGFuaWVsIFR1cnVsbCA8ZGFuaWVsLnR1
+cnVsbEBlcmljc3Nvbi5jb20+DQo+ID4NCj4gPiBDb250cmlidXRvcnMgd2hvIGNhbm5vdCB1c2Ug
+Z2l0IHNlbmQtZW1haWwsIGZvciBleGFtcGxlIGJlY2F1c2UgdGhlaXINCj4gPiBjb3Jwb3JhdGUg
+U01UUCBzZXJ2ZXIgaXMgdW5hdmFpbGFibGUgb3IgYWx0ZXJzIG1lc3NhZ2VzLCBoYXZlIG5vIGRv
+Y3VtZW50ZWQNCj4gPiBhbHRlcm5hdGl2ZS4gQWRkIGEgc2VjdGlvbiBvbiBzZW5kaW5nIHBhdGNo
+ZXMgd2l0aCBiNCwgdXNpbmcgdGhlIEI0IFJlbGF5IHdlYg0KPiA+IGVuZHBvaW50LCBiYXNlZCBv
+biBQYXVsIEJhcmtlcidzIFlvY3RvIFByb2plY3QgU3VtbWl0IHByZXNlbnRhdGlvbi4gSXQgY292
+ZXJzDQo+ID4gdGhlIG1haW4gd29ya2Zsb3csIHRoZSB3ZWIgcmVsYXkgc2V0dXAgYW5kIHRoZSBZ
+b2N0byBQcm9qZWN0IHNwZWNpZmljcyAodGhlDQo+ID4gLmI0LWNvbmZpZyBmaWxlcywgYW5kIC0t
+c2V0LXByZXN1YmplY3QgZm9yIG1ldGEtb3BlbmVtYmVkZGVkKS4NCj4gPg0KPiA+IEFJLUdlbmVy
+YXRlZDogVXNlcyBLaXJvIENMSQ0KPiA+IFNpZ25lZC1vZmYtYnk6IERhbmllbCBUdXJ1bGwgPGRh
+bmllbC50dXJ1bGxAZXJpY3Nzb24uY29tPg0KPiA+IC0tLQ0KPiA+ICBkb2N1bWVudGF0aW9uL2Nv
+bnRyaWJ1dG9yLWd1aWRlL3N1Ym1pdC1jaGFuZ2VzLnJzdCB8IDExNiArKysrKysrKysrKysrKysr
+KysrKysNCj4gPiAgMSBmaWxlIGNoYW5nZWQsIDExNiBpbnNlcnRpb25zKCspDQo+ID4NCj4gPiBk
+aWZmIC0tZ2l0IGEvZG9jdW1lbnRhdGlvbi9jb250cmlidXRvci1ndWlkZS9zdWJtaXQtY2hhbmdl
+cy5yc3QgYi9kb2N1bWVudGF0aW9uL2NvbnRyaWJ1dG9yLWd1aWRlL3N1Ym1pdC1jaGFuZ2VzLnJz
+dA0KPiA+IGluZGV4IDU2ZTQyNTA0My4uMGU0M2EwMmMzIDEwMDY0NA0KPiA+IC0tLSBhL2RvY3Vt
+ZW50YXRpb24vY29udHJpYnV0b3ItZ3VpZGUvc3VibWl0LWNoYW5nZXMucnN0DQo+ID4gKysrIGIv
+ZG9jdW1lbnRhdGlvbi9jb250cmlidXRvci1ndWlkZS9zdWJtaXQtY2hhbmdlcy5yc3QNCj4gPiBA
+QCAtNTM4LDYgKzUzOCwxMjIgQEAgd2l0aCBgYGdpdCBzZW5kLWVtYWlsYGAsIHlvdSBjYW4gdXNl
+IEdpdCBjb25maWd1cmF0aW9uIHNldHRpbmdzLg0KPiA+DQo+ID4gICAgICAgICQgZ2l0IGNvbmZp
+ZyAtLWxvY2FsIGZvcm1hdC5zdWJqZWN0cHJlZml4ICJtZXRhLXNvbWV0aGluZ11bUEFUQ0giDQo+
+ID4NCj4gPiArU2VuZGluZyB0aGUgUGF0Y2hlcyB2aWEgQjQgUmVsYXkNCj4gPiArPT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT0NCj4gPiArDQo+ID4gK0lmIHlvdSBjYW5ub3QgdXNlIGBg
+Z2l0IHNlbmQtZW1haWxgYCBiZWNhdXNlIG5vIFNNVFAgc2VydmVyIGlzIGF2YWlsYWJsZSB0bw0K
+PiA+ICt5b3UsIG9yIGJlY2F1c2UgeW91ciBtYWlsIHNlcnZlciBhbHRlcnMgb3V0Z29pbmcgbWVz
+c2FnZXMgKHJlLXdyYXBwaW5nIGxpbmVzDQo+ID4gK29yIGFkZGluZyBkaXNjbGFpbWVyIGZvb3Rl
+cnMpLCB5b3UgY2FuIHVzZQ0KPiA+ICtgYjQgPGh0dHBzOi8vYjQuZG9jcy5rZXJuZWwub3JnLz5g
+X18gaW5zdGVhZC4gQmVzaWRlcyBtYW5hZ2luZyBjb3ZlciBsZXR0ZXJzLA0KPiA+ICtyZWNpcGll
+bnRzLCBzdWJqZWN0IHByZWZpeGVzIGFuZCBzZXJpZXMgdmVyc2lvbnMsIGBgYjRgYCBjYW4gc2Vu
+ZCBwYXRjaGVzIG92ZXINCj4gPiArSFRUUFMgdGhyb3VnaCB0aGUgYEI0IFJlbGF5YCB3ZWIgZW5k
+cG9pbnQgcnVuIGJ5IGtlcm5lbC5vcmcuDQo+ID4gKw0KPiA+ICtTZWUgdGhlIGBiNCBkb2N1bWVu
+dGF0aW9uIGFib3V0IHNlbmRpbmcgcGF0Y2hlcw0KPiA+ICs8aHR0cHM6Ly9iNC5kb2NzLmtlcm5l
+bC5vcmcvZW4vbGF0ZXN0L2NvbnRyaWJ1dG9yL3NlbmQuaHRtbD5gX18gZm9yIGRldGFpbHMuDQo+
+ID4gK1BhdWwgQmFya2VyJ3MgYENvbnRyaWJ1dGluZyB3aXRoIGI0DQo+ID4gKzxodHRwczovL3By
+ZXRhbHguY29tL21lZGlhL3lvY3RvLXByb2plY3Qtc3VtbWl0LTIwMjYtMTIvcXVlc3Rpb25fdXBs
+b2Fkcy9xODE1Ny1BQkZfQkRSUTgzTC5wZGY+YF9fDQo+ID4gK3ByZXNlbnRhdGlvbiBhdCB0aGUg
+WW9jdG8gUHJvamVjdCBTdW1taXQgc3VtbWFyaXplcyB0aGUgd29ya2Zsb3cgYmVsb3cuDQo+DQo+
+IFRoYW5rcyBmb3IgdGhlIGNvbnRyaWJ1dGlvbi4gSSdtIGFsbCBmb3Igc2hpbmluZyBtb3JlIGxp
+Z2h0IG9uIGI0LCBhcyBpdCBtYWtlcw0KPiBjb250cmlidXRpbmcgdmlhIGVtYWlsIG11Y2ggZWFz
+aWVyIElNTy4NCj4NCj4gSG93ZXZlciBJJ20gbm90IHN1cmUgd2Ugc2hvdWxkIGhhdmUgdGhpcyBt
+dWNoIGRvY3VtZW50YXRpb24sIG1vc3Qgb2YgaXQgaXMNCj4gYWxyZWFkeSBjb3ZlcmVkIGJ5IHRo
+ZSBkb2N1bWVudGF0aW9uIG9mIGI0Lg0KPg0KPiBTbywgSSB0aGluayB0aGUgZG9jcyBmcm9tIGhl
+cmUuLi4NCj4NClllcy4gSSB3YW50ZWQgdG8gaGF2ZSBhbGwgZG9jdW1lbnRhdGlvbiBpbiBvbmUg
+cGxhY2UgYnV0IEkgZG9uJ3QgaGF2ZSBhIHByb2JsZW0NCm1ha2UgaXQgYW5kIGZvbGxvdyB5b3Vy
+IHJlY29tbWVuZGF0aW9uLg0KDQo+ID4gK01haW4gV29ya2Zsb3cNCj4gPiArLS0tLS0tLS0tLS0t
+LQ0KPiA+ICsNCj4gPiArIy4gKlN0YXJ0IGEgQnJhbmNoOiogQ3JlYXRlIGEgbmV3IGBgYjQvPG5h
+bWU+YGAgYnJhbmNoIGZyb20gYSByZWZlcmVuY2UNCj4gPiArICAgYnJhbmNoOjoNCj4gPiArDQo+
+ID4gKyAgICAgICQgYjQgcHJlcCAtbiA8bmFtZT4gLWYgPHJlZi1icmFuY2g+DQo+ID4gKw0KPiA+
+ICsgICBJZiB5b3UgYWxyZWFkeSB3b3JrIG9uIGEgYnJhbmNoLCBlbnJvbGwgaXQgaW5zdGVhZDo6
+DQo+ID4gKw0KPiA+ICsgICAgICAkIGI0IHByZXAgLWUgPHJlZi1icmFuY2g+DQo+ID4gKw0KPiA+
+ICsjLiAqQ29tbWl0IFlvdXIgQ2hhbmdlczoqIE1ha2UgeW91ciBjaGFuZ2VzIGFuZCBjb21taXQg
+dGhlbSBvbiB0aGlzIGJyYW5jaCBhcw0KPiA+ICsgICBkZXNjcmliZWQgaW4NCj4gPiArICAgIjpy
+ZWY6YGNvbnRyaWJ1dG9yLWd1aWRlL3N1Ym1pdC1jaGFuZ2VzOnByZXBhcmluZyBjaGFuZ2VzIGZv
+ciBzdWJtaXNzaW9uYCIuDQo+ID4gKyAgIGBgYjRgYCBzZW5kcyBldmVyeSBjb21taXQgYmV0d2Vl
+biB0aGUgcmVmZXJlbmNlIGJyYW5jaCBhbmQgdGhlIHRpcCBvZiB0aGUNCj4gPiArICAgYnJhbmNo
+Lg0KPiA+ICsNCj4gPiArIy4gKldyaXRlIHRoZSBDb3ZlciBMZXR0ZXI6KiBgYGI0YGAgc3RvcmVz
+IGl0IGluIGFuIGVtcHR5IGNvbW1pdCBhdCB0aGUgYmFzZQ0KPiA+ICsgICBvZiB5b3VyIGJyYW5j
+aDo6DQo+ID4gKw0KPiA+ICsgICAgICAkIGI0IHByZXAgLS1lZGl0LWNvdmVyDQo+ID4gKw0KPiA+
+ICsgICBJZiB5b3UgaGF2ZSBhIHNpbmdsZSBwYXRjaCwgZ2l2ZSB0aGUgY292ZXIgbGV0dGVyIGEg
+dGl0bGUsIHdoaWNoIGBgYjRgYA0KPiA+ICsgICBpZ25vcmVzIHdoZW4gc2VuZGluZy4NCj4gPiAr
+DQo+ID4gKyMuICpQcmV2aWV3IHRoZSBQYXRjaGVzOiogV3JpdGUgdGhlIHBhdGNoZXMgdG8gYSBk
+aXJlY3RvcnkgaW5zdGVhZCBvZg0KPiA+ICsgICBzZW5kaW5nIHRoZW06Og0KPiA+ICsNCj4gPiAr
+ICAgICAgJCBiNCBzZW5kIC1vIDxkaXJlY3Rvcnk+DQo+ID4gKw0KPiA+ICsgICBUbyBzZW5kIHRo
+ZW0gdG8geW91cnNlbGYsIGlnbm9yaW5nIHRoZSBgYFRvYGAgYW5kIGBgQ2NgYCBhZGRyZXNzZXMs
+IHVzZTo6DQo+ID4gKw0KPiA+ICsgICAgICAkIGI0IHNlbmQgLS1yZWZsZWN0DQo+ID4gKw0KPiA+
+ICsjLiAqU2VuZCB0aGUgUGF0Y2hlczoqIFdoZW4geW91IGFyZSBoYXBweSB3aXRoIHRoZW0sIHJ1
+bjo6DQo+ID4gKw0KPiA+ICsgICAgICAkIGI0IHNlbmQNCj4gPiArDQo+ID4gKyAgIFRoaXMgYWxz
+byB0YWdzIHRoZSBzZW50IHNlcmllcyB1bmRlciBgYHNlbnQvYGAsIHJlY29yZHMgaXRzIGBgTWVz
+c2FnZS1JRGBgDQo+ID4gKyAgIGFuZCBidW1wcyB0aGUgc2VyaWVzIHZlcnNpb24uDQo+ID4gKw0K
+PiA+ICsjLiAqUmV2aXNlIHRoZSBQYXRjaGVzOiogRWRpdCB5b3VyIGJyYW5jaCwgZGVzY3JpYmUg
+dGhlIGNoYW5nZXMgc2luY2UgdGhlDQo+ID4gKyAgIHByZXZpb3VzIHZlcnNpb24gaW4gdGhlIGNv
+dmVyIGxldHRlciB3aXRoIGBgYjQgcHJlcCAtLWVkaXQtY292ZXJgYCwgYW5kDQo+ID4gKyAgIHJl
+dmlldyB0aGVtIHdpdGggYGBiNCBwcmVwIC0tY29tcGFyZS10byB2MWBgLiBUaGVuIHJ1biBgYGI0
+IHNlbmRgYCBhZ2FpbjoNCj4gPiArICAgYGBiNGBgIGF1dG9tYXRpY2FsbHkgdXBkYXRlcyB0aGUg
+c3ViamVjdCB0byBgYFtQQVRDSCB2Ml1gYCwNCj4gPiArICAgYGBbUEFUQ0ggdjNdYGAgYW5kIHNv
+IG9uLg0KPiA+ICsNCj4gPiArIy4gKkNsZWFuIFVwOiogQWZ0ZXIgdGhlIG1haW50YWluZXJzIG1l
+cmdlIHRoZSBzZXJpZXMgb3IgeW91IGFiYW5kb24gaXQsDQo+ID4gKyAgIGRlbGV0ZSB0aGUgYnJh
+bmNoIGFuZA0KPiA+ICsgICBpdHMgYGBzZW50L2BgIHRhZ3M6Og0KPiA+ICsNCj4gPiArICAgICAg
+JCBiNCBwcmVwIC0tY2xlYW51cCBiNC88bmFtZT4NCj4NCj4gLi4udG8gaGVyZSBjb3VsZCBiZSBy
+ZXBsYWNlZCBieSBhIGxpbmsgdG8NCj4gaHR0cHM6Ly9iNC5kb2NzLmtlcm5lbC5vcmcvZW4vbGF0
+ZXN0L2NvbnRyaWJ1dG9yL3ByZXAuaHRtbC4NCj4NCj4gVGhlbiwgZnJvbSBoZXJlLi4uDQo+DQo+
+ID4gK1NldHRpbmcgdXAgdGhlIFdlYiBSZWxheQ0KPiA+ICstLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0NCj4gPiArDQo+ID4gK1RoZSB3ZWIgcmVsYXkgcmVxdWlyZXMgeW91IHRvIGFkZHJlc3MgdGhl
+IHBhdGNoZXMgdG8gYXQgbGVhc3Qgb25lIG1haWxpbmcNCj4gPiArbGlzdCBhcmNoaXZlZCBvbiBo
+dHRwczovL2xvcmUua2VybmVsLm9yZy8uIGBgYjRgYCB1c2VzIHRoZSB3ZWIgcmVsYXkgd2hlbiB5
+b3UNCj4gPiArc2V0IGBgYjQuc2VuZC1lbmRwb2ludC13ZWJgYCBhbmQgbm8gYGBzZW5kZW1haWwu
+KmBgIEdpdCBzZXR0aW5nczo6DQo+ID4gKw0KPiA+ICsgICAkIGdpdCBjb25maWcgLS1nbG9iYWwg
+YjQuc2VuZC1lbmRwb2ludC13ZWIgaHR0cHM6Ly9sa21sLmtlcm5lbC5vcmcvX2I0X3N1Ym1pdA0K
+PiA+ICsNCj4gPiArWW91IGFsc28gbmVlZCB0byByZWdpc3RlciBhIHNpZ25pbmcga2V5IGFuZCB5
+b3VyIGVtYWlsIGFkZHJlc3Mgb25jZToNCj4gPiArDQo+ID4gKyMuIEdlbmVyYXRlIGEgc2lnbmlu
+ZyBrZXksIGFuZCBhZGQgdGhlIGNvbmZpZ3VyYXRpb24gZnJhZ21lbnQgaXQgcHJpbnRzIHRvDQo+
+ID4gKyAgIHlvdXIgYGB+Ly5naXRjb25maWdgYCBmaWxlOjoNCj4gPiArDQo+ID4gKyAgICAgICQg
+cGF0YXR0IGdlbmtleQ0KPiA+ICsNCj4gPiArIy4gUmVxdWVzdCBhIHZlcmlmaWNhdGlvbiB0b2tl
+biwgd2hpY2ggYGBiNGBgIHNlbmRzIHRvIHlvdXIgZW1haWwgYWRkcmVzcywgYW5kDQo+ID4gKyAg
+IHRoZW4gY29uZmlybSBpdDo6DQo+ID4gKw0KPiA+ICsgICAgICAkIGI0IHNlbmQgLS13ZWItYXV0
+aC1uZXcNCj4gPiArICAgICAgJCBiNCBzZW5kIC0td2ViLWF1dGgtdmVyaWZ5IDx0b2tlbj4NCj4g
+PiArDQo+ID4gK0lmIHlvdSBjb25maWd1cmVkIGBgc2VuZGVtYWlsLipgYCBmb3IgYGBnaXQgc2Vu
+ZC1lbWFpbGBgLCBgYGI0IHNlbmRgYCB1c2VzIGl0DQo+ID4gK2J5IGRlZmF1bHQuIFVzZSBgYGI0
+IHNlbmQgLS11c2Utd2ViLWVuZHBvaW50YGAgdG8gZm9yY2UgdGhlIHdlYiByZWxheS4NCj4NCj4g
+Li4udG8gaGVyZSwgY291bGQgYmUgcmVwbGFjZSBieSBhIGxpbmsgdG8NCj4gaHR0cHM6Ly9iNC5k
+b2NzLmtlcm5lbC5vcmcvZW4vbGF0ZXN0L2NvbnRyaWJ1dG9yL3NlbmQuaHRtbCNhdXRoZW50aWNh
+dGluZy13aXRoLXRoZS13ZWItc3VibWlzc2lvbi1lbmRwb2ludC4NCj4NCj4gVW5sZXNzIEkndmUg
+bWlzc2VkIHNvbWV0aGluZyBhYm92ZSB0aGF0IGlzIFlQIHNwZWNpZmljIQ0KPg0KPiBIb3dldmVy
+LCB0aGUgZm9sbG93aW5nIG1ha2VzIHNlbnNlLCB0aGFua3MuIEp1c3Qgc2VlIGNvbW1lbnRzLg0K
+Pg0KPiA+ICtZb2N0byBQcm9qZWN0IFNwZWNpZmljcw0KPiA+ICstLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLQ0KPiA+ICsNCj4gPiArUmVwb3NpdG9yaWVzIHN1Y2ggYXMgYGBiaXRiYWtlYGAsIGBgb3Bl
+bmVtYmVkZGVkLWNvcmVgYCwgYGBtZXRhLXlvY3RvYGAgYW5kDQo+ID4gK2BgeW9jdG8tZG9jc2Bg
+IGhhdmUgYSBgYC5iNC1jb25maWdgYCBmaWxlIGF0IHRoZWlyIHRvcCBsZXZlbCwgd2hpY2ggc2V0
+cyB0aGUNCj4gPiArbWFpbGluZyBsaXN0IGZvciB5b3VyIHBhdGNoZXMuIFlvdSBkbyBub3QgbmVl
+ZCB0byBwYXNzIHRoZSBgYC0tdG9gYCBvcHRpb24gZm9yDQo+ID4gK3RoZXNlIHJlcG9zaXRvcmll
+cy4NCj4gPiArDQo+ID4gK0ZvciA6b2VfZ2l0OmBtZXRhLW9wZW5lbWJlZGRlZCA8L21ldGEtb3Bl
+bmVtYmVkZGVkLz5gLCBzZXQgdGhlIGxheWVyIG5hbWUgYXMNCj4gPiArdGhlIHN1YmplY3QgcHJl
+Zml4LCB0byBnZXQgc3ViamVjdHMgc3VjaCBhcw0KPiA+ICtgYFttZXRhLW9lXVtQQVRDSF1gYDo6
+DQo+ID4gKw0KPiA+ICsgICAkIGI0IHByZXAgLS1zZXQtcHJlc3ViamVjdCAiW21ldGEtb2VdIg0K
+PiA+ICsNCj4gPiArLi4gbm90ZTo6DQo+ID4gKw0KPiA+ICsgICBUaGUgYGAtLXNldC1wcmVzdWJq
+ZWN0YGAgb3B0aW9uIHJlcXVpcmVzIGBgYjRgYCAwLjE1IG9yIGxhdGVyLg0KPg0KPiBIZXJlLCB5
+b3UgY2FuIHJlY29tbWVuZCB0aGUgYWx0ZXJuYXRpdmUgYXBwcm9hY2ggd2hpY2ggaXMgdG8gdXNl
+IC0tc2V0LXByZWZpeGVzLA0KPiB3aGljaCBwcmVkYXRlcyAtLXNldC1wcmVzdWJqZWN0Lg0KPg0K
+PiBOb3RlIHRoYXQgc2V0dGluZyBwcmVzdWJqZWN0L3ByZWZpeGVzIG1heSB2ZXJ5IHdlbGwgYmUg
+YWxyZWFkeSBzZXQgYnkgdGhlDQo+IC5iNC1jb25maWcgZmlsZS4gWW91IGNhbiBzYXkgdGhhdCwg
+c28gdGhhdCB1c2VycyBjYW4gYXZvaWQgaXQgaWYgbm90IG5lZWRlZC4NCj4NCg0KU29tZWhvdyB0
+aGUgcHJlZml4IGZyb20gLmdpdC9jb25maWcgZGlkIG5vdCB3b3JrIG5pY2VseSB3aXRoIHRoZSBh
+dWggYW5kIEkgd2FzDQpnZXR0aW5nIHJlamVjdGVkIGJ5IHRoZSByZWxheQ0KDQpGb3IgZXhhbXBs
+ZToNCi5naXQvY29uZmlnOg0KW2Zvcm1hdF0NCiAgICAgICAgc3ViamVjdHByZWZpeCA9ICJhdWhd
+W1BBVENIIg0KDQpnaXQgZm9ybWF0LXBhdGNoIGdpdmVzIGEgc3ViamVjdCBsaWtlOg0KU3ViamVj
+dDogW2F1aF1bUEFUQ0hdIGFiYw0KDQpiNCBjaGFuZ2VzIGl0IHRvOg0KW2F1aCBQQVRDSF0gYWJj
+DQoNCkNhdXNpbmcgdGhlIGVycm9yIGluIHRoZSBlbmRwb2ludA0KDQpSZWZsZWN0aW5nIHZpYSB3
+ZWIgZW5kcG9pbnQgaHR0cHM6Ly9sa21sLmtlcm5lbC5vcmcvX2I0X3N1Ym1pdA0KRXJyb3IgZnJv
+bSBlbmRwb2ludDogVGhpcyBzZXJ2aWNlIG9ubHkgYWNjZXB0cyBwYXRjaGVzDQotLS0NCkNSSVRJ
+Q0FMOiBXYXMgbm90IGFibGUgdG8gc2VuZCBtZXNzYWdlcy4NCg0KVGhlbiB3aXRoIHByZWZpeGVz
+Og0KYjQgcHJlcCAtLXNldC1wcmVmaXhlcyAiW2F1aF0iDQoNCmI0IGNyZWF0ZXMgYSBzdWJqZWN0
+DQogW1BBVENIIFthdWhdXQ0KDQp3aGljaCBjaGFuZ2VzIGhvdyBmb3JtYXQtcGF0Y2ggc2VuZHMg
+dGhlIGVtYWlscyBhbmQgaXQgaGFzIGJlZW4gZG9jdW1lbnRlZC4NCg0KVGhlIG9ubHkgd2F5IHRo
+YXQgSSBmb3VuZCBpdCB0byB3b3JrIHdhcyB3aXRoIHByZXN1YmplY3QuDQoNCg0KPiA+ICsNCj4g
+PiArQmVmb3JlIHNlbmRpbmcgdG8gdGhlIG1haWxpbmcgbGlzdCBmb3IgdGhlIGZpcnN0IHRpbWUs
+IHJ1biBgYGI0IHNlbmQgLS1yZWZsZWN0YGANCj4gPiArdG8gY2hlY2sgdGhlIHJlc3VsdCBpbiB5
+b3VyIG1haWxib3guDQo+DQo+IFRoYW5rcywNCj4gQW50b25pbg0KDQpJJ2xsIHNlbmQgYSB2Miwg
+d2l0aCB0aGUgc2hvcnRlbiB2ZXJzaW9uLiBBbmQgZG91YmxlIGNoZWNrIGhvdyBjYW4gaXQgd29y
+ayB3aXRoDQpvbGRlciB2ZXJzaW9ucw0KDQpDaGVlcnMNCg0KRGFuaWVsDQoNCg==
