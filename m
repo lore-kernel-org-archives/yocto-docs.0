@@ -1,292 +1,177 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13643.1796639898154234785
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13519.1796640007309878597
  for <docs@lists.yoctoproject.org>;
- Mon, 07 Dec 2026 02:38:18 -0800
+ Mon, 07 Dec 2026 02:40:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=poqmpP5T;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3C6C7C000AC
-	for <docs@lists.yoctoproject.org>; Mon,  7 Dec 2026 10:38:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1F1EC602E2;
-	Mon,  7 Dec 2026 10:38:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA6AD11EA0A6D;
-	Mon, 07 Dec 2026 11:38:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796639894; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=JWAz5q8jYMHNLYrgkIiw3j8+jd3Nyn7kDvtp/WJZVys=;
-	b=poqmpP5TmlmLmw7BLTkSJQSqtGNYrvOTdIQ8yUaseAuPfL4sCua5Oz5nWdPRccesNyE3JY
-	NCCB+3I0zOU5ohJqZkGpjsPIAR8SNr0DWI/v/ZHkjvZoFtQypxJxdP2k1fdUw8lgShdArr
-	CpqBp7HEvHB0hHWVSnKAyIaWJFPXmXPZKPkzsxFNFAoHPMtmUqEQroM8mXvH5ySotcBMV8
-	Fo+wkpQdZ5Xy0rU9kPdAe0HkIgmto28QZo7Khlo3HcEqPAbJR5fFh/vzqIGXPPqLh1ZlOd
-	LZClM5WGVRdp8sQ2f57eBSLzVyiMLwXgykhYU4GTMwoMr7ojKsVguhaa536Dbw==
-From: Antonin Godard <antonin.godard@bootlin.com>
-To: docs@lists.yoctoproject.org
-Cc: Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Thomas Petazzonni <thomas.petazzoni@bootlin.com>,
-	Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH v2] ref-manual/layers.rst: add document
-Date: Mon,  7 Dec 2026 11:32:54 +0100
-Message-ID: <20261207103427.85557-1-antonin.godard@bootlin.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261202-layer-conf-changes-v1-1-da34d4c770c6@bootlin.com>
-References: <20261202-layer-conf-changes-v1-1-da34d4c770c6@bootlin.com>
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=KpvqHSG2;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 56B4F61F54;
+	Mon,  7 Dec 2026 10:40:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796640006;
+	b=EY7Xg0EHTLnUMUfPRyHJzF64csb4R0DuHLrC8BaLmPcCjVCWodEvMtcpTohetL8WJ1Dq
+	 DDpjg7cvT8eXnK+UK+oyhJ4y/PNoMEzQAEABiu6jTTmHq9vZmSU+7WTm521vUlZsqxhmz
+	 bManiZO/2q6ADSiQf3QTcBKn7aU68XpI97qOvCPlst1gPZPh0O3RGQ8HTkPewOdPdrWSL
+	 juhBQhyxI7HEqzpdZtzRvmgqJo71CR/vEtyG6i5/iKpWAchlUig+o9oHlRduxg8jETAM2
+	 QPVO/rV26FqThkJbCdOCDJTV9H56T4Y7Oo9PgzZtik8LWem1oGMWs9jQhwYG6xwveoA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796640006;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WQP/CJmh/aEb3d+hV0YJBdKk0AyA11zEFXlNnlAg4nE=;
+	b=f2Y4v0+wdFAFmJliBubpMDl8jSENaduo9W/SISurEhldlzOp/ZM+a7rtUl0CpFH6bLKP
+	 q2gsbP+ushbc17aBUvLkuegYV13DVjHayYyepk5WiKpvdQOmDsfALkpREmcdGy9pcQvdu
+	 JK34+rmpw6wWWeuX3oO3H0lBoO34DcJWWL3dzcZu7W3u+KoIL/RZiapoSVHljwACdfNOE
+	 XefJLQj0PaLv0l0I060B3Hn1wQd0jskY9go0FQ34wPZ3dytwO1I80y3J/K7mmtvndjdCY
+	 ze+G8+Et3aPu2Y4FxOEhmIQAI6lH5B5B87YzrL51+Lv/syTj4JySY/vw75d4TZdc0lA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 77D561F00A07;
+	Mon,  7 Dec 2026 10:40:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796640006;
+	bh=WQP/CJmh/aEb3d+hV0YJBdKk0AyA11zEFXlNnlAg4nE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KpvqHSG2q51I+XgVYeogRJZkyxTqVVsqZPNPA09qP8uQDdOGVpvZD/Yqadsg5pnsL
+	 cKGUb+zXNHex080xXFGQb5dAoW05ZCFFv9O/qCiXullCwMdmhOy080913g15UoOQNo
+	 e9DP9d5XvbGqo+A71T3j51oJ3rYoaw0q4/uR1Ex2x2wPcQp7FmE3o9W3X9R2hU8Z2G
+	 Q4sfn+ozd+X6BVM6+KfQyjtkiwr/vm8Engm3sn7FtBCqqDaERL/vfsp/FDUqdbQXVe
+	 G8t8y3bvVouHz31noJX7Jn0MCDDvFkQj4tbbfo0wYxY4BwFe6FOMcz9QQ9Jz6BAjxR
+	 gGVitu3YYOXZw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06B9D50C55;
+	Mon,  7 Dec 2026 10:40:05 +0000 (UTC)
+From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
+Date: Mon, 07 Dec 2026 11:39:56 +0100
+Subject: [PATCH v2] contributor-guide/submit-changes.rst: document sending
+ patches via B4 Relay
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Last-TLS-Session-Version: TLSv1.3
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-send-v2-1-07d6324d6616@ericsson.com>
+X-B4-Tracking: v=1; b=H4sIAPuMFmsC/2WOTQ7CIBBGr9LMWgxMsK2uvIfposBoMREMU4mm4
+ e7SunT5kvf9LMCUPDGcmgUSZc8+hgq4a8BOY7iR8K4yoMRWoeyE0YIpOGFbM2opNR56CdV+Jrr
+ 699Z0GX7ML3MnO6/x1Zg8zzF9tqmsVu+/NSuhhDad6m3rUOHxXO9Z5hj2Nj5gKKV8AXe3eB2zA
+ AAA
+X-Change-ID: 20261207-b4-send-c6ba40042580
+To: docs@lists.yoctoproject.org
+Cc: paul@pbarker.dev, Daniel Turull <daniel.turull@ericsson.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796640004; l=4128;
+ i=daniel.turull@ericsson.com; s=20261207; h=from:subject:message-id;
+ bh=q2bqFhQHlbG72RjmqIayogr5rDhUZ58zRBlwGXWFtwY=;
+ b=zVQDKgD+bnUjjBeNV6xcWkJL5UxpFcrk5VARmpZ2Pz2HaP6DXb3rXgrFCrOcBkiAIBkx04Rrk
+ VHlUIn6W7f6A9WeScH3BiYrsx85sIUmS/V9NLnig3n/RB0lJGMB1qhE
+X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
+ pk=l8i3k/nkhhRRjA9MQqkvGuAzDX0l+jUmpNHcDq0yc1Q=
+X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261207
+ with auth_id=1774
+X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
+Reply-To: daniel.turull@ericsson.com
+Content-Transfer-Encoding: 7bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Mon, 07 Dec 2026 10:38:24 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10927
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Mon, 07 Dec 2026 10:40:14 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10928
 
-This document aims to hold basic, but concept information about what a
-layer is and how it is supposed to be organized.
+From: Daniel Turull <daniel.turull@ericsson.com>
 
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Contributors who cannot use git send-email, for example because their
+corporate SMTP server is unavailable or alters messages, have no documented
+alternative. Add a section pointing to the b4 documentation and to Paul
+Barker's Yocto Project Summit presentation, and describing the Yocto Project
+specifics: the .b4-config files, and --set-presubject (or --set-prefixes for
+older b4 versions) for meta-openembedded.
+
+AI-Generated: Uses Kiro CLI
+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
 Changes in v2:
-- note that variables allowed to be set from layer.conf should most likel=
-y be
-  appended
-- note that layervars.conf does not affect bbappend files
-- add more links to docs on layers at the end of the document
+- Link to v1: https://patch.msgid.link/20261207-b4-send-v1-1-4b718c6d2129@ericsson.com
 ---
- documentation/ref-manual/index.rst  |   1 +
- documentation/ref-manual/layers.rst | 168 ++++++++++++++++++++++++++++
- 2 files changed, 169 insertions(+)
- create mode 100644 documentation/ref-manual/layers.rst
+Changes in v2:
+- Replace the main workflow and the web relay setup with links to the b4
+  documentation, as suggested by Antonin.
+- Mention that the .b4-config files may already set the subject prefixes.
+- Document --set-prefixes as the alternative to --set-presubject for b4
+  older than 0.15.
+- Note that format.subjectprefix does not work with b4 and link to the b4
+  configuration documentation for send-presubject.
+---
+ documentation/contributor-guide/submit-changes.rst | 47 ++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
-diff --git a/documentation/ref-manual/index.rst b/documentation/ref-manua=
-l/index.rst
-index 6f02b0fc9..c0dbbe457 100644
---- a/documentation/ref-manual/index.rst
-+++ b/documentation/ref-manual/index.rst
-@@ -15,6 +15,7 @@ Yocto Project Reference Manual
-    terms
-    release-process
-    structure
-+   layers
-    classes
-    tasks
-    library-functions
-diff --git a/documentation/ref-manual/layers.rst b/documentation/ref-manu=
-al/layers.rst
-new file mode 100644
-index 000000000..58cb7b872
---- /dev/null
-+++ b/documentation/ref-manual/layers.rst
-@@ -0,0 +1,168 @@
-+.. SPDX-License-Identifier: CC-BY-SA-2.0-UK
+diff --git a/documentation/contributor-guide/submit-changes.rst b/documentation/contributor-guide/submit-changes.rst
+index 56e425043..e392dad22 100644
+--- a/documentation/contributor-guide/submit-changes.rst
++++ b/documentation/contributor-guide/submit-changes.rst
+@@ -538,6 +538,53 @@ with ``git send-email``, you can use Git configuration settings.
+ 
+       $ git config --local format.subjectprefix "meta-something][PATCH"
+ 
++Sending the Patches via B4 Relay
++================================
 +
-+******
-+Layers
-+******
++If you cannot use ``git send-email`` because no SMTP server is available to
++you, or because your mail server alters outgoing messages (re-wrapping lines
++or adding disclaimer footers), you can use
++`b4 <https://b4.docs.kernel.org/>`__ instead. Besides managing cover letters,
++recipients, subject prefixes and series versions, ``b4`` can send patches over
++HTTPS through the `B4 Relay` web endpoint run by kernel.org.
 +
-+This section of the Yocto Project Reference Manual contains reference
-+documentation about :term:`Layers <layer>`, a core component of the
-+:term:`OpenEmbedded Build System`.
++See the b4 documentation to
++`prepare your patch series
++<https://b4.docs.kernel.org/en/latest/contributor/prep.html>`__ and to
++`authenticate with the web submission endpoint
++<https://b4.docs.kernel.org/en/latest/contributor/send.html#authenticating-with-the-web-submission-endpoint>`__.
++Paul Barker's `Contributing with b4
++<https://pretalx.com/media/yocto-project-summit-2026-12/question_uploads/q8157-ABF_BDRQ83L.pdf>`__
++presentation at the Yocto Project Summit summarizes the workflow.
 +
-+Layer Configuration Files
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D
-+
-+A :term:`layer` is a collection of :term:`metadata`, which can be
-+:term:`configuration files <Configuration File>`, :doc:`classes
-+</ref-manual/classes>`, recipes, bbappends, or :term:`configuration frag=
-ments
-+<Configuration Fragment>`.
-+
-+This collection is represented as a directory, and its structure should =
-at a
-+minimum contain a ``conf/`` directory and a ``layer.conf`` configuration
-+file:
-+
-+.. code-block:: text
-+
-+   meta-foo/
-+   =E2=94=94=E2=94=80=E2=94=80 conf/
-+       =E2=94=94=E2=94=80=E2=94=80 layer.conf
-+
-+A :term:`layer` directory name is prefixed with ``meta-`` by convention,=
- such as
-+``meta-example`` in the snippet above.
-+
-+.. _structure-conf-layer.conf:
-+
-+``conf/layer.conf``
-+-------------------
-+
-+The :ref:`structure-conf-layer.conf` file is what :term:`BitBake` looks =
-for when
-+a :term:`layer` is included in the :ref:`structure-build-conf-bblayers.c=
-onf`
-+file (located in the :term:`Build Directory`). It declares basic informa=
-tion
-+about the layer and its dependencies.
-+
-+At a minimum, this file should contain the following variable assignment=
-s::
-+
-+   LAYERNAME =3D "meta-example"
-+   LAYERVERSION =3D "1"
-+   LAYERDEPENDS =3D "oe-core ..."
-+   LAYERSERIES_COMPAT =3D "garburn"
-+
-+See each variable's definition in the :doc:`variable glossary
-+</ref-manual/variables>` for more information.
-+
-+In addition to these variables:
-+
-+-  Only the variables prefixed with the prefixes listed in
-+   :term:`LAYER_PASSTHROUGH_VARS_PREFIXES` are allowed to be set from th=
-e
-+   :ref:`structure-conf-layer.conf` file. The :term:`OpenEmbedded-Core
-+   (OE-Core)` layer sets this variable.
-+
-+   Except for the four variables listed above, it is recommended to appe=
-nd (with
-+   ``+=3D``) to these variables, as more than one layer may need to modi=
-fy their
-+   values.
-+
-+   .. note::
-+
-+      While not recommended, a layer can override the
-+      :term:`LAYER_PASSTHROUGH_VARS_PREFIXES` variable to allow other va=
-riables
-+      to be set from the :ref:`structure-conf-layer.conf` file.
-+
-+      This layer must set *the entire list* of prefixes with a regular `=
-`=3D``
-+      assignment. It also must be the first one setting the
-+      :term:`LAYER_PASSTHROUGH_VARS_PREFIXES` variable in the :term:`BBL=
-AYERS`
-+      list. As a consequence, any other statement made by another layer =
-setting
-+      or appending the :term:`LAYER_PASSTHROUGH_VARS_PREFIXES` variable =
-is
-+      ignored.
-+
-+      If setting a global variable is required, it is recommended to do =
-so from
-+      a distro :term:`configuration file` or from a :term:`configuration
-+      fragment`.
-+
-+   .. warning::
-+
-+      Any other variables set in this file will have no effect! To set a
-+      variable from a layer configuration file, which only affects the s=
-cope of
-+      the :term:`metadata` part of the layer, see the
-+      :ref:`structure-conf-layervars.conf` file definition.
-+
-+-  The :ref:`addpylib <bitbake-user-manual/bitbake-user-manual-metadata:=
-Extending
-+   Python Library Code>` directive can be used to make an internal Pytho=
-n
-+   library available to the :term:`metadata`.
-+
-+.. _structure-conf-layervars.conf:
-+
-+``conf/layervars.conf``
++Yocto Project Specifics
 +-----------------------
 +
-+The :ref:`structure-conf-layervars.conf` is, like
-+:ref:`structure-conf-layer.conf`, part of the layer's ``conf/`` director=
-y, and
-+can contain variable assignments. Those assignments only affect the
-+:term:`recipes <Recipe>` part of the layer itself *without affecting the=
- global
-+scope*.
++Repositories such as ``bitbake``, ``openembedded-core``, ``meta-yocto`` and
++``yocto-docs`` have a ``.b4-config`` file at their top level, which sets the
++mailing list for your patches, and possibly the subject prefixes. You do not
++need to pass the ``--to`` option or set the prefixes again for these
++repositories.
 +
-+.. warning::
++For :oe_git:`meta-openembedded </meta-openembedded/>`, set the layer name as
++the subject prefix, to get subjects such as ``[meta-oe][PATCH]``::
 +
-+   These assignments only affect the recipes part of the layer, not the =
-append
-+   files (``bbappend``) that are also part of the layer.
++   $ b4 prep --set-presubject "[meta-oe]"
 +
-+For example, if a layer provides a global :doc:`class </ref-manual/class=
-es>`,
-+but this class only makes sense for the recipes part of the layer, then =
-one
-+could write the following in :ref:`structure-conf-layervars.conf`::
++The ``format.subjectprefix`` Git option mentioned above does not work with
++``b4``. See the `b4 configuration documentation
++<https://b4.docs.kernel.org/en/latest/config.html#term-b4.send-presubject>`__
++for the ``send-presubject`` setting, which you can add to a ``.b4-config`` file.
 +
-+   INHERIT +=3D "myclass"
++.. note::
 +
-+This class would be inherited only by the recipes part of the layer cont=
-aining
-+the file, but other recipes *not* part of the layer would not inherit th=
-at
-+class.
++   The ``--set-presubject`` option requires ``b4`` 0.15 or later. With an
++   older ``b4``, use ``b4 prep --set-prefixes meta-oe`` instead, which gives
++   subjects such as ``[PATCH meta-oe]``.
 +
-+Layer Metadata
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++Before sending to the mailing list for the first time, run ``b4 send --reflect``
++to check the result in your mailbox.
 +
-+A layer can contain various forms of :term:`metadata`. The aim of this s=
-ection
-+is not to explain what each of these types of :term:`metadata` do, but r=
-ather
-+enumerate and link to each part of the documentation associated with the=
-m:
-+
-+-  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:=
-Recipes`
-+   section for more information.
-+
-+-  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files=
-`
-+   section for information.
-+
-+-  Configuration files:
-+
-+   -  Machine configuration files, see the :ref:`bsp-manual/bsp:Hardware
-+      Configuration Options` section for more information.
-+
-+   -  Distro configuration files, see the :doc:`/dev-manual/custom-distr=
-ibution`
-+      section for more information.
-+
-+   -  Configuration Fragments: see the :doc:`/dev-manual/creating-fragme=
-nts`
-+      section for more information.
-+
-+-  :doc:`classes </ref-manual/classes>`: expected to be found by
-+   :term:`BitBake` in any of the ``classes/``, ``classes-global/``, and
-+   ``classes-recipe/`` directories at the root of the layer.
-+
-+   See the :doc:`/ref-manual/classes` section for more information on cl=
-asses.
-+
-+-  Internal Python libraries: see the
-+   :ref:`bitbake-user-manual/bitbake-user-manual-metadata:Extending
-+   Python Library Code` section for more information.
-+
-+Additional Information on Layers
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D
-+
-+The BitBake User Manual contains additional information on layers which =
-can be
-+found here:
-+
-+-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and =
-Parsing Recipes`
-+-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recip=
-es and Append Files`
-+-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order=
- And Priorities`
-+
-+The Yocto Project Development Tasks Manual also contains additional info=
-rmation
-+on layers:
-+
-+-  :ref:`dev-manual/layers:Understanding and Creating Layers`
-+-  :ref:`dev-manual/layers:Making Sure Your Layer is Compatible With Yoc=
-to Project`
-+
-+Layers can also be cloned and automatically setup with ``bitbake-setup``=
-: see the
-+:doc:`bitbake:bitbake-user-manual/bitbake-user-manual-environment-setup`=
-.
+ Using Scripts to Push a Change Upstream and Request a Pull
+ ==========================================================
+ 
+
+---
+base-commit: 4b719f8868b343ec7e65c6a35c1c3e2e49b6eccd
+change-id: 20261207-b4-send-c6ba40042580
+
+Best regards,
+--  
+Daniel Turull <daniel.turull@ericsson.com>
+
+
