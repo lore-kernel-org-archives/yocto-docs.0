@@ -1,61 +1,61 @@
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12342.1796869242036039013
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12344.1796869246717106817
  for <docs@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 18:20:42 -0800
+ Wed, 09 Dec 2026 18:20:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=kx2Ac3Gm;
- spf=pass (domain: gmail.com, ip: 209.85.219.44, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921cf98f9e4so724756d6.3
-        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:41 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Cu3M+0Ip;
+ spf=pass (domain: gmail.com, ip: 209.85.160.175, mailfrom: twoerner@gmail.com)
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5365d26ccbdso16554831cf.0
+        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869241; x=1797474041; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796869246; x=1797474046; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=lFG3h6HAcu3hMIIplTwyk8yiHwgBvmSN4ScUsdQa2P8=;
-        b=kx2Ac3Gmm45K/6YkoeZsBZfUznWXtOU6Kak7jPLbG/w7VprTNXytQCMTslkV8DYDzA
-         pilpNHX66e0P44ozuV/qEeu7U5REr1NImcM85gJNZ9/rhkNU788AYUoS+18LZvzGtvUq
-         BVIGEWATlYAqweXR4kYKtRnDxoMK3wdTZNVgw26nP4cbi2CNC+ZjT0WcnTiPhnZT2UCy
-         K8dWq2UfBvK9QQ9vnOoY/gz85G3KUUiyhE3td0WY+Udk0vuT5OukGJWtskLQoA+MnwVA
-         8NJLi2HnzVXhRgzuuhWWWjnud3EaRpKVo4+bTj/hiKz/t38pDcR8QDfG3Qy4RP50vAFb
-         qYSg==
+        bh=IiffO7f1XFu6v8OOaZcN+hYWLM1dj5qkowbygn04lu0=;
+        b=Cu3M+0Ipm8Q7RyPgikzqiVwN0ScVRNsKuzJG2DW8eomCuqwqkpEPZesIn7QMpFs6Hy
+         +lr1srtrZBpZQV+B+kTgp7nqNgTWpPzG6NiSDqlKteNRb/e+rIk5xq11OEu/H5DteIQt
+         wQLLbmnLEDzaK/My4O7HboBDSU1f6DNVCoGy4uqDWydjJi9dMPQoJ0Hr7kyurIGli4tg
+         /JHOn5VNkUKzTCaIfhgyZOK091/Vmw0j+eSBfS3xM1dwAxmSev1iX54rcn/+aNvxt7pa
+         +r1X9C9utWRHk/289Cde4wiC9ainRIukfTg45YO3gisTOfFt0fwgTt7TW7vmv89p75pF
+         BW8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869241; x=1797474041;
+        d=1e100.net; s=20260707; t=1796869246; x=1797474046;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=lFG3h6HAcu3hMIIplTwyk8yiHwgBvmSN4ScUsdQa2P8=;
-        b=gCvF4hTEiZigi6mNbsWpc0o/513x/8gnO7e0SFeUlt/h2m9TF8pU0Qk4RHbeBrNg8d
-         jKna5xKIEzY0z0ox3KlBN+0aYFHw7ZnJCB/kGNtreGVUky+Ft9v3Jxui0bbbjduVXOga
-         i2QuPQim0RbMOK500e/p9eMhc9WOb3OHNY9L/qfMGvJMPuSoPr5SiNHuHQg+jtZAQTT3
-         nABb1jgL512WKp7G0ooG8h/JOGrscNCtOl0crh03DtpuVN7Uy18ilyBDWKIsrCnG8nqD
-         r625I4T4BAQCiw7fkOuuIpAITiC+GR7AHyW+jzFHBRfEW79pZ4jqH29GOVDUIxWNU486
-         KW9g==
-X-Gm-Message-State: AB4q+uGV7MBpZOsriEBlTrSafZoCgEqTmIbMRxp4WCsl7a+ZXuHTNIF5
-	REEyw9+rFVUMnOZlfxS2v5DZYT8TLbhtOy3E+Y++99c4SJgZ7Di8ajkGYHYQJA==
-X-Gm-Gg: AZFdTZeIbD6MFvPsbvRZTMjuFvGdapNd+CQdgPuB8jZ0UBjk/j2KixVYif4grDJo1gS
-	opdQqAzJOJUnYgIgY3SsS772yCKXRCc1oX7oE6tD57eDNQZNridbFao+nNFNt812PhMATkErT4z
-	mC3++Jb8WOlMx9/hfkKxy3Q3X1pjyPliBgYQ0AyeAielQynAx8CMz5wh1aaOBoikf3+j94cQu+K
-	QOqnzzadY1c3+E87xayA8S0B4UC9gDnXLil21lYn0xb4N4TxSTTJjmIJjcbFtEXI6+piitE2nj8
-	8W9Z1F30VIpO+vSZ6Lny0KJ9zA5uG4C1eeN01ocKjwhWOJ14ewrjhqMlNraa6k+7NU7CGf8cfNU
-	r9o/i/dCtyjLmUQkS/wougy5bPBGaf6UIf2Dm8x9hmcE9FGcIWql3eIo7Xqo2fyzBhENS3KsG6Y
-	y5AmJtg0e8LUj+wpMsrlx0qkCddJqHuqk9qR4r8gDGMpAG77dP+o6Kvx8HOICiGU+xRLBkoMXNQ
-	GFwxZ3Q+9hfTJwo/WH68bU3z1UKvN0dI7mnO+8Fh/lD1RkC4Fyj+u8fhRlSXWyCjQSqveofJq1n
-	ecqwauRnub7vTr4gfSuO7ZO/3q6AvUlacwNJXD6gHmPZRAO21BmF88Ym9imlHVztjKADGeu7n0V
-	OvDsyUZzYCIt7Uvs8akWMPYnAZSLo3kaNeAjL8gdEgcXM6lJocRwk
-X-Received: by 2002:ad4:5c6e:0:b0:921:33f6:8a51 with SMTP id 6a1803df08f44-923c370dabfmr75782576d6.49.1796869241078;
-        Wed, 09 Dec 2026 18:20:41 -0800 (PST)
+        bh=IiffO7f1XFu6v8OOaZcN+hYWLM1dj5qkowbygn04lu0=;
+        b=1ThnHKJT7gnKK2ipuBiV0HCtxdN+zryT0xkR3BK7TVm9ZwgDpHadXY2ug0JlcXxN65
+         LZriaVZQfH1Vw7pz5mOCcKHBOYBU3aTSLSE919wjwXQlpkitbwVUxAi3qxNIN8iJ7Ljy
+         nThHfWut0XEBE3YfwojKrUU6pXe4t4uLgS/0LQXU5+k1xFStlF/WxMt1HGUNzCAtimiT
+         GdLIU2csNcwkJs1pLYG1haM4+jTfcuNxGkB31HWH3FHHy9AJKsmV1NG2vZoqg0dLTcvE
+         uAa/796V4Hy1GQm3zHWFtlYBRWnNi1WBaDFX4bEO1pR/wSIcdDt/EVJrTG3o5VlvnBsA
+         3bdA==
+X-Gm-Message-State: APuU4Z/4qiXtuR/LpZWV+zamV5EFqjodvfYWhXdtJ2T0D6ToVKJhpryh
+	MTJRFlBshKihXsVjQJ3utHnX4xxkv93W6sV7GKtRf3AfeoJHcmYLHr7L8/qYyA==
+X-Gm-Gg: AZFdTZdkXpc1g1ee3PLbQlDYxYYcG50RuK8irx10SJizLrmTd1Ipk2/sHronzDw4tf7
+	lxuxBbwFge3E+7k/1jQgUbHA4YEl0w8UlF2HGL/SXXLgavK8Xyx2NGk79bjhSjmhiePoE7/y/KK
+	HirACUQcVRWIUjaP2vjtktJ9dB3kQ2Gj4Zb6UW2rX+C/+l9eLmINc9LA0nYh5odKn+YIZyZ+Q0u
+	C8KLG1tBhKpS5bN9HWz74Mbo7XDLZJRYUXgMIQtAD5ZW/LV5juO1bKcKQ9Us0NB0dSAljo9Zbvg
+	MZCk3iYF50Dz9tYnbdatBuYnI+/v16Dh9px1pgaEifrCj9j63OYmE64+fQQ4e1co86nOlB1A8PN
+	b7/rDpAwaMmyg6C2DZoTAtXeMmn5rpGOr5TE2cSmTUKm2A8DWbbdCJZHLdOvh3kD+gNX6SsVmmP
+	SrP6WNuk+NcPHWJ7RtgTaWAHIl1RLGR6GgZ07c5cM6EbnBcxKTF9zQ6x2f7QXT3+KB+fVpYIkXi
+	WcecpnLlF20x6EA7ntT7P8GagIc4LMlQ6LDFt4zAPfrD+R7nO54D9rp5ygjLzKardPvpm17ehM2
+	gnHxVRqka6HRWcI5yTZzPn4ygvSYl3uIhTH7vh5VD6NV01jD8WxZgdz1k94AxfePtW4SY2xNG9S
+	YP+nAu9SzCHGNIFxUh/8kR5K7ju63/j2qUPwjPmScnqzJg8c4bQGY
+X-Received: by 2002:ac8:5d90:0:b0:537:b9f5:cd69 with SMTP id d75a77b69052e-55e7da98b1emr70686811cf.75.1796869245681;
+        Wed, 09 Dec 2026 18:20:45 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.39
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.41
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:20:40 -0800 (PST)
+        Wed, 09 Dec 2026 18:20:41 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH v2 16/18] docs: drop the file-wide highlight directives
-Date: Wed,  9 Dec 2026 21:19:52 -0500
-Message-ID: <20261210021957.659483-17-twoerner@gmail.com>
+Subject: [PATCH v2 17/18] conf.py: default the highlight language to bitbake
+Date: Wed,  9 Dec 2026 21:19:53 -0500
+Message-ID: <20261210021957.659483-18-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
 In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
 References: <20261210021957.659483-1-twoerner@gmail.com>
@@ -63,13 +63,12 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:50 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10950
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10951
 Content-Type: text/plain; charset="utf-8"
 
-A few pages set their whole file to the shell language, which hides the
-language of every block on them and mislabels the BitBake ones. The
-blocks that are not BitBake state their own language, so the directives
-only do harm.
+Most code blocks in these manuals are BitBake metadata, and a
+contributor adding one should not have to remember to say so. Blocks in
+any other language state it explicitly.
 
 AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
@@ -77,43 +76,23 @@ Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 changes in v2:
 - no change
 ---
- documentation/profile-manual/usage.rst         | 1 -
- documentation/toaster-manual/setup-and-use.rst | 2 --
- documentation/toaster-manual/start.rst         | 2 --
- 3 files changed, 5 deletions(-)
+ documentation/conf.py | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/documentation/profile-manual/usage.rst b/documentation/profile-manual/usage.rst
-index bbe0ae6b2f86..ba3dfe3b91ad 100644
---- a/documentation/profile-manual/usage.rst
-+++ b/documentation/profile-manual/usage.rst
-@@ -1,5 +1,4 @@
- .. SPDX-License-Identifier: CC-BY-SA-2.0-UK
--.. highlight:: shell
+diff --git a/documentation/conf.py b/documentation/conf.py
+index eba9cfff4a3a..6ce3ed8e956f 100644
+--- a/documentation/conf.py
++++ b/documentation/conf.py
+@@ -111,6 +111,9 @@ templates_path = ['_templates']
+ # List of patterns, relative to source directory, that match files and
+ # directories to ignore when looking for source files.
+ # This pattern also affects html_static_path and html_extra_path.
++# Code blocks are BitBake unless they say otherwise.
++highlight_language = 'bitbake'
++
+ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'boilerplate.rst']
  
- ***************************************************************
- Basic Usage (with examples) for each of the Yocto Tracing Tools
-diff --git a/documentation/toaster-manual/setup-and-use.rst b/documentation/toaster-manual/setup-and-use.rst
-index 5bd3bb89be94..506baffbe8a3 100644
---- a/documentation/toaster-manual/setup-and-use.rst
-+++ b/documentation/toaster-manual/setup-and-use.rst
-@@ -1,6 +1,4 @@
- .. SPDX-License-Identifier: CC-BY-SA-2.0-UK
--.. Set default pygment highlighting to 'shell' for this document
--.. highlight:: shell
- 
- ****************************
- Setting Up and Using Toaster
-diff --git a/documentation/toaster-manual/start.rst b/documentation/toaster-manual/start.rst
-index bb42f296b585..28d18089254a 100644
---- a/documentation/toaster-manual/start.rst
-+++ b/documentation/toaster-manual/start.rst
-@@ -1,6 +1,4 @@
- .. SPDX-License-Identifier: CC-BY-SA-2.0-UK
--.. Set default pygments highlighting to shell for this document
--.. highlight:: shell
- 
- ************************
- Preparing to Use Toaster
+ # master document name. The default changed from contents to index. so better
 -- 
 2.50.0.173.g8b6f19ccfc3a
 
