@@ -1,61 +1,61 @@
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12341.1796869240609335969
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12342.1796869242036039013
  for <docs@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 18:20:40 -0800
+ Wed, 09 Dec 2026 18:20:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=IP2Bzt8i;
- spf=pass (domain: gmail.com, ip: 209.85.219.41, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921e822b7f1so20871826d6.3
-        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=kx2Ac3Gm;
+ spf=pass (domain: gmail.com, ip: 209.85.219.44, mailfrom: twoerner@gmail.com)
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921cf98f9e4so724756d6.3
+        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869240; x=1797474040; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796869241; x=1797474041; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=/52mUElPG0+GVBY03ZfqiWt2q0456tII60Ov6sS0BBE=;
-        b=IP2Bzt8iCEy8KKwlOJMWOvX1wgeJN/zi5gi5VuKNjLkCZYpBEoYTn6YDvK8FLmAndR
-         Ua3+cso0d3NfAaRMvusSppFSm2DPvZxTae2RBbf+qFGL2GvVvxnuPoc2zdIZQv75shNs
-         C0n8chwsIbE503rgluXRfMlIyd8U0yao538sOeOKtf+2fR8R9IDX+gIaq2WEv0eQURrl
-         2KJK3vQtPA4kDCdwtKy2bWlIrfK7pl/+IBL0RhtfqfB85Ap4vdF0aHoJaiQ0sCUEey3A
-         v2xtFqfKq2dM3tIdFWUknQJjur9eSMjzVShM2YZuhkFfPHsT4Z8Ye2jMTmtUC0vhFm22
-         RHlg==
+        bh=lFG3h6HAcu3hMIIplTwyk8yiHwgBvmSN4ScUsdQa2P8=;
+        b=kx2Ac3Gmm45K/6YkoeZsBZfUznWXtOU6Kak7jPLbG/w7VprTNXytQCMTslkV8DYDzA
+         pilpNHX66e0P44ozuV/qEeu7U5REr1NImcM85gJNZ9/rhkNU788AYUoS+18LZvzGtvUq
+         BVIGEWATlYAqweXR4kYKtRnDxoMK3wdTZNVgw26nP4cbi2CNC+ZjT0WcnTiPhnZT2UCy
+         K8dWq2UfBvK9QQ9vnOoY/gz85G3KUUiyhE3td0WY+Udk0vuT5OukGJWtskLQoA+MnwVA
+         8NJLi2HnzVXhRgzuuhWWWjnud3EaRpKVo4+bTj/hiKz/t38pDcR8QDfG3Qy4RP50vAFb
+         qYSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869240; x=1797474040;
+        d=1e100.net; s=20260707; t=1796869241; x=1797474041;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=/52mUElPG0+GVBY03ZfqiWt2q0456tII60Ov6sS0BBE=;
-        b=qVLvzQisQs/Sfufpo8EUEB9BJ6C9bA0fBClqoWg4BDBpqxi1WrocpHQ6MMfJkJl0jy
-         /O2mZMTpQs1BhkE4j0maaaIPuNtZmULibBYf2YykItkc1R9+2Lf3VEdwJfeWr2R8gX/5
-         /bE2LtTnYFdy/cSBRRpAII26x3Jo8YkePrWaxvG5AskdPL3XKt6731aaVxmDyHQan1ls
-         rJsg/Sdwq7+TsiuFEdHwVjoC7KKiPHg1IBwh+gnCLOZZ4MJ5pz4Q5hGho7NeD5IAlFbE
-         jv2LvyivzpvLnyx2dxPZoZcNyDp0bNs1YrWiWDmfuQmrK2BVAaFrCYuVuAH8U0/mIgYd
-         QKeQ==
-X-Gm-Message-State: AB4q+uEOFhJuKPMC7++S88BS3buVkNDqxZBp4Mq2UkNXr4LXIB5WG0vY
-	TGVZl3gMq+kwuj3jOmR6viyY1hk/6zK+3w2y68bcBaoG8F0f4hoOYgbwLFQ4bg==
-X-Gm-Gg: AZFdTZdTPIeAc3jybBQGhVNxKi9NRkWLuX6fgfgmtXT7zVP6uRsxOdw9eIOWM+C7Zbf
-	4970nei/ctGaAwUi8oJW0GhL+gqOPlgPC7iTPLxJdOD0NV8wEXWTu6U00EKp0M/9lMUw/dHOhVT
-	V23DJMpa6u/kjrsh4pJxZWTegHDXJETksnkrFyRVTczbGU68QJ70UV2UMCL09KKgtdNOuWy2SEW
-	ww5n/QR737r58nKLRx0nL/eHtRQbK4iaVMAAsZiid8r72OgCAffbhyBSjgn1pXek3obhe4wx7iX
-	CKBbogSgRmeNAx6X75Nn1F6YonT6t8Nwccv0zwh9e886qKauuNK5isFA2eG9EYe2n/rDsWHILpp
-	y7vnlakdgMUXY432mNaHKGUTD0x8FGd98F7vqXdFERE/zGhUJIWqemjF+oDd8kQTXSLYedoiPEd
-	BjzPZlik7bk3W6sDyg0zzuBKzSbd2FAWvj2KTmPZCciHfPnGQYdARajjz/ph9OYDxlgXdy/m/Zr
-	vowD7KazFct4rfJMwNfcg+LNfV5POfyxhuCbeblSIsxYarnuKjidKesQ5940mZX+5/gsyvhJoMw
-	t/QcRzFd4KsYhpEcUSj6gL6gEMofMOxZhvKk2t7r8h0/ZPlPPvlC0c5VjpOsDSxYjKTyJKSpLll
-	8yq/weArBRzMRTgLJGALa2tbwXdjBr9cW
-X-Received: by 2002:a05:6214:4303:b0:91e:b505:c2b7 with SMTP id 6a1803df08f44-923c371de0dmr69207836d6.53.1796869239639;
-        Wed, 09 Dec 2026 18:20:39 -0800 (PST)
+        bh=lFG3h6HAcu3hMIIplTwyk8yiHwgBvmSN4ScUsdQa2P8=;
+        b=gCvF4hTEiZigi6mNbsWpc0o/513x/8gnO7e0SFeUlt/h2m9TF8pU0Qk4RHbeBrNg8d
+         jKna5xKIEzY0z0ox3KlBN+0aYFHw7ZnJCB/kGNtreGVUky+Ft9v3Jxui0bbbjduVXOga
+         i2QuPQim0RbMOK500e/p9eMhc9WOb3OHNY9L/qfMGvJMPuSoPr5SiNHuHQg+jtZAQTT3
+         nABb1jgL512WKp7G0ooG8h/JOGrscNCtOl0crh03DtpuVN7Uy18ilyBDWKIsrCnG8nqD
+         r625I4T4BAQCiw7fkOuuIpAITiC+GR7AHyW+jzFHBRfEW79pZ4jqH29GOVDUIxWNU486
+         KW9g==
+X-Gm-Message-State: AB4q+uGV7MBpZOsriEBlTrSafZoCgEqTmIbMRxp4WCsl7a+ZXuHTNIF5
+	REEyw9+rFVUMnOZlfxS2v5DZYT8TLbhtOy3E+Y++99c4SJgZ7Di8ajkGYHYQJA==
+X-Gm-Gg: AZFdTZeIbD6MFvPsbvRZTMjuFvGdapNd+CQdgPuB8jZ0UBjk/j2KixVYif4grDJo1gS
+	opdQqAzJOJUnYgIgY3SsS772yCKXRCc1oX7oE6tD57eDNQZNridbFao+nNFNt812PhMATkErT4z
+	mC3++Jb8WOlMx9/hfkKxy3Q3X1pjyPliBgYQ0AyeAielQynAx8CMz5wh1aaOBoikf3+j94cQu+K
+	QOqnzzadY1c3+E87xayA8S0B4UC9gDnXLil21lYn0xb4N4TxSTTJjmIJjcbFtEXI6+piitE2nj8
+	8W9Z1F30VIpO+vSZ6Lny0KJ9zA5uG4C1eeN01ocKjwhWOJ14ewrjhqMlNraa6k+7NU7CGf8cfNU
+	r9o/i/dCtyjLmUQkS/wougy5bPBGaf6UIf2Dm8x9hmcE9FGcIWql3eIo7Xqo2fyzBhENS3KsG6Y
+	y5AmJtg0e8LUj+wpMsrlx0qkCddJqHuqk9qR4r8gDGMpAG77dP+o6Kvx8HOICiGU+xRLBkoMXNQ
+	GFwxZ3Q+9hfTJwo/WH68bU3z1UKvN0dI7mnO+8Fh/lD1RkC4Fyj+u8fhRlSXWyCjQSqveofJq1n
+	ecqwauRnub7vTr4gfSuO7ZO/3q6AvUlacwNJXD6gHmPZRAO21BmF88Ym9imlHVztjKADGeu7n0V
+	OvDsyUZzYCIt7Uvs8akWMPYnAZSLo3kaNeAjL8gdEgcXM6lJocRwk
+X-Received: by 2002:ad4:5c6e:0:b0:921:33f6:8a51 with SMTP id 6a1803df08f44-923c370dabfmr75782576d6.49.1796869241078;
+        Wed, 09 Dec 2026 18:20:41 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.36
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.39
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:20:36 -0800 (PST)
+        Wed, 09 Dec 2026 18:20:40 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH v2 15/18] docs: show the examples the BitBake lexer misreads as text
-Date: Wed,  9 Dec 2026 21:19:51 -0500
-Message-ID: <20261210021957.659483-16-twoerner@gmail.com>
+Subject: [PATCH v2 16/18] docs: drop the file-wide highlight directives
+Date: Wed,  9 Dec 2026 21:19:52 -0500
+Message-ID: <20261210021957.659483-17-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
 In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
 References: <20261210021957.659483-1-twoerner@gmail.com>
@@ -63,13 +63,13 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:50 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10949
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10950
 Content-Type: text/plain; charset="utf-8"
 
-Pygments' BitBake lexer reports errors in a few valid BitBake examples,
-which would fail the build once BitBake is the default highlight
-language. Show them as text, each with a comment saying why, so they can
-be switched back once the lexer reads them.
+A few pages set their whole file to the shell language, which hides the
+language of every block on them and mislabels the BitBake ones. The
+blocks that are not BitBake state their own language, so the directives
+only do harm.
 
 AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
@@ -77,96 +77,43 @@ Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 changes in v2:
 - no change
 ---
- documentation/ref-manual/classes.rst   |  6 +++++-
- documentation/ref-manual/variables.rst | 30 +++++++++++++++++++++-----
- 2 files changed, 30 insertions(+), 6 deletions(-)
+ documentation/profile-manual/usage.rst         | 1 -
+ documentation/toaster-manual/setup-and-use.rst | 2 --
+ documentation/toaster-manual/start.rst         | 2 --
+ 3 files changed, 5 deletions(-)
 
-diff --git a/documentation/ref-manual/classes.rst b/documentation/ref-manual/classes.rst
-index 196a8a69edab..7d22277b447d 100644
---- a/documentation/ref-manual/classes.rst
-+++ b/documentation/ref-manual/classes.rst
-@@ -679,7 +679,11 @@ See :oe_git:`devicetree.bbclass sources
- for further variables controlling this class.
+diff --git a/documentation/profile-manual/usage.rst b/documentation/profile-manual/usage.rst
+index bbe0ae6b2f86..ba3dfe3b91ad 100644
+--- a/documentation/profile-manual/usage.rst
++++ b/documentation/profile-manual/usage.rst
+@@ -1,5 +1,4 @@
+ .. SPDX-License-Identifier: CC-BY-SA-2.0-UK
+-.. highlight:: shell
  
- Here is an excerpt of an example ``recipes-kernel/linux/devicetree-acme.bb``
--recipe inheriting this class::
-+recipe inheriting this class:
-+
-+.. Shown as text: the Pygments BitBake lexer misreads this block.
-+
-+.. code-block:: text
+ ***************************************************************
+ Basic Usage (with examples) for each of the Yocto Tracing Tools
+diff --git a/documentation/toaster-manual/setup-and-use.rst b/documentation/toaster-manual/setup-and-use.rst
+index 5bd3bb89be94..506baffbe8a3 100644
+--- a/documentation/toaster-manual/setup-and-use.rst
++++ b/documentation/toaster-manual/setup-and-use.rst
+@@ -1,6 +1,4 @@
+ .. SPDX-License-Identifier: CC-BY-SA-2.0-UK
+-.. Set default pygment highlighting to 'shell' for this document
+-.. highlight:: shell
  
-    inherit devicetree
-    COMPATIBLE_MACHINE = "^mymachine$"
-diff --git a/documentation/ref-manual/variables.rst b/documentation/ref-manual/variables.rst
-index f34ff8bcfa72..2187c7c73bb7 100644
---- a/documentation/ref-manual/variables.rst
-+++ b/documentation/ref-manual/variables.rst
-@@ -1585,7 +1585,11 @@ system and gives an overview of their function and contents.
-       with the current machine.
+ ****************************
+ Setting Up and Using Toaster
+diff --git a/documentation/toaster-manual/start.rst b/documentation/toaster-manual/start.rst
+index bb42f296b585..28d18089254a 100644
+--- a/documentation/toaster-manual/start.rst
++++ b/documentation/toaster-manual/start.rst
+@@ -1,6 +1,4 @@
+ .. SPDX-License-Identifier: CC-BY-SA-2.0-UK
+-.. Set default pygments highlighting to shell for this document
+-.. highlight:: shell
  
-       If one wants to have a recipe only available for some architectures
--      (here ``aarch64`` and ``mips64``), the following can be used::
-+      (here ``aarch64`` and ``mips64``), the following can be used:
-+
-+      .. Shown as text: the Pygments BitBake lexer misreads this block.
-+
-+      .. code-block:: text
- 
-          COMPATIBLE_MACHINE = "^$"
-          COMPATIBLE_MACHINE:arch64 = "^(aarch64)$"
-@@ -1600,7 +1604,11 @@ system and gives an overview of their function and contents.
-       The third is for matching all machines whose :term:`MACHINEOVERRIDES`
-       contains one override which is exactly ``mips64``.
- 
--      The same could be achieved with::
-+      The same could be achieved with:
-+
-+      .. Shown as text: the Pygments BitBake lexer misreads this block.
-+
-+      .. code-block:: text
- 
-          COMPATIBLE_MACHINE = "^(aarch64|mips64)$"
- 
-@@ -9609,7 +9617,11 @@ system and gives an overview of their function and contents.
- 
-       By default this variable is empty, meaning no files are excluded.
- 
--      Example usage::
-+      Example usage:
-+
-+      .. Shown as text: the Pygments BitBake lexer misreads this block.
-+
-+      .. code-block:: text
- 
-          SPDX_FILE_EXCLUDE_PATTERNS = "\\.patch$ \\.diff$ /test/ \\.pyc$ \\.o$"
- 
-@@ -11461,7 +11473,11 @@ system and gives an overview of their function and contents.
-       are not conflicting and that they are supported.
- 
-       The BitBake configuration file (``meta/conf/bitbake.conf``) defines
--      :term:`TUNE_FEATURES` as follows::
-+      :term:`TUNE_FEATURES` as follows:
-+
-+      .. Shown as text: the Pygments BitBake lexer misreads this block.
-+
-+      .. code-block:: text
- 
-          TUNE_FEATURES ??= "${TUNE_FEATURES:tune-${DEFAULTTUNE}}"
- 
-@@ -12455,7 +12471,11 @@ system and gives an overview of their function and contents.
- 
-       For recipes with dot-separated versions, inherit the
-       :ref:`ref-classes-upstream-stable-release-point` class to generate this
--      variable automatically. For other versioning schemes, set it directly::
-+      variable automatically. For other versioning schemes, set it directly:
-+
-+      .. Shown as text: the Pygments BitBake lexer misreads this block.
-+
-+      .. code-block:: text
- 
-          UPSTREAM_STABLE_RELEASE_REGEX = "^10\.2p\d+$"
- 
+ ************************
+ Preparing to Use Toaster
 -- 
 2.50.0.173.g8b6f19ccfc3a
 
