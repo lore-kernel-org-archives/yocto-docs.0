@@ -1,61 +1,62 @@
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12380.1796869221718357275
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12381.1796869223433331221
  for <docs@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 18:20:21 -0800
+ Wed, 09 Dec 2026 18:20:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=FZoRxd9a;
- spf=pass (domain: gmail.com, ip: 209.85.219.43, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921d4d38913so1093446d6.1
-        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:21 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=aWZwyf+e;
+ spf=pass (domain: gmail.com, ip: 209.85.219.41, mailfrom: twoerner@gmail.com)
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921365696d9so899656d6.1
+        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869221; x=1797474021; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ae0+VHEADsqoE5jaaNyX/ch+dZYe4mpdJGFrQs458NY=;
-        b=FZoRxd9a3mBIpEBHvrr0mHxedaCyE3aG53bPlA2BLGpgmba9nwWHXtm1JUtpVAVxB2
-         ggws413TThXlZOAhmnoR4xWnSme9HRvMyp2zBo/xaNd1BVdeE2eTcO927HughbkpjWa5
-         Xejk5XVxayLSL85NrQXxtdpvOunRkRn2VKlja69puphZx+nT4RngQeU0w2GY49PJ0qsh
-         8Qd+cXXLh7RI6XetBIppKaLtCMvxxKYQNPRfySZeADZIaDyk1vWPG6Nw/wAa9SsRrFVf
-         hyP4RvuFsPMOcpCYeiFRRGR881oOiOLqkKSZcwbpSRcsWJkRefD7MMpUG6rn+Y8GSmg+
-         f5RQ==
+        d=gmail.com; s=20260707; t=1796869222; x=1797474022; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zAfYRi0h2a5KYc+8eN9iHexvHEGNClz9uuVH78I4LkM=;
+        b=aWZwyf+emTLWetDXo8r1L0SJ0cc4WVRX5rO0zrTlpeCvCFYxeOODBbaTZ927v7ior0
+         scgv9GYR/ZXCSWevjDg/XYc2VdPPoUljW2JozDlcdriclk5IrkRgFbq+SaGjH6tnkdwD
+         BUp5RgL93L9eL3JSRDjGLaiA/gNSyhaMmrWer3/gt2uFiXWbFzShqwMJkJWDncPStKbr
+         Q4iEE1HMVFIteTs4Rjkd42f1rh8Yu5cFfLsJoy+D4VWX4KT9fuHSjBcUZoDRsDDTU9Vd
+         upE19qJzqTGxTUqy8qE3HyDs6305y5q1BHBUBVB6IPakRAAFen3yDR02I+6MDGcwX5uj
+         82iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869221; x=1797474021;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ae0+VHEADsqoE5jaaNyX/ch+dZYe4mpdJGFrQs458NY=;
-        b=QX3W3iidcZk1M1eH4NpwfevsQ8Onw7Uf8AnBOEZIz5MXuzXD7NT7sJP3+dzh2dTE+D
-         tIv64xxL6zWhjG2BHt7PVJl5qRZROJOzsCxk8BrFdj1nIBgRP4ULVHxDzSLjmw0yCeG+
-         OP74ETIcKyoLlkt2mFH5WMFAin2sCYCLqWeSFXhfFUxCkP0dlfiOvQIpn9w35mHrBj4n
-         pna9BaqlFCP4mKhy9LSaViYo3JfWWZMY/+/qN0Fp7Zm2WymwrXNZgpZ+PPAenqmShTeW
-         9Mu+E086Sd0tu3viTUjvUlir1mx6u0zLRgwro7l+cV0j+Js9LVybD45Viu97/ihAxBra
-         Wa2w==
-X-Gm-Message-State: AB4q+uGL3zCSxhMewMg4eToSJpkUeK+Bmsd30ksyhsTNlpDuW7bfyMnA
-	28oej2vPdwp6kZ7a9mCaJsG9z8uDdQ82761MCoZxt8zwQtNSum5XmFnPZAA6pg==
-X-Gm-Gg: AZFdTZdizIzpCGEZZXlUzoAKTZ4JV91nyw6afnajPKtg2yyrKXSGB/NjNg2VLn1YFmD
-	RddgTaOhLERDqYkZuabxAjewjjlh5DWEEmw77YCD1eFh0YcuBTXCUlHgVpkANnkkyARtVnT9vLe
-	9sIktf5cIeRrs7j98gYF4v3hfX+FsMKo27oPMd5mONXl+L7/aSOfJCvr04Hze1nJ03AjkimF/7N
-	cvhDwWZondZcsbiJWl13MfL6U7fv6EEQkccy6bYislw0hev3cjSqPyHq2ZT2YHVZEPQbbtv/HCE
-	4TqcSttdJbTNoCvdggDge91uwDMxXFq6PkT3BbFqya/4iqueNUkSuVRGSTXg4s+xMpOD0aRxce8
-	T5WUkswkBb4jQJaPVwe4uPXR1v9mpFBBqVeNKWF+z3QFxEgbTLUVHGLqKXD2RQAHmyUwc3KjDev
-	vTkoxMO5ba+aELW6WzhthMuYKp1zqCSxO1ERT8jTkNSXaajpgtmyzIKeOy2LfTy2tDeOiKxbwyG
-	Lx5TlX+p+qBPbMBYCELo35ybTcbZNRhPLzF9Z1FMHEpQGpkIZfJ60xATPGlBu8KW51BYTEDX06i
-	B5YeeDxoLlfpQuN/XJeOOalp1H47u5RxAA5o5w52Ir5LFo0cBqPVUD/0nZIFVF1vLbJYdfYgd/a
-	aiRbez58f+WPzI+IO5vPjPGAbGFJU45WDsh5t9ZYDQbM1BboAhBRI
-X-Received: by 2002:ad4:5e8c:0:b0:921:de4a:fb85 with SMTP id 6a1803df08f44-923c35f012amr72691056d6.7.1796869219896;
-        Wed, 09 Dec 2026 18:20:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796869222; x=1797474022;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zAfYRi0h2a5KYc+8eN9iHexvHEGNClz9uuVH78I4LkM=;
+        b=gH8fVbWzVbK1Qsb7hhpIDhRFS/Z643kfI2mplqFekXFDcna2rPhQLT8SRFcojiXzeb
+         aI/Iv3ubiiA/6RSd5lAs24VsXIGsOu5pmLnv7kbjRf0E+i3uMuaWqjoaMU6O19anNqRA
+         28B8Cw1bHmbG10+r4X3hGBIjcg7Uk/RRa1Ca+e7TMLs+bBBrM5E9wDVHbGe+2cO8pZAT
+         mfAqB3Tvoy3Qe55xQxCt4k/VvhRBI0642KT1C0Lyrf5fHuLXTyDaowWzS0u5JBo+QkRN
+         XJL9fEP7HXyk9jCxFo/DDQSUFgSFKz74wuYGy5j7oBh3AdS2ffQuekqg3/0aAQMuUSWv
+         Dl5g==
+X-Gm-Message-State: AB4q+uGaVTQS4ewxQa+5kol7tGjYrUsrBLDpgWmYx2Vj9It3KpDoRVYO
+	j6SIbH61Yvvk22D2MO2mswxVO2KRQSltC5iVzpZOpIkxRD0wQwJ4b0+IcIp11A==
+X-Gm-Gg: AZFdTZcBJyXufxeoc0VqQRPf1oO/0Yq5RWw4IvClIeWDuZuFsRKjkyN3yn28wSYjbY2
+	W2eGbef7QP3rIPFI/A0m+ztQGhr80KHcliyC9Y6BLqHwTWR7P6Q2F84pSGqud+0G1MVTrrQYGd+
+	N7GvQrtYTp7T0Rl8s8e/51Q2JBS4l60ryKA5JEDUqn4Ih3gAAX2mpLxYqyD1QOpzd45Tb7KanrC
+	n4dGH3vGYfU29tXMf/oqBZcTF/nCqLgsIJKcnhEhsqFnr3yaNXYUEgc1fiQqD4wsm5BuPRrRHX2
+	tSHz411Nen5d0iR7kDDQTCgPxJcNask7tyWT98Z0qwMpMGYgyiNnkl4AexPy6MTNhvsxBrLiuO9
+	XBDNBEJSeFJ/g6x3a01NvHE7fIrKOFgkcpwirOh5+XCmfRZu+SIGLhSpD1RH17+kdWPO4wsrjRr
+	38PzEw+TGmrSBDp5LBO5FbPDzdQfxX0GITwEW86Rk0OElYWikbO7Zum9BqfLnzrj9b1CdSMgDSO
+	QBWZ4EJiVOeXqxrNOPMXftC77fdoNePevQqPKjq6ii1V6M8rzjdQeakSUkZ0v0YTbg/9f/2C2WJ
+	NAp1mR7Ef0k7ZyxltUc/iB5ZDIMPmgXYOEeVOjMQoE3gEYiUgl0RVcEH96gsdkc7cgzxzRjvbK/
+	8XAljnDHZ+8zQyFNRLFgYCpqXDR5idKk=
+X-Received: by 2002:a05:6214:318b:b0:91e:a629:ff9b with SMTP id 6a1803df08f44-923c3716bd6mr66864786d6.52.1796869221895;
+        Wed, 09 Dec 2026 18:20:21 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.18
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.20
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:20:18 -0800 (PST)
+        Wed, 09 Dec 2026 18:20:20 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH v2 07/18] kernel-dev: state the language of the blocks that are not BitBake
-Date: Wed,  9 Dec 2026 21:19:43 -0500
-Message-ID: <20261210021957.659483-8-twoerner@gmail.com>
+Subject: [PATCH v2 08/18] migration-guides: state the language of the blocks that are not BitBake
+Date: Wed,  9 Dec 2026 21:19:44 -0500
+Message-ID: <20261210021957.659483-9-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
 In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
 References: <20261210021957.659483-1-twoerner@gmail.com>
@@ -63,7 +64,7 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:29 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10941
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10942
 Content-Type: text/plain; charset="utf-8"
 
 The manuals are moving to a default of bitbake for code blocks, so a
@@ -74,878 +75,568 @@ AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
 changes in v2:
-- kconfig for the kernel configuration fragments, as suggested in review
-- console for the root session that builds the scripts
+- kconfig for the kernel configuration fragment and systemd for the unit
+  file, as suggested in review
 ---
- documentation/kernel-dev/advanced.rst      |  74 +++++---
- documentation/kernel-dev/common.rst        | 206 +++++++++++++++------
- documentation/kernel-dev/concepts-appx.rst |   8 +-
- documentation/kernel-dev/maint-appx.rst    |  20 +-
- 4 files changed, 226 insertions(+), 82 deletions(-)
+ .../migration-guides/migration-1.3.rst        |  4 +++-
+ .../migration-guides/migration-1.4.rst        |  8 +++++--
+ .../migration-guides/migration-1.7.rst        |  4 +++-
+ .../migration-guides/migration-2.0.rst        |  4 +++-
+ .../migration-guides/migration-2.1.rst        |  8 +++++--
+ .../migration-guides/migration-2.2.rst        | 16 +++++++++----
+ .../migration-guides/migration-2.3.rst        |  8 +++++--
+ .../migration-guides/migration-2.5.rst        |  8 +++++--
+ .../migration-guides/migration-2.6.rst        |  8 +++++--
+ .../migration-guides/migration-3.4.rst        |  4 +++-
+ .../migration-guides/migration-4.0.rst        |  8 +++++--
+ .../migration-guides/migration-4.1.rst        |  8 +++++--
+ .../migration-guides/migration-5.2.rst        | 12 +++++++---
+ .../migration-guides/migration-5.3.rst        | 24 ++++++++++++++-----
+ .../migration-guides/migration-6.0.rst        | 22 ++++++++++++-----
+ .../migration-guides/migration-6.1.rst        |  8 +++++--
+ .../migration-guides/release-notes-4.2.rst    |  4 +++-
+ .../migration-guides/release-notes-5.1.rst    |  4 +++-
+ .../migration-guides/release-notes-5.3.rst    | 16 +++++++++----
+ 19 files changed, 133 insertions(+), 45 deletions(-)
 
-diff --git a/documentation/kernel-dev/advanced.rst b/documentation/kernel-dev/advanced.rst
-index ecd0137fa5fd..3c2fb5271f8a 100644
---- a/documentation/kernel-dev/advanced.rst
-+++ b/documentation/kernel-dev/advanced.rst
-@@ -152,7 +152,9 @@ types to form the final description of what will be assembled and built.
- While the kernel Metadata syntax does not enforce any logical separation
- of configuration fragments, patches, features or kernel types, best
- practices dictate a logical separation of these types of Metadata. The
--following Metadata file hierarchy is recommended::
-+following Metadata file hierarchy is recommended:
+diff --git a/documentation/migration-guides/migration-1.3.rst b/documentation/migration-guides/migration-1.3.rst
+index 0c378aabe83e..8f79ff74e6e6 100644
+--- a/documentation/migration-guides/migration-1.3.rst
++++ b/documentation/migration-guides/migration-1.3.rst
+@@ -184,7 +184,9 @@ include :term:`PE` as part of the filename::
+ 
+ Because the :term:`PE` variable is not set by default, these binary files
+ could result with names that include two dash characters. Here is an
+-example::
++example:
 +
 +.. code-block:: text
  
-    base/
-       bsp/
-@@ -218,7 +220,7 @@ two files: ``smp.scc`` and ``smp.cfg``. You can find these files in the
- ``cfg`` directory of the ``yocto-4.12`` branch in the
- ``yocto-kernel-cache`` Git repository.
+    bzImage--3.10.9+git0+cd502a8814_7144bcc4b8-r0-qemux86-64-20130830085431.bin
  
--.. code-block::
-+.. code-block:: shell
-    :caption: cfg/smp.scc
+diff --git a/documentation/migration-guides/migration-1.4.rst b/documentation/migration-guides/migration-1.4.rst
+index 5d8d0ffde83b..e4856e2eabc9 100644
+--- a/documentation/migration-guides/migration-1.4.rst
++++ b/documentation/migration-guides/migration-1.4.rst
+@@ -42,7 +42,9 @@ Differences include the following:
  
-    define KFEATURE_DESCRIPTION "Enable SMP for 32 bit builds"
-@@ -226,7 +228,7 @@ two files: ``smp.scc`` and ``smp.cfg``. You can find these files in the
+ -  *Shared State Code:* The shared state code has been optimized to
+    avoid running unnecessary tasks. For example, the following no longer
+-   populates the target sysroot since that is not necessary::
++   populates the target sysroot since that is not necessary:
++
++   .. code-block:: console
  
-    kconf hardware smp.cfg
+       $ bitbake -c rootfs some-image
  
--.. code-block::
-+.. code-block:: kconfig
-    :caption: cfg/smp.cfg
+@@ -137,7 +139,9 @@ Target Package Management with RPM
+ If runtime package management is enabled and the RPM backend is
+ selected, Smart is now installed for package download, dependency
+ resolution, and upgrades instead of Zypper. For more information on how
+-to use Smart, run the following command on the target::
++to use Smart, run the following command on the target:
++
++.. code-block:: text
  
-    CONFIG_SMP=y
-@@ -262,7 +264,9 @@ non-hardware fragment.
+    smart --help
  
- As described in the
- ":ref:`kernel-dev/common:validating configuration`" section, you can
--use the following BitBake command to audit your configuration::
-+use the following BitBake command to audit your configuration:
+diff --git a/documentation/migration-guides/migration-1.7.rst b/documentation/migration-guides/migration-1.7.rst
+index 8527213b80e4..1a4ba2eccb72 100644
+--- a/documentation/migration-guides/migration-1.7.rst
++++ b/documentation/migration-guides/migration-1.7.rst
+@@ -80,7 +80,9 @@ disable the scripts due to the scripts previously requiring error-prone
+ path substitution. Software that links against these libraries using
+ these scripts should use the much more robust ``pkg-config`` instead.
+ The list of recipes changed in this version (and their configuration
+-scripts) is as follows::
++scripts) is as follows:
++
++.. code-block:: text
+ 
+    directfb (directfb-config)
+    freetype (freetype-config)
+diff --git a/documentation/migration-guides/migration-2.0.rst b/documentation/migration-guides/migration-2.0.rst
+index b98f2277ed94..dc4008c691e8 100644
+--- a/documentation/migration-guides/migration-2.0.rst
++++ b/documentation/migration-guides/migration-2.0.rst
+@@ -92,7 +92,9 @@ unlikely to require any changes to Metadata. However, these minor
+ changes in behavior exist:
+ 
+ -  All potential overrides are now visible in the variable history as
+-   seen when you run the following::
++   seen when you run the following:
++
++   .. code-block:: console
+ 
+       $ bitbake -e
+ 
+diff --git a/documentation/migration-guides/migration-2.1.rst b/documentation/migration-guides/migration-2.1.rst
+index 987464f4d77f..f1c4e7880f26 100644
+--- a/documentation/migration-guides/migration-2.1.rst
++++ b/documentation/migration-guides/migration-2.1.rst
+@@ -44,7 +44,9 @@ defaulted to False if not specified. Now, however, no default exists so
+ one must be specified. You must change any ``getVar()`` calls that do
+ not specify the final expand parameter to calls that do specify the
+ parameter. You can run the following ``sed`` command at the base of a
+-layer to make this change::
++layer to make this change:
 +
 +.. code-block:: console
  
-    $ bitbake linux-yocto -c kernel_configcheck -f
- 
-@@ -282,7 +286,7 @@ kernel as defined outside of the recipe space (i.e.
- in the ``patches/build`` directory of the ``yocto-4.12`` branch in the
- ``yocto-kernel-cache`` Git repository.
- 
--.. code-block::
-+.. code-block:: shell
-    :caption: patches/build/build.scc
- 
-    patch arm-serialize-build-targets.patch
-@@ -297,7 +301,7 @@ in the ``patches/build`` directory of the ``yocto-4.12`` branch in the
- 
- and part of the patch it names:
- 
--.. code-block::
-+.. code-block:: text
-    :caption: patches/build/modpost-mask-trivial-warnings.patch
- 
-    From bd48931bc142bdd104668f3a062a1f22600aae61 Mon Sep 17 00:00:00 2001
-@@ -334,7 +338,7 @@ Features are complex kernel Metadata types that consist of configuration
- fragments, patches, and possibly other feature description files. As an
- example, consider the following generic listing:
- 
--.. code-block::
-+.. code-block:: shell
-    :caption: features/myfeature.scc
- 
-    define KFEATURE_DESCRIPTION "Enable myfeature"
-@@ -406,7 +410,9 @@ for Linux Yocto kernels:
- For any given kernel type, the Metadata is defined by the ``.scc`` (e.g.
- ``standard.scc``). Here is a partial listing for the ``standard.scc``
- file, which is found in the ``ktypes/standard`` directory of the
--``yocto-kernel-cache`` Git repository::
-+``yocto-kernel-cache`` Git repository:
-+
-+.. code-block:: shell
- 
-    # Include this kernel type fragment to get the standard features and
-    # configuration values.
-@@ -475,13 +481,17 @@ Description Overview
- For simplicity, consider the following root BSP layer description files
- for the BeagleBone board. These files employ both a structure and naming
- convention for consistency. The naming convention for the file is as
--follows::
-+follows:
-+
-+.. code-block:: text
- 
-    bsp_root_name-kernel_type.scc
- 
- Here are some example root layer
- BSP filenames for the BeagleBone Board BSP, which is supported by the
--Yocto Project::
-+Yocto Project:
-+
-+.. code-block:: text
- 
-    beaglebone-standard.scc
-    beaglebone-preempt-rt.scc
-@@ -489,7 +499,9 @@ Yocto Project::
- Each file uses the root name (i.e "beaglebone") BSP name followed by the
- kernel type.
- 
--Examine the ``beaglebone-standard.scc`` file::
-+Examine the ``beaglebone-standard.scc`` file:
-+
-+.. code-block:: shell
- 
-    define KMACHINE beaglebone
-    define KTYPE standard
-@@ -545,13 +557,17 @@ For information on how to break a complete ``.config`` file into the various
- configuration fragments, see the ":ref:`kernel-dev/common:creating configuration fragments`" section.
- 
- Finally, if you have any configurations specific to the hardware that
--are not in a ``*.scc`` file, you can include them as follows::
-+are not in a ``*.scc`` file, you can include them as follows:
-+
-+.. code-block:: shell
- 
-    kconf hardware mybsp-extra.cfg
- 
- The BeagleBone example does not include these
- types of configurations. However, the Malta 32-bit board does
--("mti-malta32"). Here is the ``mti-malta32-le-standard.scc`` file::
-+("mti-malta32"). Here is the ``mti-malta32-le-standard.scc`` file:
-+
-+.. code-block:: shell
- 
-    define KMACHINE mti-malta32-le
-    define KMACHINE qemumipsel
-@@ -570,7 +586,9 @@ Example
- Many real-world examples are more complex. Like any other ``.scc`` file,
- BSP descriptions can aggregate features. Consider the Minnow BSP
- definition given the ``linux-yocto-4.4`` branch of the
--``yocto-kernel-cache`` (i.e. ``yocto-kernel-cache/bsp/minnow/minnow.scc``)::
-+``yocto-kernel-cache`` (i.e. ``yocto-kernel-cache/bsp/minnow/minnow.scc``):
-+
-+.. code-block:: shell
- 
-    include cfg/x86.scc
-    include features/eg20t/eg20t.scc
-@@ -605,7 +623,9 @@ found on the machine. This ``minnow.scc`` description file is then
- included in each of the three "minnow" description files for the
- supported kernel types (i.e. "standard", "preempt-rt", and "tiny").
- Consider the "minnow" description for the "standard" kernel type (i.e.
--``minnow-standard.scc``)::
-+``minnow-standard.scc``):
-+
-+.. code-block:: shell
- 
-    define KMACHINE minnow
-    define KTYPE standard
-@@ -637,7 +657,9 @@ that defines all enabled hardware for the BSP that is common to all
- kernel types. Using this command significantly reduces duplication.
- 
- Now consider the "minnow" description for the "tiny" kernel type (i.e.
--``minnow-tiny.scc``)::
-+``minnow-tiny.scc``):
-+
-+.. code-block:: shell
- 
-    define KMACHINE minnow
-    define KTYPE tiny
-@@ -699,7 +721,9 @@ See the ":ref:`kernel-dev/common:modifying an existing recipe`"
- section for more information.
- 
- Here is an example that shows a trivial tree of kernel Metadata stored
--in recipe-space within a BSP layer::
-+in recipe-space within a BSP layer:
-+
-+.. code-block:: text
- 
-    meta-my_bsp_layer/
-    `-- recipes-kernel
-@@ -810,7 +834,9 @@ supplied as a fragment, its ``patch`` directives, and those of everything it
- If your BSP genuinely lives outside the kernel source history (the branch you
- build does **not** already contain the BSP commits, and the patches *must* be
- applied), the BSP description can opt back in to patch application by adding the
--following directive to the description itself::
-+following directive to the description itself:
-+
-+.. code-block:: shell
- 
-    define KMETA_EXTERNAL_BSP 1
- 
-@@ -884,7 +910,7 @@ new branch as the :term:`KBRANCH` to use for the board as follows::
- Another method is to use the ``branch`` command in the BSP
- description:
- 
--.. code-block::
-+.. code-block:: shell
-    :caption: mybsp.scc
- 
-    define KMACHINE mybsp
-@@ -898,13 +924,17 @@ description:
- 
- If you find yourself with numerous branches, you might consider using a
- hierarchical branching system similar to what the Yocto Linux Kernel Git
--repositories use::
-+repositories use:
-+
-+.. code-block:: text
- 
-    common/kernel_type/machine
- 
- If you had two kernel types, "standard" and "small" for instance, three
- machines, and common as ``mydir``, the branches in your Git repository
--might look like this::
-+might look like this:
-+
-+.. code-block:: text
- 
-    mydir/base
-    mydir/standard/base
-@@ -938,7 +968,7 @@ provide for this with the ``git merge`` command.
- To merge a feature branch into a BSP, insert the ``git merge`` command
- after any ``branch`` commands:
- 
--.. code-block::
-+.. code-block:: shell
-    :caption: mybsp.scc
- 
-    define KMACHINE mybsp
-diff --git a/documentation/kernel-dev/common.rst b/documentation/kernel-dev/common.rst
-index e3a39e023bac..9b4b391ccd02 100644
---- a/documentation/kernel-dev/common.rst
-+++ b/documentation/kernel-dev/common.rst
-@@ -69,7 +69,9 @@ section:
- 
- #. *Create a Layer for Patches:* You need to create a layer to hold
-    patches created for the kernel image. You can use the
--   ``bitbake-layers create-layer`` command as follows::
-+   ``bitbake-layers create-layer`` command as follows:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake-layers create-layer ../layers/meta-mylayer
-@@ -92,14 +94,18 @@ section:
- #. *Inform the BitBake Build Environment About Your Layer:* As directed
-    when you created your layer, you need to add the layer to the
-    :term:`BBLAYERS` variable in the
--   :ref:`structure-build-conf-bblayers.conf` file as follows::
-+   :ref:`structure-build-conf-bblayers.conf` file as follows:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake-layers add-layer ../../meta-mylayer
-       NOTE: Starting bitbake server...
- 
- #. *Build the Clean Image:* The final step in preparing to work on the
--   kernel is to build an initial image using ``bitbake``::
-+   kernel is to build an initial image using ``bitbake``:
-+
-+   .. code-block:: console
- 
-       $ bitbake core-image-minimal
-       Parsing recipes: 100% |##########################################| Time: 0:00:05
-@@ -164,7 +170,9 @@ section:
- 
- #. *Create a Layer for Patches:* You need to create a layer to hold
-    patches created for the kernel image. You can use the
--   ``bitbake-layers create-layer`` command as follows::
-+   ``bitbake-layers create-layer`` command as follows:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake-layers create-layer ../../meta-mylayer
-@@ -187,7 +195,9 @@ section:
- #. *Inform the BitBake Build Environment About Your Layer:* As directed
-    when you created your layer, you need to add the layer to the
-    :term:`BBLAYERS` variable in the
--   :ref:`structure-build-conf-bblayers.conf` file as follows::
-+   :ref:`structure-build-conf-bblayers.conf` file as follows:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake-layers add-layer ../../meta-mylayer
-@@ -204,7 +214,9 @@ section:
-    ``standard/base`` branch.
- 
-    The following commands show how to create a local copy of the
--   ``linux-yocto-4.12`` kernel and be in the ``standard/base`` branch::
-+   ``linux-yocto-4.12`` kernel and be in the ``standard/base`` branch:
-+
-+   .. code-block:: console
- 
-       $ cd ~
-       $ git clone https://git.yoctoproject.org/linux-yocto-4.12 --branch standard/base
-@@ -230,7 +242,9 @@ section:
-    the ``yocto-4.12`` branch.
- 
-    The following commands show how to create a local copy of the
--   ``yocto-kernel-cache`` and switch to the ``yocto-4.12`` branch::
-+   ``yocto-kernel-cache`` and switch to the ``yocto-4.12`` branch:
-+
-+   .. code-block:: console
- 
-       $ cd ~
-       $ git clone https://git.yoctoproject.org/yocto-kernel-cache --branch yocto-4.12
-@@ -330,7 +344,9 @@ The path ``${``\ :term:`THISDIR`\ ``}/${``\ :term:`PN`\ ``}``
- expands to "linux-yocto" in the current directory for this example. If
- you add any new files that modify the kernel recipe and you have
- extended :term:`FILESPATH` as described above, you must place the files in
--your layer in the following area::
-+your layer in the following area:
-+
-+.. code-block:: text
- 
-    your-layer/recipes-kernel/linux/linux-yocto/
- 
-@@ -521,7 +537,9 @@ Generally speaking, the preferred approach is to determine the
- incremental change you want to make and add that as a configuration
- fragment. For example, if you want to add support for a basic serial
- console, create a file named ``8250.cfg`` in the ``${PN}`` directory
--with the following content (without indentation)::
-+with the following content (without indentation):
-+
-+.. code-block:: kconfig
- 
-    CONFIG_SERIAL_8250=y
-    CONFIG_SERIAL_8250_CONSOLE=y
-@@ -618,7 +636,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-       ":ref:`kernel-dev/common:getting ready to develop using ``devtool```"
-       section for more information.
- 
--   Use the following ``devtool`` command to check out the code::
-+   Use the following ``devtool`` command to check out the code:
-+
-+   .. code-block:: console
- 
-       $ devtool modify linux-yocto
- 
-@@ -629,12 +649,16 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-       noted where you can find the source files (e.g.
-       ``build/workspace/sources/linux-yocto``). Change to where the
-       kernel source code is before making your edits to the
--      ``calibrate.c`` file::
-+      ``calibrate.c`` file:
-+
-+      .. code-block:: console
- 
-          $ cd build/workspace/sources/linux-yocto
- 
-    #. *Edit the source file*: Edit the ``init/calibrate.c`` file to have
--      the following changes::
-+      the following changes:
-+
-+      .. code-block:: c
- 
-          void calibrate_delay(void)
-          {
-@@ -654,13 +678,17 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-                     */
- 
- #. *Build the Updated Kernel Source:* To build the updated kernel
--   source, use ``devtool``::
-+   source, use ``devtool``:
-+
-+   .. code-block:: console
- 
-       $ devtool build linux-yocto
- 
- #. *Create the Image With the New Kernel:* Use the
-    ``devtool build-image`` command to create a new image that has the
--   new kernel::
-+   new kernel:
-+
-+   .. code-block:: console
- 
-       $ cd ~
-       $ devtool build-image core-image-minimal
-@@ -677,7 +705,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-    using QEMU to verify your changes:
- 
-    #. *Boot the image*: Boot the modified image in the QEMU emulator
--      using this command::
-+      using this command:
-+
-+      .. code-block:: console
- 
-          $ runqemu qemux86
- 
-@@ -685,7 +715,7 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
-       password and then use the following shell command to scroll
-       through the console's boot output.
- 
--      .. code-block:: none
-+      .. code-block:: console
- 
-          root@qemux86:~# dmesg | less
- 
-@@ -695,7 +725,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
- 
- #. *Stage and commit your changes*: Change
-    your working directory to where you modified the ``calibrate.c`` file
--   and use these Git commands to stage and commit your changes::
-+   and use these Git commands to stage and commit your changes:
-+
-+   .. code-block:: console
- 
-       $ cd build/workspace/sources/linux-yocto
-       $ git status
-@@ -704,7 +736,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
- 
- #. *Export the Patches and Create an Append File:* To export your
-    commits as patches and create a ``.bbappend`` file, use the following
--   command. This example uses the previously established layer named ``meta-mylayer``::
-+   command. This example uses the previously established layer named ``meta-mylayer``:
-+
-+   .. code-block:: console
- 
-       $ devtool finish linux-yocto ~/meta-mylayer
- 
-@@ -721,7 +755,9 @@ the ":ref:`kernel-dev/common:getting ready to develop using ``devtool```" Sectio
- #. *Build the Image With Your Modified Kernel:* You can now build an
-    image that includes your kernel patches. Execute the following
-    command from your :term:`Build Directory` in the terminal
--   set up to run BitBake::
-+   set up to run BitBake:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake core-image-minimal
-@@ -765,12 +801,16 @@ Section.
-    #. *Change the working directory*: You need to locate the source
-       files in the local copy of the kernel Git repository. Change to
-       where the kernel source code is before making your edits to the
--      ``calibrate.c`` file::
-+      ``calibrate.c`` file:
-+
-+      .. code-block:: console
- 
-          $ cd ~/linux-yocto-4.12/init
- 
-    #. *Edit the source file*: Edit the ``calibrate.c`` file to have the
--      following changes::
-+      following changes:
-+
-+      .. code-block:: c
- 
-          void calibrate_delay(void)
-          {
-@@ -790,7 +830,9 @@ Section.
-                     */
- 
- #. *Stage and Commit Your Changes:* Use standard Git commands to stage
--   and commit the changes you just made::
-+   and commit the changes you just made:
-+
-+   .. code-block:: console
- 
-       $ git add calibrate.c
-       $ git commit -m "calibrate.c - Added some printk statements"
-@@ -805,7 +847,9 @@ Section.
-    updated kernel source files. Add
-    :term:`SRC_URI` and
-    :term:`SRCREV` statements similar
--   to the following to your :ref:`structure-build-conf-local.conf`::
-+   to the following to your :ref:`structure-build-conf-local.conf`:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build/conf
- 
-@@ -825,14 +869,18 @@ Section.
- 
- #. *Build the Image:* With the source modified, your changes staged and
-    committed, and the :ref:`structure-build-conf-local.conf` file pointing to the kernel files,
--   you can now use BitBake to build the image::
-+   you can now use BitBake to build the image:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ bitbake core-image-minimal
- 
- #. *Boot the image*: Boot the modified image in the QEMU emulator using
-    this command. When prompted to login to the QEMU console, use "root"
--   with no password::
-+   with no password:
-+
-+   .. code-block:: console
- 
-       $ cd bitbake-builds/build
-       $ runqemu qemux86
-@@ -841,7 +889,7 @@ Section.
-    changes rapidly scroll by. If not, use these commands to see your
-    changes:
- 
--   .. code-block:: none
-+   .. code-block:: console
- 
-       root@qemux86:~# dmesg | less
- 
-@@ -851,7 +899,9 @@ Section.
- 
- #. *Generate the Patch File:* Once you are sure that your patch works
-    correctly, you can generate a ``*.patch`` file in the kernel source
--   repository::
-+   repository:
-+
-+   .. code-block:: console
- 
-       $ cd ~/linux-yocto-4.12/init
-       $ git format-patch -1
-@@ -864,14 +914,18 @@ Section.
-    ``meta-mylayer``. When the layer was created using the
-    ``yocto-create`` script, no additional hierarchy was created to
-    support patches. Before moving the patch file, you need to add
--   additional structure to your layer using the following commands::
-+   additional structure to your layer using the following commands:
-+
-+   .. code-block:: console
- 
-       $ cd ~/meta-mylayer
-       $ mkdir -p recipes-kernel recipes-kernel/linux/linux-yocto
- 
-    Once you have created this
-    hierarchy in your layer, you can move the patch file using the
--   following command::
-+   following command:
-+
-+   .. code-block:: console
- 
-       $ mv ~/linux-yocto-4.12/init/0001-calibrate.c-Added-some-printk-statements.patch ~/meta-mylayer/recipes-kernel/linux/linux-yocto
- 
-@@ -899,7 +953,9 @@ Section.
-       To build ``core-image-minimal`` again and see the effects of your patch,
-       you can essentially eliminate the temporary source files saved in
-       ``bitbake-builds/build/tmp/work/...`` and residual effects of the build by entering
--      the following sequence of commands::
-+      the following sequence of commands:
-+
-+      .. code-block:: console
- 
-          $ cd bitbake-builds/build
-          $ bitbake -c cleanall linux-yocto
-@@ -944,7 +1000,9 @@ environment, you must do the following:
- -  You must be sure of the state of your build's configuration in the
-    :term:`Source Directory`.
- 
---  Your build host must have the following two packages installed::
-+-  Your build host must have the following two packages installed:
+    $ sed -e 's:\(\.getVar([^,()]*\)):\1, False):g' -i `grep -ril getVar *`
+    $ sed -e 's:\(\.getVarFlag([^,()]*,[^,()]*\)):\1, False):g' -i `grep -ril getVarFlag *`
+@@ -367,7 +369,9 @@ These additional changes exist:
+ -  Previously, the following list of packages were removed if
+    package-management was not in
+    :term:`IMAGE_FEATURES`, regardless of any
+-   dependencies::
++   dependencies:
 +
 +   .. code-block:: text
  
-       libncurses5-dev
-       libtinfo-dev
-@@ -952,7 +1010,9 @@ environment, you must do the following:
- The following commands initialize the BitBake environment, run the
- :ref:`ref-tasks-kernel_configme`
- task, and launch ``menuconfig``. These commands assume the Source
--Directory's top-level folder is ``work``::
-+Directory's top-level folder is ``work``:
-+
-+.. code-block:: console
- 
-    $ cd work
-    $ source layers/openembedded-core/oe-init-build-env
-@@ -1014,7 +1074,9 @@ the ``.config`` file would be:
- 
- Within the ``.config`` file, you can see the kernel settings. For
- example, the following entry shows that symmetric multi-processor
--support is not set::
-+support is not set:
-+
-+.. code-block:: kconfig
- 
-    # CONFIG_SMP is not set
- 
-@@ -1104,7 +1166,9 @@ It is simple to create a configuration fragment. One method is to use
- shell commands. For example, issuing the following from the shell
- creates a configuration fragment file named ``my_changes.cfg`` that enables
- multi-processor support within the kernel and disables the FPGA
--Configuration Framework::
-+Configuration Framework:
-+
-+.. code-block:: console
- 
-    $ echo "CONFIG_SMP=y" >> my_changes.cfg
-    $ echo "# CONFIG_FPGA is not set" >> my_changes.cfg
-@@ -1123,7 +1187,9 @@ To create a configuration fragment using this method, follow these
- steps:
- 
- #. *Complete a Build Through Kernel Configuration:* Complete a build at
--   least through the kernel configuration task as follows::
-+   least through the kernel configuration task as follows:
-+
-+   .. code-block:: console
- 
-       $ bitbake linux-yocto -c kernel_configme -f
- 
-@@ -1132,7 +1198,9 @@ steps:
-    your build state might become unknown, it is best to run this task
-    prior to starting ``menuconfig``.
- 
--#. *Launch menuconfig:* Run the ``menuconfig`` command::
-+#. *Launch menuconfig:* Run the ``menuconfig`` command:
-+
-+   .. code-block:: console
- 
-       $ bitbake linux-yocto -c menuconfig
- 
-@@ -1140,7 +1208,9 @@ steps:
-    to prepare a configuration fragment. The resulting file
-    ``fragment.cfg`` is placed in the
-    ``${``\ :term:`WORKDIR`\ ``}``
--   directory::
-+   directory:
-+
-+   .. code-block:: console
- 
-       $ bitbake linux-yocto -c diffconfig
- 
-@@ -1185,7 +1255,9 @@ Validating Configuration
- 
- You can use the
- :ref:`ref-tasks-kernel_configcheck`
--task to provide configuration validation::
-+task to provide configuration validation:
-+
-+.. code-block:: console
- 
-    $ bitbake linux-yocto -c kernel_configcheck -f
- 
-@@ -1312,7 +1384,9 @@ To streamline the configuration, do the following:
-    successfully. Use this configuration file as your baseline.
- 
- #. *Run Configure and Check Tasks:* Separately run the
--   :ref:`ref-tasks-kernel_configme` and :ref:`ref-tasks-kernel_configcheck` tasks::
-+   :ref:`ref-tasks-kernel_configme` and :ref:`ref-tasks-kernel_configcheck` tasks:
-+
-+   .. code-block:: console
- 
-       $ bitbake linux-yocto -c kernel_configme -f
-       $ bitbake linux-yocto -c kernel_configcheck -f
-@@ -1345,7 +1419,9 @@ Expanding Variables
- 
- Sometimes it is helpful to determine what a variable expands to during a
- build. You can examine the value of a variable by running the ``bitbake-getvar``
--command::
-+command:
-+
-+.. code-block:: console
- 
-    $ bitbake-getvar -r virtual/kernel VARIABLE
- 
-@@ -1361,13 +1437,17 @@ source directory. Follow these steps to clean up the version string:
- 
- #. *Discover the Uncommitted Changes:* Go to the kernel's locally cloned
-    Git repository (source directory) and use the following Git command
--   to list the files that have been changed, added, or removed::
-+   to list the files that have been changed, added, or removed:
-+
-+   .. code-block:: console
- 
-       $ git status
- 
- #. *Commit the Changes:* You should commit those changes to the kernel
-    source tree regardless of whether or not you will save, export, or
--   use the changes::
-+   use the changes:
-+
-+   .. code-block:: console
- 
-       $ git add
-       $ git commit -s -a -m "getting rid of -dirty"
-@@ -1419,7 +1499,9 @@ Here are some basic steps you can use to work with your own sources:
-    ``defconfig`` file or configuration fragment files in your layer.
-    When you use the ``linux-yocto-custom.bb`` recipe, you must specify a
-    configuration. If you do not have a ``defconfig`` file, you can run
--   the following::
-+   the following:
-+
-+   .. code-block:: console
- 
-       $ make defconfig
- 
-@@ -1517,7 +1599,7 @@ Prior to attempting to build the out-of-tree modules, you need to be on
- the target as root and you need to change to the ``/usr/src/kernel``
- directory. Next, ``make`` the scripts:
- 
--.. code-block:: none
-+.. code-block:: console
- 
-    root@machine:~# cd /usr/src/kernel
-    root@machine:/usr/src/kernel# make scripts
-@@ -1555,7 +1637,9 @@ Typically, you will need to set the following variables:
- 
- Depending on the build system used by the module sources, you might need
- to make some adjustments. For example, a typical module ``Makefile``
--looks much like the one provided with the ``hello-mod`` template::
-+looks much like the one provided with the ``hello-mod`` template:
-+
-+.. code-block:: make
- 
-    obj-m := hello.o
- 
-@@ -1634,26 +1718,36 @@ Here is an example that looks at what has changed in the ``emenlow``
- branch of the ``linux-yocto-3.19`` kernel. The lower commit range is the
- commit associated with the ``standard/base`` branch, while the upper
- commit range is the commit associated with the ``standard/emenlow``
--branch::
-+branch:
-+
-+.. code-block:: console
- 
-    $ git whatchanged origin/standard/base..origin/standard/emenlow
- 
--To see short, one line summaries of changes use the ``git log`` command::
-+To see short, one line summaries of changes use the ``git log`` command:
-+
-+.. code-block:: console
- 
-    $ git log --oneline origin/standard/base..origin/standard/emenlow
- 
--Use this command to see code differences for the changes::
-+Use this command to see code differences for the changes:
-+
-+.. code-block:: console
- 
-    $ git diff origin/standard/base..origin/standard/emenlow
- 
- Use this command to see the commit log messages and the text
--differences::
-+differences:
-+
-+.. code-block:: console
- 
-    $ git show origin/standard/base..origin/standard/emenlow
- 
- Use this command to create individual patches for each change. Here is
- an example that creates patch files for each commit and places them
--in your ``Documents`` directory::
-+in your ``Documents`` directory:
-+
-+.. code-block:: console
- 
-    $ git format-patch -o $HOME/Documents origin/standard/base..origin/standard/emenlow
- 
-@@ -1662,13 +1756,17 @@ Showing a Particular Feature or Branch Change
- 
- Tags in the Yocto Project kernel tree divide changes for significant
- features or branches. The ``git show`` tag command shows changes based
--on a tag. Here is an example that shows ``systemtap`` changes::
-+on a tag. Here is an example that shows ``systemtap`` changes:
-+
-+.. code-block:: console
- 
-    $ git show systemtap
- 
- You can use the ``git branch --contains`` tag command to
- show the branches that contain a particular feature. This command shows
--the branches that contain the ``systemtap`` feature::
-+the branches that contain the ``systemtap`` feature:
-+
-+.. code-block:: console
- 
-    $ git branch --contains systemtap
- 
-@@ -1723,7 +1821,9 @@ build.
-          searched during the build as potential feature directories.
- 
-    Continuing with the example, suppose the "test.scc" feature you are
--   adding has a ``test.scc`` file in the following directory::
-+   adding has a ``test.scc`` file in the following directory:
-+
-+   .. code-block:: text
- 
-       my_recipe
-       |
-diff --git a/documentation/kernel-dev/concepts-appx.rst b/documentation/kernel-dev/concepts-appx.rst
-index 34b5628b5b98..c2dd78df056c 100644
---- a/documentation/kernel-dev/concepts-appx.rst
-+++ b/documentation/kernel-dev/concepts-appx.rst
-@@ -343,7 +343,9 @@ To determine whether or not a given option is "hardware" or
- "non-hardware", the kernel Metadata in ``yocto-kernel-cache`` contains
- files that classify individual or groups of options as either hardware
- or non-hardware. To better show this, consider a situation where the
--``yocto-kernel-cache`` contains the following files::
-+``yocto-kernel-cache`` contains the following files:
+       update-rc.d
+       base-passwd
+diff --git a/documentation/migration-guides/migration-2.2.rst b/documentation/migration-guides/migration-2.2.rst
+index 9d50dc62022b..a85ce04df8af 100644
+--- a/documentation/migration-guides/migration-2.2.rst
++++ b/documentation/migration-guides/migration-2.2.rst
+@@ -145,7 +145,9 @@ The new ``runqemu`` is a Python script. Machine knowledge is no longer
+ hardcoded into ``runqemu``. You can choose to use the ``qemuboot``
+ configuration file to define the BSP's own arguments and to make it
+ bootable with ``runqemu``. If you use a configuration file, use the
+-following form::
++following form:
 +
 +.. code-block:: text
  
-    yocto-kernel-cache/features/drm-psb/hardware.cfg
-    yocto-kernel-cache/features/kgdb/hardware.cfg
-@@ -382,7 +384,9 @@ Here are explanations for the various files:
-    (i.e. ``hardware.kcf`` or ``non-hardware.kcf``).
+    image-name-machine.qemuboot.conf
  
- Here is a specific example using the
--``kernel-cache/bsp/mti-malta32/hardware.cfg``::
-+``kernel-cache/bsp/mti-malta32/hardware.cfg``:
-+
-+.. code-block:: kconfig
+@@ -160,7 +162,9 @@ rootfs). QEMU boot arguments can be set in BSP's configuration file and
+ the ``qemuboot`` class will save them to ``qemuboot.conf``.
  
-    CONFIG_SERIAL_8250
-    CONFIG_SERIAL_8250_CONSOLE
-diff --git a/documentation/kernel-dev/maint-appx.rst b/documentation/kernel-dev/maint-appx.rst
-index 36ce77e89074..f49e12b4ae08 100644
---- a/documentation/kernel-dev/maint-appx.rst
-+++ b/documentation/kernel-dev/maint-appx.rst
-@@ -28,7 +28,9 @@ in the Yocto Project Linux kernel in any clone of the Yocto Project
- Linux kernel source repository and ``yocto-kernel-cache`` Git trees. For
- example, the following commands clone the Yocto Project baseline Linux
- kernel that branches off ``linux.org`` version 4.12 and the
--``yocto-kernel-cache``, which contains stores of kernel Metadata::
-+``yocto-kernel-cache``, which contains stores of kernel Metadata:
+ If you want to use ``runqemu`` without a configuration file, use the
+-following command form::
++following command form:
 +
 +.. code-block:: console
  
-    $ git clone https://git.yoctoproject.org/linux-yocto-4.12
-    $ git clone https://git.yoctoproject.org/yocto-kernel-cache
-@@ -41,14 +43,18 @@ section.
+    $ runqemu machine rootfs kernel [options]
  
- Once you have cloned the kernel Git repository and the cache of Metadata
- on your local machine, you can discover the branches that are available
--in the repository using the following Git command::
-+in the repository using the following Git command:
+@@ -178,12 +182,16 @@ Supported machines are as follows:
+ 
+ Consider the
+ following example, which uses the ``qemux86-64`` machine, provides a
+-root filesystem, provides an image, and uses the ``nographic`` option::
++root filesystem, provides an image, and uses the ``nographic`` option:
 +
 +.. code-block:: console
  
-    $ git branch -a
+    $ runqemu qemux86-64 tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-64.ext4 tmp/deploy/images/qemux86-64/bzImage nographic
  
- Checking out a branch allows you to work with a particular Yocto Linux
- kernel. For example, the following commands check out the
- "standard/beagleboard" branch of the Yocto Linux kernel repository and
--the "yocto-4.12" branch of the ``yocto-kernel-cache`` repository::
-+the "yocto-4.12" branch of the ``yocto-kernel-cache`` repository:
-+
-+.. code-block:: console
- 
-    $ cd ~/linux-yocto-4.12
-    $ git checkout -b my-kernel-4.12 remotes/origin/standard/beagleboard
-@@ -108,7 +114,9 @@ patch, or BSP:
- 
-    For a typical build, the target of the search is a feature
-    description in an ``.scc`` file whose name follows this format (e.g.
--   ``beaglebone-standard.scc`` and ``beaglebone-preempt-rt.scc``)::
-+   ``beaglebone-standard.scc`` and ``beaglebone-preempt-rt.scc``):
-+
-+   .. code-block:: text
- 
-       bsp_root_name-kernel_type.scc
- 
-@@ -218,7 +226,9 @@ build process generates a build tree that is separate from your kernel's
- local Git source repository tree. This build tree has a name that uses
- the following form, where ``${MACHINE}`` is the metadata name of the
- machine (BSP) and "kernel_type" is one of the Yocto Project supported
--kernel types (e.g. "standard")::
-+kernel types (e.g. "standard"):
+ Here is a list of variables that can be set in configuration files
+-such as ``bsp.conf`` to enable the BSP to be booted by ``runqemu``::
++such as ``bsp.conf`` to enable the BSP to be booted by ``runqemu``:
 +
 +.. code-block:: text
  
-    linux-${MACHINE}-kernel_type-build
+    QB_SYSTEM_NAME: QEMU name (e.g. "qemu-system-i386")
+    QB_OPT_APPEND: Options to append to QEMU (e.g. "-show-cursor")
+diff --git a/documentation/migration-guides/migration-2.3.rst b/documentation/migration-guides/migration-2.3.rst
+index 60340b9592f1..b67cbdd4e2a5 100644
+--- a/documentation/migration-guides/migration-2.3.rst
++++ b/documentation/migration-guides/migration-2.3.rst
+@@ -116,7 +116,9 @@ Changes to Scripts
+ The following changes to scripts took place:
  
+ -  ``oe-find-native-sysroot``: The usage for the
+-   ``oe-find-native-sysroot`` script has changed to the following::
++   ``oe-find-native-sysroot`` script has changed to the following:
++
++   .. code-block:: console
+ 
+       $ . oe-find-native-sysroot recipe
+ 
+@@ -125,7 +127,9 @@ The following changes to scripts took place:
+    was not necessary to provide the script with the command.
+ 
+ -  ``oe-run-native``: The usage for the ``oe-run-native`` script has
+-   changed to the following::
++   changed to the following:
++
++   .. code-block:: console
+ 
+       $ oe-run-native native_recipe tool
+ 
+diff --git a/documentation/migration-guides/migration-2.5.rst b/documentation/migration-guides/migration-2.5.rst
+index 70946b5e11b4..8f9032d71f05 100644
+--- a/documentation/migration-guides/migration-2.5.rst
++++ b/documentation/migration-guides/migration-2.5.rst
+@@ -136,11 +136,15 @@ BitBake Changes
+    tree" tasks have been removed (e.g. ``fetchall``, ``checkuriall``,
+    and the ``*all`` tasks provided by the ``distrodata`` and
+    :ref:`ref-classes-archiver` classes). There is a BitBake option to complete this for
+-   any arbitrary task. For example::
++   any arbitrary task. For example:
++
++   .. code-block:: console
+ 
+       $ bitbake <target> -c fetchall
+ 
+-   should now be replaced with::
++   should now be replaced with:
++
++   .. code-block:: console
+ 
+       $ bitbake <target> --runall=fetch
+ 
+diff --git a/documentation/migration-guides/migration-2.6.rst b/documentation/migration-guides/migration-2.6.rst
+index ecb559dd4c32..c30808a2f572 100644
+--- a/documentation/migration-guides/migration-2.6.rst
++++ b/documentation/migration-guides/migration-2.6.rst
+@@ -166,7 +166,9 @@ The following changes have been made:
+ 
+       IMAGE_VERSION_SUFFIX = "-${DATETIME}"
+ 
+--  Several variables have changed names for consistency::
++-  Several variables have changed names for consistency:
++
++   .. code-block:: text
+ 
+       Old Variable Name             New Variable Name
+       ========================================================
+@@ -288,7 +290,9 @@ avoids the ``systemd`` recipe from becoming machine-specific for cases
+ where machine-specific configurations need to be applied (e.g. for
+ ``qemu*`` machines).
+ 
+-Currently, the new recipe packages the following files::
++Currently, the new recipe packages the following files:
++
++.. code-block:: text
+ 
+    ${sysconfdir}/machine-id
+    ${sysconfdir}/systemd/coredump.conf
+diff --git a/documentation/migration-guides/migration-3.4.rst b/documentation/migration-guides/migration-3.4.rst
+index 9f224974bcbe..a15b0fca9746 100644
+--- a/documentation/migration-guides/migration-3.4.rst
++++ b/documentation/migration-guides/migration-3.4.rst
+@@ -67,7 +67,9 @@ may be the same as a :term:`DISTRO` override causing some confusion. We do
+ plan to try and improve consistency as these issues are identified.
+ 
+ To help with migration of layers, a script has been provided in OE-Core.
+-Once configured with the overrides used by a layer, this can be run as::
++Once configured with the overrides used by a layer, this can be run as:
++
++.. code-block:: text
+ 
+    <oe-core>/scripts/contrib/convert-overrides.py <layerdir>
+ 
+diff --git a/documentation/migration-guides/migration-4.0.rst b/documentation/migration-guides/migration-4.0.rst
+index 31ce15a9cafc..0a3766a8a76d 100644
+--- a/documentation/migration-guides/migration-4.0.rst
++++ b/documentation/migration-guides/migration-4.0.rst
+@@ -65,7 +65,9 @@ A :oe_git:`convert-variable-renames.py
+ script is provided to convert your recipes and configuration,
+ and also warns you about the use of problematic words. The script performs
+ changes and you need to review them before committing. An example warning
+-looks like::
++looks like:
++
++.. code-block:: text
+ 
+     poky/scripts/lib/devtool/upgrade.py needs further work at line 275 since it contains abort
+ 
+@@ -254,7 +256,9 @@ Miscellaneous changes
+   these with ``cortexa72`` and ``cortexa72-crypto`` respectively.
+ 
+ - The Python development shell (previously known as ``devpyshell``) feature has been
+-  renamed to ``pydevshell``. To start it you should now run::
++  renamed to ``pydevshell``. To start it you should now run:
++
++  .. code-block:: console
+ 
+      $ bitbake <target> -c pydevshell
+ 
+diff --git a/documentation/migration-guides/migration-4.1.rst b/documentation/migration-guides/migration-4.1.rst
+index 2daaffb1db31..f607babb8efe 100644
+--- a/documentation/migration-guides/migration-4.1.rst
++++ b/documentation/migration-guides/migration-4.1.rst
+@@ -166,11 +166,15 @@ Miscellaneous changes
+   :ref:`ref-classes-archiver` class then you may need to adjust it to
+   the new structure.
+ - If you are not using `systemd` then udev is now configured to use labels
+-  (``LABEL`` or ``PARTLABEL``) to set the mount point for the device. For example::
++  (``LABEL`` or ``PARTLABEL``) to set the mount point for the device. For example:
++
++  .. code-block:: text
+ 
+     /run/media/rootfs-sda2
+ 
+-  instead of::
++  instead of:
++
++  .. code-block:: text
+ 
+     /run/media/sda2
+ 
+diff --git a/documentation/migration-guides/migration-5.2.rst b/documentation/migration-guides/migration-5.2.rst
+index 0c888136494e..20f5031b0438 100644
+--- a/documentation/migration-guides/migration-5.2.rst
++++ b/documentation/migration-guides/migration-5.2.rst
+@@ -85,7 +85,9 @@ systemd changes
+    the other service files were automatically added to the :term:`FILES` variable of
+    the same package. Example:
+ 
+-   a.service contains::
++   a.service contains:
++
++   .. code-block:: systemd
+ 
+       [Install]
+       Also=b.service
+@@ -130,7 +132,9 @@ key toolchain providers listed in ``BB_VIRTUAL_RECIPE_PROVIDERS``. As part of
+ that support, the ``cross`` providers were simplified to remove the triplet
+ prefix (:term:`TARGET_PREFIX`, :term:`SDK_PREFIX` and :term:`HOST_PREFIX`) and
+ generalise the naming. Here are examples of how references to these variables
+-can be changed to use the new ``cross`` syntax::
++can be changed to use the new ``cross`` syntax:
++
++.. code-block:: text
+ 
+    virtual/${HOST_PREFIX}binutils -> virtual/cross-binutils
+    virtual/${TARGET_PREFIX}binutils -> virtual/cross-binutils
+@@ -145,7 +149,9 @@ can be changed to use the new ``cross`` syntax::
+ 
+    virtual/${TARGET_PREFIX}g++ -> virtual/cross-c++
+ 
+-A :term:`PREFERRED_PROVIDER` assignment can be transformed as follows::
++A :term:`PREFERRED_PROVIDER` assignment can be transformed as follows:
++
++.. code-block:: text
+ 
+    PREFERRED_PROVIDER_virtual/${TARGET_PREFIX}binutils -> PREFERRED_PROVIDER_virtual/cross-binutils
+    PREFERRED_PROVIDER_virtual/${SDK_PREFIX}binutils -> PREFERRED_PROVIDER_virtual/cross-binutils:class-nativesdk
+diff --git a/documentation/migration-guides/migration-5.3.rst b/documentation/migration-guides/migration-5.3.rst
+index e5521d94b59f..ec5ae049908c 100644
+--- a/documentation/migration-guides/migration-5.3.rst
++++ b/documentation/migration-guides/migration-5.3.rst
+@@ -81,16 +81,22 @@ How to make those adjustments without tedious manual editing
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 
+ The following sed command can be used to remove S = "${WORKDIR}/git
+-across a whole layer::
++across a whole layer:
++
++.. code-block:: console
+ 
+    $ sed -i "/^S = \"\${WORKDIR}\/git\"/d" `find . -name '*.bb' -o -name '*.inc' -o -name '*.bbclass'`
+ 
+ Then, the following command can tweak the remaining :term:`S` assignments to
+-refer to :term:`UNPACKDIR` instead of :term:`WORKDIR`::
++refer to :term:`UNPACKDIR` instead of :term:`WORKDIR`:
++
++.. code-block:: console
+ 
+    $ sed -i "s/^S = \"\${WORKDIR}\//S = \"\${UNPACKDIR}\//g" `find . -name '*.bb' -o -name '*.inc' -o -name '*.bbclass'`
+ 
+-The first change can introduce a lot of consecutive empty lines, so those can be removed with::
++The first change can introduce a lot of consecutive empty lines, so those can be removed with:
++
++.. code-block:: console
+ 
+    $ sed -i -z -E 's/([ \t\f\v\r]*\n){3,}/\n\n/g' `find . -name '*.bb' -o -name '*.inc'`
+ 
+@@ -108,7 +114,9 @@ Space around equal assignment
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+ A new warning is now printed when there are no whitespaces around an ``=``
+-assignment in recipes::
++assignment in recipes:
++
++.. code-block:: text
+ 
+    <filename>:<line number> has a lack of whitespace around the assignment: '<assignment>'
+ 
+@@ -310,11 +318,15 @@ The following classes have been removed in this release:
+          KERNEL_CLASSES += "kernel-fit-extra-artifacts"
+ 
+    #. Use the specific FIT image recipe rather than the base kernel recipe.
+-      For example, instead of::
++      For example, instead of:
++
++      .. code-block:: console
+ 
+          $ bitbake linux-yocto
+ 
+-      the FIT image is now build by::
++      the FIT image is now build by:
++
++      .. code-block:: console
+ 
+          $ bitbake linux-yocto-fitimage
+ 
+diff --git a/documentation/migration-guides/migration-6.0.rst b/documentation/migration-guides/migration-6.0.rst
+index 5ad284600002..2eb6de90c684 100644
+--- a/documentation/migration-guides/migration-6.0.rst
++++ b/documentation/migration-guides/migration-6.0.rst
+@@ -261,12 +261,16 @@ See commit :oecore_rev:`68d2d38483efada7bc2409e10508b03a7431caff` for more infor
+ Image recipes that inherit the :ref:`ref-classes-vex` class have an extra JSON
+ document generated which was previously ending with the ``.json`` suffix. For
+ example, a build for the ``core-image-minimal`` image recipe with this class
+-inherited would have resulted in a file named::
++inherited would have resulted in a file named:
++
++.. code-block:: text
+ 
+    core-image-minimal-qemuarm64.rootfs.json
+ 
+ The suffix of this file is now ``.vex.json``. Taking the above example, the same
+-file is now named::
++file is now named:
++
++.. code-block:: text
+ 
+    core-image-minimal-qemuarm64.rootfs.vex.json
+ 
+@@ -276,7 +280,7 @@ Support for SPDX 2.2 removed
+ Support for generating SPDX 2.2 document through the ``create-spdx-2.2`` class
+ was removed:
+ 
+-.. code-block::
++.. code-block:: text
+ 
+    Removes SPDX 2.2 support in favor of SPDX 3 support being the only
+    option. The SPDX 3 data is far superior to SPDX 2.2 and thus more useful
+@@ -388,7 +392,9 @@ size of the partitions generated by the :doc:`WIC </dev-manual/wic>` tool. The
+ replaces this variable.
+ 
+ While this variable can still be used in recipes, a warning is now printed on
+-the console when used::
++the console when used:
++
++.. code-block:: text
+ 
+    DEPRECATED: WIC_SECTOR_SIZE is deprecated, use the --sector-size command-line argument instead.
+ 
+@@ -414,13 +420,17 @@ files) should be moved to the ``files/wic/`` directory of the layer containing
+ them.
+ 
+ If not done, the build will fail with errors indicating how to move these files,
+-for example::
++for example:
++
++.. code-block:: text
+ 
+    wic/wks files at ../meta-custom/wic need to be moved to files/wic within the layer to be found/used
+    wic/wks files at ../meta-custom/scripts/lib/wic/canned-wks need to be moved to files/wic within the layer to be found/used
+ 
+ For example, here is the content of the :term:`OpenEmbedded-Core (OE-Core)`
+-"meta" layer as of writing::
++"meta" layer as of writing:
++
++.. code-block:: text
+ 
+    meta/files/wic
+    ├── common.wks.inc
+diff --git a/documentation/migration-guides/migration-6.1.rst b/documentation/migration-guides/migration-6.1.rst
+index 43a02e90cb40..410567c8c8fc 100644
+--- a/documentation/migration-guides/migration-6.1.rst
++++ b/documentation/migration-guides/migration-6.1.rst
+@@ -65,11 +65,15 @@ The ``oe.utils.all_distro_features()`` and ``oe.utils.any_distro_features()``
+ functions have been removed from :term:`OpenEmbedded-Core (OE-Core)`.
+ 
+ Those can be replaced by ``bb.utils.contains()`` and ``bb.utils.contains_any()``
+-calls::
++calls:
++
++.. code-block:: text
+ 
+    oe.utils.all_distro_features("x y", ...) -> bb.utils.contains("DISTRO_FEATURES", "x y", ...)
+ 
+-And::
++And:
++
++.. code-block:: text
+ 
+    oe.utils.any_distro_features("x y", ...) -> bb.utils.contains_any("DISTRO_FEATURES", "x y", ...)
+ 
+diff --git a/documentation/migration-guides/release-notes-4.2.rst b/documentation/migration-guides/release-notes-4.2.rst
+index 3586622edca9..68bfa41656cd 100644
+--- a/documentation/migration-guides/release-notes-4.2.rst
++++ b/documentation/migration-guides/release-notes-4.2.rst
+@@ -171,7 +171,9 @@ New Features / Enhancements in 4.2
+       which is a thin wrapper over :oe_git:`resulttool
+       </openembedded-core/tree/scripts/resulttool>`. Here is an example
+       command, which allowed to spot and fix a regression in the
+-      ``quilt`` ptest::
++      ``quilt`` ptest:
++
++      .. code-block:: console
+ 
+          $ yocto_testresults_query.py regression-report 4.2_M1 4.2_M2
+ 
+diff --git a/documentation/migration-guides/release-notes-5.1.rst b/documentation/migration-guides/release-notes-5.1.rst
+index dc770ebc39b6..01bef9234e76 100644
+--- a/documentation/migration-guides/release-notes-5.1.rst
++++ b/documentation/migration-guides/release-notes-5.1.rst
+@@ -166,7 +166,9 @@ New Features / Enhancements in 5.1
+ 
+    -  ``fetcher2``: remote name for ``git://`` is now ``origin`` by default.
+ 
+-   -  Codeparser now supports shell substitution in quotes, for example::
++   -  Codeparser now supports shell substitution in quotes, for example:
++
++      .. code-block:: shell
+ 
+          var1="$(cmd1 ...)"
+ 
+diff --git a/documentation/migration-guides/release-notes-5.3.rst b/documentation/migration-guides/release-notes-5.3.rst
+index 311a9a94718a..6fae18947488 100644
+--- a/documentation/migration-guides/release-notes-5.3.rst
++++ b/documentation/migration-guides/release-notes-5.3.rst
+@@ -85,7 +85,9 @@ New Features / Enhancements in |yocto-ver|
+       Listing these built-in fragments can be done with
+       :oe_git:`bitbake-config-build
+       list-fragments</bitbake/tree/bin/bitbake-config-build>`, which could
+-      list::
++      list:
++
++      .. code-block:: text
+ 
+          Available built-in fragments:
+          machine/...     Sets MACHINE = ...
+@@ -257,7 +259,9 @@ New Features / Enhancements in |yocto-ver|
+       https://web.archive.org/web/20240420122324/https://www.linuxkernelcves.com/).
+ 
+    -  ``kernel-yocto``: allow annotated options to be modified. For example if
+-      the following kernel configuration is set::
++      the following kernel configuration is set:
++
++      .. code-block:: kconfig
+ 
+          CONFIG_INET_TUNNEL=y # OVERRIDE:$MODULE_OR_Y
+ 
+@@ -464,7 +468,9 @@ New Features / Enhancements in |yocto-ver|
+    -  ``runqemu``:
+ 
+       -  The script can now run compressed images with snapshot mode. For
+-         example, with :term:`IMAGE_FSTYPES` containing ``ext4.zst``, you can run::
++         example, with :term:`IMAGE_FSTYPES` containing ``ext4.zst``, you can run:
++
++         .. code-block:: console
+ 
+             $ runqemu snapshot ext4.zst <image-recipe>
+ 
+@@ -704,7 +710,9 @@ New Features / Enhancements in |yocto-ver|
+    -  When using the ``ipk`` and ``rpm`` package managers, give out more possible
+       reasons about unmatched packages.
+ 
+-      For example::
++      For example:
++
++      .. code-block:: text
+ 
+          E: Package 'catch2' has no installation candidate
+          catch2 is a recipe. Its generated packages are: ['catch2-src', 'catch2-dbg', 'catch2-staticdev', 'catch2-dev', 'catch2-doc']
 -- 
 2.50.0.173.g8b6f19ccfc3a
 
