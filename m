@@ -1,106 +1,110 @@
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12328.1796869211958287409
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12329.1796869213211298897
  for <docs@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 18:20:12 -0800
+ Wed, 09 Dec 2026 18:20:13 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=IOXeJDEQ;
- spf=pass (domain: gmail.com, ip: 209.85.219.54, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92110499585so13984616d6.0
-        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:11 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=jiHrfk9U;
+ spf=pass (domain: gmail.com, ip: 209.85.160.178, mailfrom: twoerner@gmail.com)
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-53639b8903bso5281831cf.0
+        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869211; x=1797474011; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796869212; x=1797474012; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AeOD1nlz3fqleqxa3X8mciuF/oNbIWhfKcqLv5iaJFs=;
-        b=IOXeJDEQppVn8lRzrR3AJSImc84PwuCF12+CRBM+ZCiz0Ab7Aua5uZS4vrw2GnTI5g
-         3Y4wSz6M8TdLcafcXAHSYjA+R3lknIXR/Oa2nmnX/VWfq3mKlnRsX2CPGpbhFXZ+GSs4
-         MvHQm+c9Gexbm/4xop4jJgYiDWe5i7O2x5Xs9k2XmraXhas7iI91uGKfkKtz+u4qbQLj
-         dsUwpoWP5muldlu4jo8UdWHrcZ9W11DWfPiY0LSjvHfjGuj6qUPez+RL/+99z94qfVcT
-         SPZhuMPxrw8dvHubz/XZ1Is6VTrQzXfGNukD7Tu24J8P3tJXA6E9pr0dPO4BPq9kMtwF
-         7dIA==
+        bh=FFowrVT/GebAYL8epRaTfOudm91jNugwLQMd+PQfFoM=;
+        b=jiHrfk9UsRF2lJk6umvdItRvAVAgTJOrn49Q9vEHkRIYyB+pNFA48Oq7R56dDrJ2mk
+         O2JIVTO6oU8Yvza37ZcEybQ/5GqaThd7tjE9eUpMOm2UsuFQ5wd+LJKWKIvuziSw1Rys
+         2VJimXZXJLc+zOnAG2LDEz3h5FIx52utHQZmuIEZANOg11WImSJbGtd+aovN3jWJe7xU
+         5C/FFqtj6Nrt/JRBKa5Cqjp8NZyStI+tY/4jm62Ov4qnlrIRNlPVEg6WUHd7TTuEUt5K
+         thkwGHmPDBJ5UYRj3YtnJpNttWZd9/HO2wzRok90ufE1K415cqOsgVpjeu/ah7ewsz9L
+         xo7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869211; x=1797474011;
+        d=1e100.net; s=20260707; t=1796869212; x=1797474012;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=AeOD1nlz3fqleqxa3X8mciuF/oNbIWhfKcqLv5iaJFs=;
-        b=dI5f7Bq+u75O4VWTKZ2IF4w8RMckjeYGk/3LHiUIlT6bkbIQk633NGAWNgXTCAHtIc
-         x+9cbljMZdTymJgiTloe/whOVg03Is0zINGI5ySX4F7E8VVPaSSYTFUxYsoe7tH/FPsd
-         WUpfXm+e7Pir9ISXP0nUeyosyhR1WS6nvzyRCvnRFBrp1+8cmRt1gfMEdpvWVadcO09m
-         8UnTVwweFxYjEFHMlN85Q7bo2Su4BoFp8r+IKdtZMSjo+uE2RcsXBc/qDixpv/5Kg2Nb
-         7PCmp2G7dcriCOPw+kozoOo5RZ1bGSwT0STG7VmuSun9bMRgOjTjId/ACqd8lUiQzmCy
-         Prbg==
-X-Gm-Message-State: AB4q+uFyFZayhqFYS69YyzvWd3oh55mqaMT9nhao4wyRSduxXe0Rn1jY
-	S6gA4VDX6G1CdDGkVxQELsfoFmQ25Ah7DNRX59pm2zM84VsuUvg7+v2taqcNXQ==
-X-Gm-Gg: AZFdTZdQIc0vAnUFV8UBeML3MY7ZCtp69rlv3Jf4Zf9Q1GsHbwBctjSwzL1ZOxuMZr+
-	ndf2xugfk9ByUYctprEf/zVrr2OLM5m+h1o3oetnYrKUXmq2c/sDsOJNACMJkQ//7aupJ6yPqDE
-	jYC0MwI1ZTKaocKZszeCNw5VsW7yhSkyXURRH5yLG0FLvkEJTYZ8phmTEOG4rTpLCapYmYBnX/d
-	p+Q6qLfBEDYI8A6C4BquuL0C9gk7/EwseJijwBr25sC0c6AgjJc8TNy//XFKRzE6eCALiNZ2NEN
-	2iGmk4XQv9B4H7JN2Qiv9VbypEpMHnl4CsBZHCPXFl+G7CGmYF1NY4tiBqG93mcMA2O59Nxjvm8
-	g+JpZgDhbTJv9EDkR4h9wjixzYBn72C1ylUcKQe0UD62c6V+W1PFoM2f2MBhU9kxIzyBLOeYoDs
-	DIV9FjJXi0LuVbPMNGRjXgApkVQPfpQKlpXinMoEDeonVeOwO/lpajEZ5L00ctMi3lxU7ikwwu4
-	7jFkK/S6nfsYC2PYI9BOzkQOfiP8p2b2Ie49jL5vluvIu6y5E6na0JWmkxXlETIeAJq9aYl0HGS
-	Tnvh0mSZYrBXNDp2VRpIudm7BhrX0faQftNTu9aApUkjFc9MvsGw+NggqYlSeQpHo1zjDy+bWEx
-	Hs44ji+kGPBN5S0PDP+ET6VBXzq2vOOvETQXTY0g6BzM5soME5I1F
-X-Received: by 2002:ad4:5c41:0:b0:921:f513:d8dd with SMTP id 6a1803df08f44-923c36c8e78mr74285956d6.40.1796869210884;
-        Wed, 09 Dec 2026 18:20:10 -0800 (PST)
+        bh=FFowrVT/GebAYL8epRaTfOudm91jNugwLQMd+PQfFoM=;
+        b=ZgYUMuVoB4IE6Wt2JY8UeOF5sQlWTuZx48ZT1Sz3Lw+1qPC1nRsUimjjTxQeqhPIvv
+         N2TjGZC9/YFjn2FNhN0k6GWZN/KnX5VTHDSaTI+pq8/tKFBif+b55FMmmHvk3OD1QPa2
+         eMDHDN2pBAILQAFqi2+k3rLwvP3R1AG3pmx67V1wbAbShTCfivReVA/A5SF9kZecImQL
+         YMEDCLcmLFKQzSWY2WENajAVkOyuITPkCBBDW+EUPBgiBc5kx3y8G8e3ke7I8YdSiKhK
+         FHYpsj4UOIJ9ceI3F4ToSF4Lgyr0HI6CPlWrWdVZrxj0PXq1CZ4bQOiPDluK8kRjTOaJ
+         +TxA==
+X-Gm-Message-State: APuU4Z+qNx0qLbRlb19WWZP+aZrr4mFoBNTqaMUFmuH2DiJVd3YCOGLT
+	en+sn1SO1wYQKPAdBxeZpebGWBmH1fkRHgWdm5g7Tpci6M0PM2hLuHDYUtpXTg==
+X-Gm-Gg: AZFdTZd1n7PI+kGkGC9HUYEY+wt5aeSnoG24m9CGhK4eUyjkRELFXRMjSfGdNln3yHj
+	iueFO7pNKazJh+ARyftikMgO0NyNL2xYSBdNI3jBykHskuFF9CjrNIcBTWiqR9V28O3VP/ZC5J3
+	ZsMiVvqVfngfRYK2nqpHTzXQgTjbijbo/RbCDIwAIZZlwP64dejyJ1Zj0tFN/T11QumqKDYen1Z
+	rj5CRl5BPTaSd6xDVUDA+AHw+zPfRqhMlio/aK9DevKEtSNPBVCDOT+HA4W2uwidbNiUS3Ga1VD
+	w8gkzHmzS26+2b8SMRrOF8vTuH4Wn7LViM+Nwp/58hZwPn21Jq/lmyfMX+D1W7WL0ZVS/ysg5EN
+	Y9VGtufOatEsPAhx3edDPJkR9ewsuxQLXPLp6LhcwUDlUlgq0P2ngSb7PDFlwYmHtU/9Q0SpbCc
+	q0SSaQ3CHmPpvWb6l/N6y6aJN/cVhSL7FNCiYHWjqTCbc0QHNoRxvWS5mCxPu34rQbXQ1ihawBh
+	uPv7317erRVaGOK3mTK2HftMXaIBYzmGRHxySKo51Uq3VzvxShb1hDw5Oa46ilL6BE+n65oYC1h
+	mvyYDiDlsr5l66clsSxTCSJRfGtWEDs/P+aedlaupMJTNHUM5ToPi0aaxxjvIVrpPT0iFGV13mA
+	4amgsKHSc6Rx0O7YCZaPt5e7OMbiqWyk=
+X-Received: by 2002:a05:622a:8b82:b0:54f:50e7:6d69 with SMTP id d75a77b69052e-55e8a8d8091mr21228821cf.1.1796869212082;
+        Wed, 09 Dec 2026 18:20:12 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.09
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.10
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:20:10 -0800 (PST)
+        Wed, 09 Dec 2026 18:20:11 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH v2 02/18] test-manual/understand-autobuilder.rst: drop trailing JSON commas
-Date: Wed,  9 Dec 2026 21:19:38 -0500
-Message-ID: <20261210021957.659483-3-twoerner@gmail.com>
+Subject: [PATCH v2 03/18] brief-yoctoprojectqs: state the language of the blocks that are not BitBake
+Date: Wed,  9 Dec 2026 21:19:39 -0500
+Message-ID: <20261210021957.659483-4-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
 In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
 References: <20261210021957.659483-1-twoerner@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:18 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10936
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:19 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10937
 Content-Type: text/plain; charset="utf-8"
 
-Both excerpts end in the comma that separates them from the next entry
-in config.json, which keeps them from being valid JSON on their own.
-Drop it so they can be shown as JSON.
+The manuals are moving to a default of bitbake for code blocks, so a
+BitBake block needs no language and every other block needs one. This
+gives the blocks in this manual that are not BitBake their language.
 
 AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
 changes in v2:
-- new: lets the two excerpts be shown as json, as asked in review
+- no change
 ---
- documentation/test-manual/understand-autobuilder.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ documentation/brief-yoctoprojectqs/index.rst | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/documentation/test-manual/understand-autobuilder.rst b/documentation/test-manual/understand-autobuilder.rst
-index e6549060765b..8a76072f6550 100644
---- a/documentation/test-manual/understand-autobuilder.rst
-+++ b/documentation/test-manual/understand-autobuilder.rst
-@@ -30,7 +30,7 @@ example could be ``qemux86-64`` which looks like::
-                      "IMAGE_FSTYPES:append = ' wic wic.bmap'"
-                     ]
-         }
--   },
-+   }
+diff --git a/documentation/brief-yoctoprojectqs/index.rst b/documentation/brief-yoctoprojectqs/index.rst
+index 6d6800afdc09..275d2432cc5a 100644
+--- a/documentation/brief-yoctoprojectqs/index.rst
++++ b/documentation/brief-yoctoprojectqs/index.rst
+@@ -305,7 +305,9 @@ an entire Linux distribution, including the toolchain, from source.
+        can download these artifacts faster than you would be able to build them.
  
- And to expand that, you need the ``arch-qemu`` entry from
- the ``templates`` section, which looks like::
-@@ -52,7 +52,7 @@ the ``templates`` section, which looks like::
-                "EXTRACMDS" : ["${SCRIPTSDIR}/checkvnc; DISPLAY=:1 oe-selftest ${HELPERSTMACHTARGS} -j 15"],
-                "ADDLAYER" : ["${BUILDDIR}/../meta-selftest"]
-          }
--   },
-+   }
+        To use such mirrors, enable the
+-       :ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment::
++       :ref:`ref-fragments-core-yocto-sstate-mirror-cdn` fragment:
++
++       .. code-block:: console
  
- Combining these two entries you can see that ``qemux86-64`` is a three step
- build where ``bitbake BBTARGETS`` would be run, then ``bitbake SANITYTARGETS``
+           $ bitbake-config-build enable-fragment oe-core/yocto/sstate-mirror-cdn
+ 
+@@ -371,7 +373,9 @@ layer>`:
+     adds the :yocto_git:`meta-raspberrypi </meta-raspberrypi>` BSP
+     layer.
+ 
+-    First, clone the layer next to the other layers::
++    First, clone the layer next to the other layers:
++
++    .. code-block:: console
+ 
+       $ git clone -b &DISTRO_NAME_NO_CAP; https://git.yoctoproject.org/meta-raspberrypi ../layers/meta-raspberrypi
+ 
 -- 
 2.50.0.173.g8b6f19ccfc3a
 
