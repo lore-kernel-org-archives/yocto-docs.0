@@ -1,61 +1,61 @@
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12339.1796869236037382454
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12340.1796869237463730150
  for <docs@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 18:20:36 -0800
+ Wed, 09 Dec 2026 18:20:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=cT5A7mB6;
- spf=pass (domain: gmail.com, ip: 209.85.219.51, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921df18a675so15164316d6.1
-        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:35 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=n+T6rP5Y;
+ spf=pass (domain: gmail.com, ip: 209.85.160.176, mailfrom: twoerner@gmail.com)
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5430f70c827so14711051cf.2
+        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869235; x=1797474035; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796869236; x=1797474036; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=qX5R4yznYJ0vvQfUk/PfLPDOXHHf1btq4cluNCyG7uM=;
-        b=cT5A7mB6o9VMPgNvaZfD9UiPx/2biG8KjhUhrIw1RxV1JEZBltGgVQdoZusKisGQ55
-         aPgQzuZ+4sGCfPM3gNpD4ktMRvPr+MaBccVbWt4GNb7xDqz7JnltYg4bNiYR/MZSA6f/
-         lP3E46qrnTMv+hoBjddlDccD4XDo7908GqiESuhd5xb9RRNRhOsbpGC+BsXVUo6xxiPo
-         EsDGPev+Xbylt4MoJdwwjEOjyCBzExCwxxcwybersmT5dCAD4AYGvNaOQEwlU6hQrx1o
-         +HXy68nQ3PJmnZCrT9ELRw8Kcgc9A7+e8CAltM7WBnF7ILmPy4LjOwVY1Z+5WWdLocyH
-         miag==
+        bh=xGf8Gpp98W4PXKMLH/9B0/CCtVHEPg66Mb9EG9vCBUQ=;
+        b=n+T6rP5YSzpcwS29mQ/Iu9yxblovmMoeVUSGTGH5Eaqr9GtBhp/RexlAaq/w8x/liQ
+         o6ciY0iU3KTTcHlT1Nyq/QnLbrRI5+2AGZRtqRnYqckfeDdcYrGmDk2XxkNN/DHyDJFe
+         ZaPxbTd1AZQjvBFkIQxT6UjbIT8hN9F0SQFZR5KGVycAWl9H12NjeBFm4UG3caje1eaQ
+         ptgvdaBWFX+i3j8g5fQ10ouod4jHhTI2afPBMX9Hk9dLFIpFasmKvLu5IAjDDqln3H4i
+         NamEahizUFfTDQdYi7Y4vVRrgs3gDHJijafJvBV/LfowQBqtN/JcM0P+gzkdeUidg2DA
+         G+ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869235; x=1797474035;
+        d=1e100.net; s=20260707; t=1796869236; x=1797474036;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=qX5R4yznYJ0vvQfUk/PfLPDOXHHf1btq4cluNCyG7uM=;
-        b=kMOGWG1f+jDYhpPLbg9YRLMFupGTBuGt9aYnPK1c1NzWapCizEy4pD+9uD5buwVDRb
-         F8gTKec+rUJdd48L18bpu0xVptSKQA78nJorDoygmpe5eyITbajVOygiNbctZadPoUi4
-         sS150kZkUlXy76oky6XCuyf2H8LWCRPAjMxS2qOA33PyXP4nOd/1YDslZ4YepyEf/B4f
-         cfQh3n5HwBGtSeWzGy3Txt8NFczxMXiGfwDN/kcz7eQlqeoB1iz1N9Y9gFyRjOh4Tfnf
-         9fTp3LQDXUz056KKU8YSWSzzbWlDPjZgHeTUlHR9LLuUvyxNcqUheKuO14uaAZhXOMZ4
-         Liyg==
-X-Gm-Message-State: AB4q+uGRsOIPMl2Tli+WkvTJf4txYzGS6zLUaOGGQXRkssuyWrig64SV
-	h3j/DKpSH8HsUaGAQLZ9Mxzin6fjhPve23ef57EujGeZQVNDr3YCb9APqa0ozA==
-X-Gm-Gg: AZFdTZfCP5ZAjvB4bqm6CJwkshcwThYWJm/WObbXWVCHtdGyDXzMQZFOijULb8IDARK
-	zxEWnpoyHXMxzNCOcY7wkm8PsZ1dAKBI8/RWxdIa4mcOvdy0+whiEfo58Q2+IIyCbOC5HjXsaZA
-	RyZuWlsAv35xHM2PZrMnJhucvVLauF4H9HS8VPGY2745Ss3P/8OMH/c8o9XCbUFknpdlQUukG9X
-	Hv+PMiPdyOk5UwoccSECrtERGgqBRfs52+cRUHXMmsg9wRHZb9WcH8fwI8O39ZiqemuAkWa0lEa
-	NhGPblIBbKTvjjDZ4Kd1Nxsb149EkZRLMtHwVAQ+JhUjq84dunUIsvL2cEY5iFqhgVoX9XVgJFx
-	iUryFJgb4oxZN5IFAnkFRSfcZiCnbSmji9l/TtNXjgwvp3m17jAAPGllhd9SCOVXAityyEWJLZd
-	l01bHjlxRZKg60tsrV4xevR04KZPdKs7D6xCPMbBxkWsIv0d4OtrCkY9s3xeKiS+0BYScjbt1Fg
-	r+rVZ9zhrA26e6xX0I4RcXnB0R18g/a8mPRTtD9P8Usgc/ttddQ4oIX4Jbll/VcYLSqEb0cAvVe
-	b/Um+NJ9pPouGNhtDbkGB33FV/30bf+61qu73TSovxB5qMrSZ/L9Pi8RWJjbveI7tGX7KrI2qVU
-	SRWcwK+H7KaIUgE5O8mdRgvxzugwnrvg=
-X-Received: by 2002:ad4:5f09:0:b0:921:1ac1:34e4 with SMTP id 6a1803df08f44-923c36b16b6mr75533796d6.27.1796869234513;
-        Wed, 09 Dec 2026 18:20:34 -0800 (PST)
+        bh=xGf8Gpp98W4PXKMLH/9B0/CCtVHEPg66Mb9EG9vCBUQ=;
+        b=jz5ZGvS7Q5QegZiOmdFJ69al51i5WFNp2WXi0IxEBg/+324a9c6bHQP+5T7jcZbka4
+         Ts8a+e2KZjQXEoqcwnh7cRtUKsL5kYSL2GfKkG/MZvj5PjTZtpMhyYc4ROKPixyQrl4W
+         5hC7e5pCawsFV7MPGMi96TebElbfhsNgEXzlFIUWbjxPTBKOwvCmOXmrZjlq7pudfrJD
+         duCCXgaHJE/QvS+hO4tu8QBFGUbdWm3t0C241uXfGr8McNp0I0q19QOt7GaILpauSQZR
+         lv4vop6E/GZ2n0zTRwsE/A+j16ApKCVxBFaK74a4dDlHIeG/PyWXbyBNUUpSClE/Xp0l
+         fL6g==
+X-Gm-Message-State: APuU4Z/JmdXv3VQUfeZ5sTGj89f3eHExH+PVubfCAy3AJs3W8AD9vdik
+	V965Zo5WpgaGij9bRMn3MSd+GvFR5SeRsASalhyoEi5vVCYphR1tR2TZqnCcXg==
+X-Gm-Gg: AZFdTZd14GR7hEPMcxGW1mB5aYgrOXvuEWb664C7KjIwJah0VHOg2PA6RS3V8sgu02I
+	L8+zLqPn6HDrJGyySPtwjnjn3hNs/8CboJNjObBI1kq9Li72RBCLfNOHhrCVOymHbekoiL14doZ
+	rhRa+l3wTrDwOybaYzr/XoX5GabUSaqDNckHCC4U1V1AuBAuTvzp5Ou+JNdEFGbD0JgDADcQjL9
+	J4aV7l+fhRu7VoCJHGTNkZ3DTnNtlNlKh+/40FXWjzefpqVSarAsg++ArZ3Tk9bj0Zd4xl1hc8G
+	cGLuXONPD2k2kX/lblXjmG+nForJhs9iInNJlPLLik+wTWyjSKAhzx1Uq5I+B0lN8b3QRzE0dw8
+	nM4OdJcsewfgSOtOE2l3FFP9MnnMWw6Lr7jR/SrviuQzV9hB/qA1vJE8yxTxwYXNCxG/uhYGgXD
+	NlY/Gi2lfxFnb2aJV62aQoy+Yv2ZUL2CAtr54NR6Lo0RlOZX/+q9XLSvAOiR3WxysWBPLjsT7Eq
+	7XzBpbkNKzKyoGSxH+roqqNY4RF/d0If7JvoiWBpPLXTYOKQin4raljdKOeTeniWboDZcjKrDbI
+	9CXnzWWufXVatThCUccsi1nK98Due8xN2N5V4gk8QE6767R4/dsMhVEabMklXWW33s+Y/sdPOn1
+	axYaLrbZscLuh21gYxQ5klw/PtOe5uzc=
+X-Received: by 2002:a05:622a:613:b0:535:2447:3d03 with SMTP id d75a77b69052e-55e7da2dcbdmr71657761cf.35.1796869236059;
+        Wed, 09 Dec 2026 18:20:36 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.29
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.34
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:20:30 -0800 (PST)
+        Wed, 09 Dec 2026 18:20:34 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH v2 13/18] test-manual: state the language of the blocks that are not BitBake
-Date: Wed,  9 Dec 2026 21:19:49 -0500
-Message-ID: <20261210021957.659483-14-twoerner@gmail.com>
+Subject: [PATCH v2 14/18] toaster-manual: state the language of the blocks that are not BitBake
+Date: Wed,  9 Dec 2026 21:19:50 -0500
+Message-ID: <20261210021957.659483-15-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
 In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
 References: <20261210021957.659483-1-twoerner@gmail.com>
@@ -63,7 +63,7 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:40 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10947
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10948
 Content-Type: text/plain; charset="utf-8"
 
 The manuals are moving to a default of bitbake for code blocks, so a
@@ -74,402 +74,466 @@ AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
 changes in v2:
-- json for the config.json excerpts, as suggested in review
+- systemd for the unit file, in line with the other unit files
 ---
- documentation/test-manual/intro.rst           | 72 ++++++++++++++-----
- documentation/test-manual/ptest.rst           | 12 +++-
- .../test-manual/reproducible-builds.rst       |  4 +-
- documentation/test-manual/runtime-testing.rst | 36 +++++++---
- .../test-manual/understand-autobuilder.rst    | 20 ++++--
- 5 files changed, 108 insertions(+), 36 deletions(-)
+ documentation/toaster-manual/reference.rst    |  26 +++-
+ .../toaster-manual/setup-and-use.rst          | 134 +++++++++++++-----
+ documentation/toaster-manual/start.rst        |  16 ++-
+ 3 files changed, 131 insertions(+), 45 deletions(-)
 
-diff --git a/documentation/test-manual/intro.rst b/documentation/test-manual/intro.rst
-index 2512db79e26e..14c007b6976e 100644
---- a/documentation/test-manual/intro.rst
-+++ b/documentation/test-manual/intro.rst
-@@ -113,7 +113,9 @@ the following types of tests:
-    ensure we have no single point of failure and can ensure the
-    different distros work effectively.
- 
---  *eSDK Testing:* Image tests initiated through the following command::
-+-  *eSDK Testing:* Image tests initiated through the following command:
-+
-+   .. code-block:: console
- 
-       $ bitbake image -c testsdkext
- 
-@@ -124,7 +126,9 @@ the following types of tests:
-    :ref:`OpenEmbedded Self test (oe-selftest) <ref-manual/release-process:Testing and Quality Assurance>`. We test oe-selftest on each of the main distributions
-    we support.
- 
---  *Image Testing:* Image tests initiated through the following command::
-+-  *Image Testing:* Image tests initiated through the following command:
-+
-+   .. code-block:: console
- 
-       $ bitbake image -c testimage
- 
-@@ -146,7 +150,9 @@ the following types of tests:
-    ":yocto_wiki:`Ptest </Ptest>`" Wiki page for more
-    information on Ptest.
- 
---  *SDK Testing:* Image tests initiated through the following command::
-+-  *SDK Testing:* Image tests initiated through the following command:
-+
-+   .. code-block:: console
- 
-       $ bitbake image -c testsdk
- 
-@@ -175,21 +181,29 @@ Tests map into the codebase as follows:
- 
-    Some of these tests run the ``bitbake`` command, so ``bitbake/bin``
-    must be added to the ``PATH`` before running ``bitbake-selftest``.
--   From within the BitBake repository, run the following::
-+   From within the BitBake repository, run the following:
-+
-+   .. code-block:: console
- 
-       $ export PATH=$PWD/bin:$PATH
- 
--   After that, you can run the selftest script::
-+   After that, you can run the selftest script:
-+
-+   .. code-block:: console
- 
-       $ bitbake-selftest
- 
-    The default output is quiet and just prints a summary of what was
--   run. To see more information, there is a verbose option::
-+   run. To see more information, there is a verbose option:
-+
-+   .. code-block:: console
- 
-       $ bitbake-selftest -v
- 
-    To skip tests that access the Internet, use the ``BB_SKIP_NETTESTS``
--   variable when running ``bitbake-selftest`` as follows::
-+   variable when running ``bitbake-selftest`` as follows:
-+
-+   .. code-block:: console
- 
-       $ BB_SKIP_NETTESTS=yes bitbake-selftest
- 
-@@ -197,12 +211,16 @@ Tests map into the codebase as follows:
-    which are mostly necessary to test the fetcher modules. To specify
-    individual test modules to run, append the test module name to the
-    ``bitbake-selftest`` command. For example, to specify the tests for
--   ``bb.tests.data.DataExpansions``, run::
-+   ``bb.tests.data.DataExpansions``, run:
-+
-+   .. code-block:: console
- 
-       $ bitbake-selftest bb.tests.data.DataExpansions
- 
-    You can also specify individual tests by defining the full name and module
--   plus the class path of the test, for example::
-+   plus the class path of the test, for example:
-+
-+   .. code-block:: console
- 
-       $ bitbake-selftest bb.tests.data.DataExpansions.test_one_var
- 
-@@ -226,23 +244,31 @@ Tests map into the codebase as follows:
-    -  The code for the tests resides in
-       ``meta/lib/oeqa/selftest/cases/``.
- 
--   -  To run all the tests, enter the following command::
-+   -  To run all the tests, enter the following command:
-+
-+      .. code-block:: console
- 
-          $ oe-selftest -a
- 
-    -  To run a specific test, use the following command form where
--      ``testname`` is the name of the specific test::
-+      ``testname`` is the name of the specific test:
-+
-+      .. code-block:: console
- 
-          $ oe-selftest -r <testname>
- 
-       For example, the following command would run the ``tinfoil``
--      ``getVar`` API test::
-+      ``getVar`` API test:
-+
-+      .. code-block:: console
- 
-          $ oe-selftest -r tinfoil.TinfoilTests.test_getvar
- 
-       It is also possible to run a set
-       of tests. For example the following command will run all of the
--      ``tinfoil`` tests::
-+      ``tinfoil`` tests:
-+
-+      .. code-block:: console
- 
-          $ oe-selftest -r tinfoil
- 
-@@ -257,7 +283,9 @@ Tests map into the codebase as follows:
- 
-          IMAGE_CLASSES += "testimage"
- 
--   -  Run the tests using the following command form::
-+   -  Run the tests using the following command form:
-+
-+      .. code-block:: console
- 
-          $ bitbake image -c testimage
- 
-@@ -268,7 +296,9 @@ Tests map into the codebase as follows:
- 
-    -  The code for these tests resides in ``meta/lib/oeqa/sdk/cases/``.
- 
--   -  Run the test using the following command form::
-+   -  Run the test using the following command form:
-+
-+      .. code-block:: console
- 
-          $ bitbake image -c testsdk
- 
-@@ -279,7 +309,9 @@ Tests map into the codebase as follows:
- 
-    -  The code for these tests resides in ``meta/lib/oeqa/sdkext/cases/``.
- 
--   -  To run the tests, use the following command form::
-+   -  To run the tests, use the following command form:
-+
-+      .. code-block:: console
- 
-          $ bitbake image -c testsdkext
- 
-@@ -290,7 +322,9 @@ Tests map into the codebase as follows:
- 
-    -  The code for these tests resides in ``meta/lib/oeqa/buildperf``.
- 
--   -  To run the tests, use the following command form::
-+   -  To run the tests, use the following command form:
-+
-+      .. code-block:: console
- 
-          $ oe-build-perf-test <options>
- 
-@@ -492,7 +526,9 @@ working correctly. The test would only run if Python3 is installed in the SDK.
- 
- The performance tests usually measure how long operations take and the
- resource utilization as that happens. An example from
--``meta/lib/oeqa/buildperf/test_basic.py`` contains the following::
-+``meta/lib/oeqa/buildperf/test_basic.py`` contains the following:
-+
-+.. code-block:: python
- 
-    class Test3(BuildPerfTestCase):
-       def test3(self):
-diff --git a/documentation/test-manual/ptest.rst b/documentation/test-manual/ptest.rst
-index 2b86722145da..7b097c606a8b 100644
---- a/documentation/test-manual/ptest.rst
-+++ b/documentation/test-manual/ptest.rst
-@@ -13,7 +13,9 @@ hand, the test can be anything from a simple shell script that runs a
- binary and checks the output to an elaborate system of test binaries and
- data files.
- 
--The test generates output in the format used by Automake::
-+The test generates output in the format used by Automake:
+diff --git a/documentation/toaster-manual/reference.rst b/documentation/toaster-manual/reference.rst
+index d0c63a084fc8..01052b34f792 100644
+--- a/documentation/toaster-manual/reference.rst
++++ b/documentation/toaster-manual/reference.rst
+@@ -89,7 +89,9 @@ Use the Administration Interface
+ Access the administration interface through a browser by entering the
+ URL of your Toaster instance and adding "``/admin``" to the end of the
+ URL. As an example, if you are running Toaster locally, use the
+-following URL::
++following URL:
 +
 +.. code-block:: text
  
-    result: testname
+    http://127.0.0.1:8000/admin
  
-@@ -117,7 +119,9 @@ test. Here is what you have to do for each recipe:
-    script where you will refer to it using
-    :term:`SRC_URI`. Be sure ``run-ptest`` exits with 0 to mark it
-    as successfully executed otherwise will be marked as fail.
--   Here is an example that starts a test for ``dbus``::
-+   Here is an example that starts a test for ``dbus``:
+@@ -380,7 +382,9 @@ Checking Health
+ 
+ Before you use remote Toaster monitoring, you should do a health check.
+ To do this, ping the Toaster server using the following call to see if
+-it is still alive::
++it is still alive:
 +
-+   .. code-block:: shell
++.. code-block:: text
  
-       #!/bin/sh
-       cd test
-@@ -129,7 +133,9 @@ test. Here is what you have to do for each recipe:
+    http://host:port/health
  
- -  *Make sure the test prints at least one test result*: The execution of the
-    ``run-ptest`` script must result in at least one test result output on the
--   console, with the following format::
-+   console, with the following format:
+@@ -399,7 +403,9 @@ Determining Status of Builds in Progress
+ ----------------------------------------
+ 
+ Sometimes it is useful to determine the status of a build in progress.
+-To get the status of pending builds, use the following call::
++To get the status of pending builds, use the following call:
 +
-+   .. code-block:: text
++.. code-block:: text
  
-       result: testname
+    http://host:port/toastergui/api/building
  
-diff --git a/documentation/test-manual/reproducible-builds.rst b/documentation/test-manual/reproducible-builds.rst
-index 4e39cf3f79d8..f3ea8c3a7666 100644
---- a/documentation/test-manual/reproducible-builds.rst
-+++ b/documentation/test-manual/reproducible-builds.rst
-@@ -87,7 +87,9 @@ it always depends upon the paths it is built in.
-    classes, etc.
+@@ -434,7 +440,9 @@ Checking Status of Builds Completed
+ -----------------------------------
  
- To run our automated selftest, as we use in our CI on the Autobuilder, you can
--run::
-+run:
+ Once a build is completed, you get the status when you use the following
+-call::
++call:
++
++.. code-block:: text
+ 
+    http://host:port/toastergui/api/builds
+ 
+@@ -468,7 +476,9 @@ Determining Status of a Specific Build
+ --------------------------------------
+ 
+ Sometimes it is useful to determine the status of a specific build. To
+-get the status of a specific build, use the following call::
++get the status of a specific build, use the following call:
++
++.. code-block:: text
+ 
+    http://host:port/toastergui/api/build/ID
+ 
+@@ -556,7 +566,9 @@ example that assumes default repository and :term:`Build Directory` names:
+ 
+ If your Toaster database had only one build, the above
+ :ref:`toaster-manual/reference:``buildslist```
+-command would return something like the following::
++command would return something like the following:
++
++.. code-block:: text
+ 
+    1: qemux86 poky core-image-minimal
+ 
+@@ -566,7 +578,7 @@ command would return something like the following::
+ The ``builddelete`` command deletes data associated with a build. Access
+ the command as follows:
+ 
+-.. code-block::
++.. code-block:: console
+ 
+    $ bitbake/lib/toaster/manage.py builddelete build_id
+ 
+diff --git a/documentation/toaster-manual/setup-and-use.rst b/documentation/toaster-manual/setup-and-use.rst
+index c8ec8e91ee38..5bd3bb89be94 100644
+--- a/documentation/toaster-manual/setup-and-use.rst
++++ b/documentation/toaster-manual/setup-and-use.rst
+@@ -15,16 +15,22 @@ Toaster`" chapter, you are ready to start
+ Toaster.
+ 
+ Navigate to the root of your
+-:term:`Source Directory` (e.g. ``poky``)::
++:term:`Source Directory` (e.g. ``poky``):
 +
 +.. code-block:: console
  
-    $ oe-selftest -r reproducible.ReproducibleTests.test_reproducible_builds
+    $ cd poky
  
-diff --git a/documentation/test-manual/runtime-testing.rst b/documentation/test-manual/runtime-testing.rst
-index 951017c18c6f..9d84a9e86a72 100644
---- a/documentation/test-manual/runtime-testing.rst
-+++ b/documentation/test-manual/runtime-testing.rst
-@@ -56,7 +56,9 @@ In order to run tests, you need to do the following:
-          -  Ensure that your host has the package ``iptables`` installed.
- 
-          -  The package recipe ``qemu-helper-native`` is required to run
--            this script. Build the package using the following command::
-+            this script. Build the package using the following command:
+-Once in that directory, source the build environment script::
++Once in that directory, source the build environment script:
 +
-+            .. code-block:: console
++.. code-block:: console
  
-                $ bitbake qemu-helper-native
+    $ source oe-init-build-env
  
-@@ -230,7 +232,9 @@ The final thing you need to do when setting :term:`TEST_TARGET` to
-       TEST_TARGET = "SystemdbootTarget"
-       TEST_TARGET_IP = "192.168.2.3"
+ Next, from the :term:`Build Directory` (e.g. ``poky/build``), start Toaster
+-using this command::
++using this command:
++
++.. code-block:: console
  
--#. *Build your test image:* Use BitBake to build the image::
-+#. *Build your test image:* Use BitBake to build the image:
+    $ source toaster start
+ 
+@@ -33,7 +39,9 @@ as explained in section
+ ":ref:`toaster-manual/setup-and-use:using the toaster web interface`".
+ 
+ To access the Toaster web interface, open your favorite browser and
+-enter the following::
++enter the following:
++
++.. code-block:: text
+ 
+    http://127.0.0.1:8000
+ 
+@@ -42,7 +50,9 @@ Setting a Different Port
+ 
+ By default, Toaster starts on port 8000. You can use the ``WEBPORT``
+ parameter to set a different port. For example, the following command
+-sets the port to "8400"::
++sets the port to "8400":
++
++.. code-block:: console
+ 
+    $ source toaster start webport=8400
+ 
+@@ -69,7 +79,9 @@ Toaster environment. Before closing the environment, however, you should
+ allow a few minutes to ensure the complete transfer of its BitBake build
+ statistics to the Toaster database. If you have a separate Toaster web
+ server instance running, you can watch this command-line build's
+-progress and examine the results as soon as they are posted::
++progress and examine the results as soon as they are posted:
++
++.. code-block:: console
+ 
+    $ source toaster start noweb
+    $ bitbake target
+@@ -87,7 +99,9 @@ disabled. Doing so is useful for the following:
+ -  Allowing only local command-line builds to be captured into the
+    Toaster database.
+ 
+-Use the following command to set up Toaster without a build server::
++Use the following command to set up Toaster without a build server:
++
++.. code-block:: console
+ 
+    $ source toaster start nobuild webport=port
+ 
+@@ -101,11 +115,15 @@ to the network, specifically the IP address that your NIC uses to
+ connect to the network. You can also bind to all IP addresses the
+ computer supports by using the shortcut "0.0.0.0:port".
+ 
+-The following example binds to all IP addresses on the host::
++The following example binds to all IP addresses on the host:
++
++.. code-block:: console
+ 
+    $ source toaster start webport=0.0.0.0:8400
+ 
+-This example binds to a specific IP address on the host's NIC::
++This example binds to a specific IP address on the host's NIC:
++
++.. code-block:: console
+ 
+    $ source toaster start webport=192.168.1.1:8400
+ 
+@@ -147,13 +165,17 @@ superuser by following these steps:
+ #. If you used ``pip3``, which is recommended, to set up the Toaster
+    system dependencies, you need be sure the local user path is in your
+    ``PATH`` list. To append the pip3 local user path, use the following
+-   command::
++   command:
 +
 +   .. code-block:: console
  
-       $ bitbake core-image-sato
+       $ export PATH=$PATH:$HOME/.local/bin
  
-@@ -324,7 +328,9 @@ You can start the tests automatically or manually:
-       TESTIMAGE_AUTO = "1"
- 
-    Next, build your image. If the image successfully builds, the
--   tests run::
-+   tests run:
+ #. From the directory containing the Toaster database, which by default
+    is the :term:`Build Directory`, invoke the ``createsuperuser`` command from
+-   ``manage.py``::
++   ``manage.py``:
 +
 +   .. code-block:: console
  
-       $ bitbake core-image-sato
+       $ cd poky/build
+       $ ../bitbake/lib/toaster/manage.py createsuperuser
+@@ -167,14 +189,18 @@ superuser by following these steps:
+ #. Django prompts you to re-enter your password for verification.
  
-@@ -334,7 +340,9 @@ You can start the tests automatically or manually:
+ After completing these steps, the following confirmation message
+-appears::
++appears:
++
++.. code-block:: text
  
-       IMAGE_CLASSES += "testimage"
+    Superuser created successfully.
  
--   Next, use BitBake to run the tests::
-+   Next, use BitBake to run the tests:
+ Creating a superuser allows you to access the Django administration
+ interface through a browser. The URL for this interface is the same as
+ the URL used for the Toaster instance with "/admin" on the end. For
+-example, if you are running Toaster locally, use the following URL::
++example, if you are running Toaster locally, use the following URL:
++
++.. code-block:: text
+ 
+    http://127.0.0.1:8000/admin
+ 
+@@ -209,16 +235,22 @@ Be sure you meet the following requirements:
+ 
+ -  Use the Mysql database server.
+ 
+--  If you are using Ubuntu, run the following::
++-  If you are using Ubuntu, run the following:
 +
 +   .. code-block:: console
  
-       $ bitbake -c testimage image
+       $ sudo apt install apache2 libapache2-mod-wsgi-py3 mysql-server python3-pip libmysqlclient-dev
  
-@@ -408,7 +416,9 @@ If your image is already built, make sure the following are set in your
-    TEST_SERVER_IP = "IP-address-for-the-test-server"
+ -  If you are using Fedora or a RedHat distribution, run the
+-   following::
++   following:
++
++   .. code-block:: console
  
- You can then export the tests with the
--following BitBake command form::
-+following BitBake command form:
+       $ sudo dnf install httpd python3-mod_wsgi python3-pip mariadb-server mariadb-devel python3-devel
+ 
+--  If you are using openSUSE, run the following::
++-  If you are using openSUSE, run the following:
++
++   .. code-block:: console
+ 
+       $ sudo zypper install apache2 apache2-mod_wsgi-python3 python3-pip mariadb mariadb-client python3-devel
+ 
+@@ -228,19 +260,25 @@ Installation
+ Perform the following steps to install Toaster:
+ 
+ #.  Create toaster user and set its home directory to
+-    ``/var/www/toaster``::
++    ``/var/www/toaster``:
++
++    .. code-block:: console
+ 
+       $ sudo /usr/sbin/useradd toaster -md /var/www/toaster -s /bin/false
+       $ sudo su - toaster -s /bin/bash
+ 
+ #.  Checkout a copy of ``poky`` into the web server directory. You will
+-    be using ``/var/www/toaster``::
++    be using ``/var/www/toaster``:
++
++    .. code-block:: console
+ 
+       $ git clone https://git.yoctoproject.org/poky
+       $ git checkout &DISTRO_NAME_NO_CAP;
+ 
+ #.  Install Toaster dependencies using the ``--user`` flag which keeps the
+-    Python packages isolated from your system-provided packages::
++    Python packages isolated from your system-provided packages:
++
++    .. code-block:: console
+ 
+       $ cd /var/www/toaster/
+       $ pip3 install --user -r ./poky/bitbake/toaster-requirements.txt
+@@ -287,7 +325,9 @@ Perform the following steps to install Toaster:
+ 
+          STATIC_ROOT = '/var/www/toaster/static_files/'
+ 
+-#.  Add the database and user to the ``mysql`` server defined earlier::
++#.  Add the database and user to the ``mysql`` server defined earlier:
++
++    .. code-block:: console
+ 
+       $ mysql -u root -p
+       mysql> CREATE DATABASE toaster_data;
+@@ -296,7 +336,9 @@ Perform the following steps to install Toaster:
+       mysql> quit
+ 
+ #.  Get Toaster to create the database schema, default data, and gather
+-    the statically-served files::
++    the statically-served files:
++
++    .. code-block:: console
+ 
+       $ cd /var/www/toaster/poky/
+       $ ./bitbake/lib/toaster/manage.py migrate
+@@ -320,12 +362,16 @@ Perform the following steps to install Toaster:
+     the location of the Toaster :term:`Build Directory`. The Toaster
+     root directory ``TOASTER_DIR`` determines where the Toaster build
+     directory is created on the file system. In the example above,
+-    ``TOASTER_DIR`` is set as follows::
++    ``TOASTER_DIR`` is set as follows:
++
++    .. code-block:: text
+ 
+        /var/www/toaster/poky
+ 
+ 
+-    This setting causes the Toaster :term:`Build Directory` to be::
++    This setting causes the Toaster :term:`Build Directory` to be:
++
++    .. code-block:: text
+ 
+        /var/www/toaster/poky/build
+ 
+@@ -341,7 +387,9 @@ Perform the following steps to install Toaster:
+     from the Layer Index is complete.
+ 
+     To start the default Toaster Django web server with the Toaster
+-    database now in Mysql, use the standard start commands::
++    database now in Mysql, use the standard start commands:
++
++    .. code-block:: console
+ 
+       $ source oe-init-build-env
+       $ source toaster start
+@@ -352,16 +400,22 @@ Perform the following steps to install Toaster:
+ 
+ #.  Add an Apache configuration file for Toaster to your Apache web
+     server's configuration directory. If you are using Ubuntu or Debian,
+-    put the file here::
++    put the file here:
++
++    .. code-block:: text
+ 
+       /etc/apache2/conf-available/toaster.conf
+ 
+ 
+-    If you are using Fedora or RedHat, put it here::
++    If you are using Fedora or RedHat, put it here:
++
++    .. code-block:: text
+ 
+       /etc/httpd/conf.d/toaster.conf
+ 
+-    If you are using openSUSE, put it here::
++    If you are using openSUSE, put it here:
++
++    .. code-block:: text
+ 
+       /etc/apache2/conf.d/toaster.conf
+ 
+@@ -394,25 +448,31 @@ Perform the following steps to install Toaster:
+ 
+ 
+     If you are using Ubuntu or Debian, you will need to enable the config and
+-    module for Apache::
++    module for Apache:
++
++    .. code-block:: console
+ 
+       $ sudo a2enmod wsgi
+       $ sudo a2enconf toaster
+       $ chmod +x bitbake/lib/toaster/toastermain/wsgi.py
+ 
+     Finally, restart Apache to make sure all new configuration is loaded. For Ubuntu,
+-    Debian, and openSUSE use::
++    Debian, and openSUSE use:
++
++    .. code-block:: console
+ 
+       $ sudo service apache2 restart
+ 
+-    For Fedora and RedHat use::
++    For Fedora and RedHat use:
++
++    .. code-block:: console
+ 
+       $ sudo service httpd restart
+ 
+ #.  Prepare the systemd service to run Toaster builds. Here is a sample
+     configuration file for the service:
+ 
+-    .. code-block:: ini
++    .. code-block:: systemd
+ 
+       [Unit]
+       Description=Toaster runbuilds
+@@ -429,7 +489,9 @@ Perform the following steps to install Toaster:
+ 
+     Prepare the ``runbuilds-service.sh`` script that you need to place in the
+     ``/var/www/toaster/poky/bitbake/lib/toaster/`` directory by setting
+-    up executable permissions::
++    up executable permissions:
++
++    .. code-block:: shell
+ 
+       #!/bin/bash
+ 
+@@ -441,12 +503,16 @@ Perform the following steps to install Toaster:
+       source ../bitbake/bin/toaster $1 noweb
+       [ "$1" == 'start' ] && /bin/bash
+ 
+-#.  Run the service::
++#.  Run the service:
++
++    .. code-block:: console
+ 
+        $ sudo service runbuilds start
+ 
+     Since the service is running in a detached screen session, you can
+-    attach to it using this command::
++    attach to it using this command:
++
++    .. code-block:: console
+ 
+        $ sudo su - toaster
+        $ screen -rS runbuilds
+diff --git a/documentation/toaster-manual/start.rst b/documentation/toaster-manual/start.rst
+index 2d6474852a89..bb42f296b585 100644
+--- a/documentation/toaster-manual/start.rst
++++ b/documentation/toaster-manual/start.rst
+@@ -16,7 +16,9 @@ Before you can use Toaster, you need to first set up your build system
+ to run the Yocto Project. To do this, follow the instructions in the
+ ":ref:`dev-manual/start:preparing the build host`" section of
+ the Yocto Project Development Tasks Manual. For Ubuntu/Debian, you might
+-also need to do an additional install of pip3. ::
++also need to do an additional install of pip3.
 +
 +.. code-block:: console
  
-    $ bitbake image -c testexport
+    $ sudo apt install python3-pip
  
-@@ -416,7 +426,9 @@ Exporting the tests places them in the :term:`Build Directory` in
- ``tmp/testimage/``\ image, which is controlled by the :term:`TEST_EXPORT_DIR`
- variable.
+@@ -35,17 +37,23 @@ Install Toaster Packages
+ ------------------------
  
--You can now run the tests outside of the build environment::
-+You can now run the tests outside of the build environment:
+ You need to install the packages that Toaster requires. Use this
+-command::
++command:
 +
 +.. code-block:: console
  
-    $ cd tmp/testimage/image
-    $ ./oe-test runtime
-@@ -433,12 +445,16 @@ Here is a complete example that shows IP addresses and uses the
-    TEST_TARGET_IP = "192.168.7.2"
-    TEST_SERVER_IP = "192.168.7.1"
+    $ pip3 install --user -r bitbake/toaster-requirements.txt
  
--Use BitBake to export the tests::
-+Use BitBake to export the tests:
+ The previous command installs the necessary Toaster modules into a local
+ Python 3 cache in your ``$HOME`` directory. The caches is actually
+ located in ``$HOME/.local``. To see what packages have been installed
+-into your ``$HOME`` directory, do the following::
++into your ``$HOME`` directory, do the following:
 +
 +.. code-block:: console
  
-    $ bitbake core-image-sato -c testexport
+    $ pip3 list installed --local
  
- Run the tests outside of
--the build environment using the following::
-+the build environment using the following:
+-If you need to remove something, the following works::
++If you need to remove something, the following works:
 +
 +.. code-block:: console
  
-    $ cd tmp/testimage/core-image-sato
-    $ ./oe-test runtime
-@@ -579,7 +595,9 @@ data:
- 
- Here is an example JSON file that handles test "foo" installing
- package "bar" and test "foobar" installing packages "foo" and "bar".
--Once the test is complete, the packages are removed from the DUT::
-+Once the test is complete, the packages are removed from the DUT:
-+
-+.. code-block:: json
- 
-      {
-          "foo": {
-diff --git a/documentation/test-manual/understand-autobuilder.rst b/documentation/test-manual/understand-autobuilder.rst
-index 8a76072f6550..acb15dabf08f 100644
---- a/documentation/test-manual/understand-autobuilder.rst
-+++ b/documentation/test-manual/understand-autobuilder.rst
-@@ -20,7 +20,9 @@ each of those targets on a separate buildbot worker. To understand the
- configuration, you need to look at the entry on ``config.json`` file
- within the :yocto_git:`yocto-autobuilder-helper </yocto-autobuilder-helper>`
- repository. The targets are defined in the ``overrides`` section, a quick
--example could be ``qemux86-64`` which looks like::
-+example could be ``qemux86-64`` which looks like:
-+
-+.. code-block:: json
- 
-    "qemux86-64" : {
-          "MACHINE" : "qemux86-64",
-@@ -33,7 +35,9 @@ example could be ``qemux86-64`` which looks like::
-    }
- 
- And to expand that, you need the ``arch-qemu`` entry from
--the ``templates`` section, which looks like::
-+the ``templates`` section, which looks like:
-+
-+.. code-block:: json
- 
-    "arch-qemu" : {
-          "BUILDINFO" : true,
-@@ -276,18 +280,24 @@ The standard ``config.json`` minimally attempts to allow substitution of
- the paths. The Helper script repository includes a
- ``local-example.json`` file to show how you could override these from a
- separate configuration file. Pass the following into the environment of
--the Autobuilder::
-+the Autobuilder:
-+
-+.. code-block:: console
- 
-    $ ABHELPER_JSON="config.json local-example.json"
- 
- As another example, you could also pass the following into the
--environment::
-+environment:
-+
-+.. code-block:: console
- 
-    $ ABHELPER_JSON="config.json /some/location/local.json"
- 
- One issue users often run into is validation of the ``config.json`` files. A
- tip for minimizing issues from invalid JSON files is to use a Git
- ``pre-commit-hook.sh`` script to verify the JSON file before committing
--it. Create a symbolic link as follows::
-+it. Create a symbolic link as follows:
-+
-+.. code-block:: console
- 
-    $ ln -s ../../scripts/pre-commit-hook.sh .git/hooks/pre-commit
+    $ pip3 uninstall PackageNameToUninstall
 -- 
 2.50.0.173.g8b6f19ccfc3a
 
