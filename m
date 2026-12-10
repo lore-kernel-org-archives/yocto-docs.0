@@ -1,61 +1,61 @@
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12330.1796869214768158066
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12376.1796869211084850685
  for <docs@lists.yoctoproject.org>;
- Wed, 09 Dec 2026 18:20:14 -0800
+ Wed, 09 Dec 2026 18:20:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=cVcREMx4;
- spf=pass (domain: gmail.com, ip: 209.85.219.42, mailfrom: twoerner@gmail.com)
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921cf98f9e4so723146d6.3
-        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:14 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FR1k6wXm;
+ spf=pass (domain: gmail.com, ip: 209.85.219.53, mailfrom: twoerner@gmail.com)
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921e822b7f1so20865986d6.3
+        for <docs@lists.yoctoproject.org>; Wed, 09 Dec 2026 18:20:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869214; x=1797474014; darn=lists.yoctoproject.org;
+        d=gmail.com; s=20260707; t=1796869210; x=1797474010; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=rsodz73mpxAETYfxODFpG1lN61jgGri6XdlHUJB/YJE=;
-        b=cVcREMx4WFLAWO/pJXP/FPq1hBFLOmUm4BIsFJMnEilLv7tb27LFcbNMPRx6l5DLKU
-         CNVVqValxw5BWJDJedmnigcti2Rij3GJcUjU8dgUo0Xw3NgtS7CMjKFNypjQUr9T/NT9
-         DJAmpkGC5DQsSD7KO3Qi1qFnkdBb0PHP4rkzUDlkeoxVGEPr5hBec9CR50hoDaeZRLRx
-         N0UclbO4lNoE6a6cu4CqjBQfFP+n4BKW5SjgSaTN2hEeQygAre207L5sn2Xlovow71hk
-         ihWyFQynSz52FpX5Vv7ELVV0fS+9YFKP0Sue6wOOKTa5by4VBQTC+8TPRpydqGfT+V+/
-         DcAg==
+        bh=/oFj7SdfV34CJXDqAHidcbfjaupxk6OpwfttJH8bUlo=;
+        b=FR1k6wXmrBT7XuQypcYBDuCQqtlz5VCx/+aHrmq70AwPjH6gDRBIl7kvvqn9GwPZ88
+         4Lcps2l2lq3A4pQbLKngICUxxftu6qDW+aGyUhu3o0E/rDY4unDXN8IYDQGENJ9DBcTj
+         8yXsld9qFKfig/Fy3plHfL8qMVPq4q2yJgEe9dkxjntbtWXoSwxO1hnFRyaLXkA0JmzU
+         dgXxCAIG3B25F94YJcU4AaGlwxRsuDXxA7dHQvqWqltGmFNXyiyxyK2Js9ja9v15DXQ6
+         U7+poIA6fj9KSlyw1D7r5ZLZBKOr6omgPo1mhDPKf3Q6QI4RdzMFgttd0lsVQKf+Ed/r
+         QhhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869214; x=1797474014;
+        d=1e100.net; s=20260707; t=1796869210; x=1797474010;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=rsodz73mpxAETYfxODFpG1lN61jgGri6XdlHUJB/YJE=;
-        b=qBKjqG84DKIfbGZ8473zN2HRx7ViZKck2FGuoM02APOSyN8Fa9+AUwk072JBFU4tUh
-         5sKyyprhr5Z+FTs63KRes1lnB4mT65VR2UQXPgA7+MrDad8RHbBkf5PVCcwUorbH+gcK
-         l6MdRrH/FIRUNhjzy7R8U4WkcQF3FtBJI7D4GRQM7yR19wvENv6KkzprvgGi8EmCHR8g
-         it0RqBwKSCeaC91i/gOSLp2XCZzcx1JQfSNoXrB7oDsxFp1Umio6mGpnFao0Ju4UdtpC
-         RYF2UCEnvxi1php5QbQf4kfknRbipTSZW/F2vZ/9PwbLRcqlLhVsB5I2WtY6+pB+bDVw
-         rDLw==
-X-Gm-Message-State: APuU4Z/LXmRGIV9xXOfgr8vxd1UbSDpNjAE2qHeusIii1bTUcrJP9BYx
-	cpw8swjoN7apWs0EKrz3hzabTNlz2KYLKjOScguVUyxYpgPkfFtq0Z17cV2B1A==
-X-Gm-Gg: AZFdTZfmjGSzwFwUsYgixmncHewvO8SIg/sc8mfWu5EN5D5imtrFWvIKte9Z3F9xZST
-	/6JMeo0nsHMMzm706GGf6Hj9Xcnr26/uoj55Ti5DAbehSAmwvfWUAlV+oTllu0PcWx+LpiOAEPb
-	U4SJX95orDIGirpc/h16raSps1a1sGpgvJ2HsGPNcTh9KvW1SDUNZNljClgmxpQW/mWw6SN+Y2x
-	Fdg75cel/qP8Jeussfzhj0/AjIO4Vq6d11YouQdayOqByMpd7t/S6DIFHb29KtihfkzIC0nJzzX
-	pljQmHAPK34Y63iavxXP1ktyIkqKVlsX2vwrdad+HbQ2CVMCwm+KlwEuPVvqqlLeL0qwdEuSPra
-	2gw2sFxQTQ8S1+Md+PWYshUXvYay4zo15wBG8nWY+703OMDx39Zlv0NIeQ58CScsnxtmWweZ3fV
-	KViqySjyQqojovZx7DZZYx40TcTjiFjTvT265vaCfH4Sq1QXgZHc8cWqROKwqVrsbY8CeBgOsAf
-	9mrxtP/+M+Nmpj9tkhO5F/qescqJ1NoausNR6Sl/u4933okMszBL64AI/TUnl/rlG+/7AXLfok4
-	XNJMI6TyVnP02vE8IwcmdONGjd4TlaBvNJz+YmvejG6G3Jkqk97tYy3KB+uaTw6ZDXUa1edisJe
-	57rc74IO+ToTie8yVOht3eAlFfdx3sV8=
-X-Received: by 2002:a05:622a:4007:b0:55e:2d5e:8fe3 with SMTP id d75a77b69052e-55e7da2538emr63867801cf.40.1796869213596;
-        Wed, 09 Dec 2026 18:20:13 -0800 (PST)
+        bh=/oFj7SdfV34CJXDqAHidcbfjaupxk6OpwfttJH8bUlo=;
+        b=YtkO0bxM4tfjqwcPBl6vpmRxvCNFP2g5A00hpnTIcyjWMTDkYQG9RElvnM7ZYErg45
+         Azc1vCMNiHO2VeQwnFexCL2Wzx6s+0hd2VjdijaCeL+k/OCgEMAiDSQ72Xy5mxsnCAEz
+         dUQrIJc6UUvfvd21OszgVANskLOE28fysrjbTZLomuRhFQ6ZJ8x7DfieuxPF86m+Fdpa
+         Ym14/REFJbPcGfOCQaD+oCe5+udlMvw3v3315FEE3WEf1lX/ks6eQ55/2Nq32N15MUSg
+         fz5EmnNOOUeN/VrN1YKuENfeEYf6xGFSN9HDc1o67wxLa0fDRMbIdrBnRh+/Vmk5D2KW
+         umhA==
+X-Gm-Message-State: AB4q+uEJHvjV8/m3OhpfXRPj5zXWQZVaRBVoRoAKXH7rbO/E7ulH4ySq
+	zbK4r34K+S2DDjB9MmO2AN1cY04wiH3AHNvmnWPAGp6tLsVQTMdYmaDqz0Ik7Q==
+X-Gm-Gg: AZFdTZcbm7FvbRo/1zus0yZp7XeySOVnaoEbcg/lgXA5Oc+Vi9Dbnb+wdC9Z2doGK5+
+	rKl/4poz5tAwGIi489MoQvikr6OeOptX65kFpfcpvltWwoA4+xhD4KUcSeqzAhFAyLmyRtskE1/
+	QYPLDc694vZvyvK353C1bsVV5uPND1W70p6YOIXQIIrC/z5Bzza7tRQuq/yLKGNqMDeTTIHtiRx
+	urYSH9OFqBVaTAQd9MxWqgaF5uIvcYw2fRgpjPIS+xwJh4T0sC2I2jrQxCG1mZyXZomao0sQibY
+	WQKFm6t4QU0agKUQpHx2L4IAhjLBgHvyD6VQS0m1p72PXbDtIibBQe8m0nNhzQa3ReMXCGr9NkE
+	Y1hjsZzyfi88v2CyfjF62AA4XLpyRQCg3AjX+6mXOEOKvOTWTZR523QwFVvMqPrqvwzx+0CY2AH
+	Kc6B9W56x/KmzN+sRHqbeu66xpwI6aaJ2eAjeZ0ZFOZ0T/3sD1qXxPKXsz3ib+o01Xcjmv+FTfB
+	wNnzmd7n6Gjan2vKnG0MeiIYcY4UsmU10q+9LWM1rvIqekLFMe602dBVh+YCiohA11EfWZ69DJN
+	nDCh05M4KYoHRI0Uft4QJrt23aX1CzvuUJyFv3vX0BJTS11XrOPhuEOMPPa2tOr5SPiDI3CUtwp
+	eP0NQV3tFikSzALeKlERR5jcou9uKOhm33xpIuoBRJsZQsAIuKy4h
+X-Received: by 2002:a05:6214:250e:b0:921:1090:2dbb with SMTP id 6a1803df08f44-923c36e7630mr76238296d6.22.1796869209852;
+        Wed, 09 Dec 2026 18:20:09 -0800 (PST)
 Return-Path: <twoerner@gmail.com>
 Received: from localhost.localdomain (pppoe-209-91-167-254.vianet.ca. [209.91.167.254])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.12
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31570f4sm31500196d6.23.2026.12.09.18.20.08
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:20:12 -0800 (PST)
+        Wed, 09 Dec 2026 18:20:08 -0800 (PST)
 From: Trevor Woerner <twoerner@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH v2 04/18] bsp-manual: state the language of the blocks that are not BitBake
-Date: Wed,  9 Dec 2026 21:19:40 -0500
-Message-ID: <20261210021957.659483-5-twoerner@gmail.com>
+Subject: [PATCH v2 01/18] docs: show the prompt on commands that lack one
+Date: Wed,  9 Dec 2026 21:19:37 -0500
+Message-ID: <20261210021957.659483-2-twoerner@gmail.com>
 X-Mailer: git-send-email 2.51.3
 In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
 References: <20261210021957.659483-1-twoerner@gmail.com>
@@ -63,244 +63,80 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 10 Dec 2026 02:20:18 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10938
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10935
 Content-Type: text/plain; charset="utf-8"
 
-The manuals are moving to a default of bitbake for code blocks, so a
-BitBake block needs no language and every other block needs one. This
-gives the blocks in this manual that are not BitBake their language.
+A few commands the reader runs on the host are shown without the "$ "
+prompt the manuals use for commands, so they cannot be shown as console
+sessions. Add it.
 
 AI-Generated: codex/claude-opus 5.5 (xhigh)
 Signed-off-by: Trevor Woerner <twoerner@gmail.com>
 ---
 changes in v2:
-- no change
+- new: lets those commands be shown as console, as asked in review
 ---
- documentation/bsp-manual/bsp.rst | 80 ++++++++++++++++++++++++--------
- 1 file changed, 60 insertions(+), 20 deletions(-)
+ documentation/dev-manual/qemu.rst      | 4 ++--
+ documentation/ref-manual/classes.rst   | 4 ++--
+ documentation/ref-manual/variables.rst | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/documentation/bsp-manual/bsp.rst b/documentation/bsp-manual/bsp.rst
-index 372f6ea1a882..38afab5a0e9e 100644
---- a/documentation/bsp-manual/bsp.rst
-+++ b/documentation/bsp-manual/bsp.rst
-@@ -26,7 +26,9 @@ A BSP consists of a file structure inside a base directory.
- Collectively, you can think of the base directory, its file structure,
- and the contents as a BSP layer. Although not a strict requirement, BSP
- layers in the Yocto Project use the following well-established naming
--convention::
-+convention:
-+
-+.. code-block:: text
+diff --git a/documentation/dev-manual/qemu.rst b/documentation/dev-manual/qemu.rst
+index d7e0b2f2f44f..80cef97c6875 100644
+--- a/documentation/dev-manual/qemu.rst
++++ b/documentation/dev-manual/qemu.rst
+@@ -208,7 +208,7 @@ using an NFS server.
  
-    meta-bsp_root_name
+    .. code-block:: none
  
-@@ -58,7 +60,9 @@ Each repository is a BSP layer supported by the Yocto Project (e.g.
- ``meta-raspberrypi`` and ``meta-intel``). Each of these layers is a
- repository unto itself and clicking on the layer name displays two URLs
- from which you can clone the layer's repository to your local system.
--Here is an example that clones the Raspberry Pi BSP layer::
-+Here is an example that clones the Raspberry Pi BSP layer:
-+
-+.. code-block:: console
+-      runqemu-extract-sdk ./tmp/deploy/images/qemux86-64/core-image-sato-qemux86-64.tar.bz2 test-nfs
++      $ runqemu-extract-sdk ./tmp/deploy/images/qemux86-64/core-image-sato-qemux86-64.tar.bz2 test-nfs
  
-    $ git clone https://git.yoctoproject.org/meta-raspberrypi
+ #. *Start QEMU:* Once you have extracted the file system, you can run
+    ``runqemu`` normally with the additional location of the file system.
+@@ -218,7 +218,7 @@ using an NFS server.
  
-@@ -173,7 +177,9 @@ section.
-    #. *Navigate to Your Source Directory:* Typically, you set up the
-       ``meta-intel`` Git repository next to the other layers in your build.
+    .. code-block:: none
  
--   #. *Clone the Layer:* ::
-+   #. *Clone the Layer:*
-+
-+      .. code-block:: console
+-      runqemu qemux86-64 ./test-nfs
++      $ runqemu qemux86-64 ./test-nfs
  
-          $ git clone https://git.yoctoproject.org/meta-intel.git
-          Cloning into 'meta-intel'...
-@@ -186,7 +192,9 @@ section.
+ .. note::
  
-    #. *Check Out the Proper Branch:* The branch you check out for
-       ``meta-intel`` must match the same branch you are using for the
--      Yocto Project release (e.g. ``&DISTRO_NAME_NO_CAP;``)::
-+      Yocto Project release (e.g. ``&DISTRO_NAME_NO_CAP;``):
-+
-+      .. code-block:: console
+diff --git a/documentation/ref-manual/classes.rst b/documentation/ref-manual/classes.rst
+index 42daa6a3c93f..9e1f5b485ff3 100644
+--- a/documentation/ref-manual/classes.rst
++++ b/documentation/ref-manual/classes.rst
+@@ -456,7 +456,7 @@ the main :ref:`ref-classes-cmake` class by default.
+ One use case is the execution of cross-compiled unit tests with CTest on the build
+ machine. If ``CMAKE_CROSSCOMPILING_EMULATOR`` is configured::
  
-          $ cd meta-intel
-          $ git checkout -b &DISTRO_NAME_NO_CAP; remotes/origin/&DISTRO_NAME_NO_CAP;
-@@ -206,7 +214,9 @@ section.
-    The process is identical to the process used for the ``meta-intel``
-    layer except for the layer's name. For example, if you determine that
-    your hardware most closely matches the ``meta-raspberrypi``, clone
--   that layer::
-+   that layer:
-+
-+   .. code-block:: console
+-   cmake --build --target test
++   $ cmake --build --target test
  
-       $ git clone https://git.yoctoproject.org/meta-raspberrypi
-       Cloning into 'meta-raspberrypi'...
-@@ -220,7 +230,9 @@ section.
- #. *Initialize the Build Environment:* While in the :term:`Source Directory`,
-    run the :ref:`structure-core-script` environment setup
-    script located in :term:`OpenEmbedded-Core (OE-Core)` to define the OpenEmbedded
--   build environment on your build host. ::
-+   build environment on your build host.
-+
-+   .. code-block:: console
+ works transparently with QEMU user-mode.
  
-       $ source layers/openembedded-core/oe-init-build-env
+@@ -797,7 +797,7 @@ Here is an example that uses this class in an image recipe::
+ Here is an example that adds two users named "tester-jim" and "tester-sue" and assigns
+ passwords. First on host, create the (escaped) password hash::
  
-@@ -267,7 +279,9 @@ Project. For that list of requirements, see the
+-   printf "%q" $(mkpasswd -m sha256crypt tester01)
++   $ printf "%q" $(mkpasswd -m sha256crypt tester01)
  
- Below is the typical directory structure for a BSP layer. While this
- basic form represents the standard, realize that the actual layout for
--individual BSPs could differ. ::
-+individual BSPs could differ.
-+
-+.. code-block:: text
+ The resulting hash is set to a variable and used in ``useradd`` command parameters::
  
-    meta-bsp_root_name/
-    meta-bsp_root_name/bsp_license_file
-@@ -445,7 +459,9 @@ The following sections describe each part of the proposed BSP format.
- License Files
- -------------
+diff --git a/documentation/ref-manual/variables.rst b/documentation/ref-manual/variables.rst
+index 3b15fe32a32a..b99449984603 100644
+--- a/documentation/ref-manual/variables.rst
++++ b/documentation/ref-manual/variables.rst
+@@ -2944,7 +2944,7 @@ system and gives an overview of their function and contents.
+       Here is an example that adds two users named "tester-jim" and "tester-sue" and assigns
+       passwords. First on host, create the (escaped) password hash::
  
--You can find these files in the BSP Layer at::
-+You can find these files in the BSP Layer at:
-+
-+.. code-block:: text
+-         printf "%q" $(mkpasswd -m sha256crypt tester01)
++         $ printf "%q" $(mkpasswd -m sha256crypt tester01)
  
-    meta-bsp_root_name/bsp_license_file
- 
-@@ -463,7 +479,9 @@ section in the Yocto Project Development Tasks Manual.
- README File
- -----------
- 
--You can find this file in the BSP Layer at::
-+You can find this file in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/README
- 
-@@ -478,7 +496,9 @@ name of the BSP maintainer with his or her contact information.
- README.sources File
- -------------------
- 
--You can find this file in the BSP Layer at::
-+You can find this file in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/README.sources
- 
-@@ -497,7 +517,9 @@ used to generate the images that ship with the BSP.
- Pre-built User Binaries
- -----------------------
- 
--You can find these files in the BSP Layer at::
-+You can find these files in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/binary/bootable_images
- 
-@@ -520,7 +542,9 @@ information on the Metadata.
- Layer Configuration File
- ------------------------
- 
--You can find this file in the BSP Layer at::
-+You can find this file in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/conf/layer.conf
- 
-@@ -532,7 +556,9 @@ more information.
- Hardware Configuration Options
- ------------------------------
- 
--You can find these files in the BSP Layer at::
-+You can find these files in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/conf/machine/*.conf
- 
-@@ -570,7 +596,9 @@ configuration file. For example, the Raspberry Pi BSP
- Miscellaneous BSP-Specific Recipe Files
- ---------------------------------------
- 
--You can find these files in the BSP Layer at::
-+You can find these files in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/recipes-bsp/*
- 
-@@ -580,7 +608,9 @@ Raspberry Pi BSP, there is the ``formfactor_%.bbappend`` file, which
- is an append file used to augment the recipe that starts the build.
- Furthermore, there are machine-specific settings used during the build
- that are defined by the ``machconfig`` file further down in the
--directory. Here is the ``machconfig`` file for the Raspberry Pi BSP::
-+directory. Here is the ``machconfig`` file for the Raspberry Pi BSP:
-+
-+.. code-block:: shell
- 
-    HAVE_TOUCHSCREEN=0
-    HAVE_KEYBOARD=1
-@@ -600,7 +630,9 @@ directory. Here is the ``machconfig`` file for the Raspberry Pi BSP::
- Display Support Files
- ---------------------
- 
--You can find these files in the BSP Layer at::
-+You can find these files in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/recipes-graphics/*
- 
-@@ -611,7 +643,9 @@ to support a display are kept here.
- Linux Kernel Configuration
- --------------------------
- 
--You can find these files in the BSP Layer at::
-+You can find these files in the BSP Layer at:
-+
-+.. code-block:: text
- 
-    meta-bsp_root_name/recipes-kernel/linux/linux*.bbappend
-    meta-bsp_root_name/recipes-kernel/linux/*.bb
-@@ -655,7 +689,9 @@ in the Yocto Project Linux Kernel Development Manual.
- An alternate scenario is when you create your own kernel recipe for the
- BSP. A good example of this is the Raspberry Pi BSP. If you examine the
- ``recipes-kernel/linux`` directory in that layer you see the following
--Raspberry Pi-specific recipes and associated files::
-+Raspberry Pi-specific recipes and associated files:
-+
-+.. code-block:: text
- 
-    files/
-    linux-raspberrypi_6.12.bb
-@@ -995,14 +1031,18 @@ also supports several other machines:
-    directory.
- 
- #. Create and place the new ``interfaces`` configuration file in the
--   BSP's layer here::
-+   BSP's layer here:
-+
-+   .. code-block:: text
- 
-       meta-xyz/recipes-core/init-ifupdown/files/xyz-machine-one/interfaces
- 
-    .. note::
- 
-       If the ``meta-xyz`` layer did not support multiple machines, you would place
--      the interfaces configuration file in the layer here::
-+      the interfaces configuration file in the layer here:
-+
-+      .. code-block:: text
- 
-          meta-xyz/recipes-core/init-ifupdown/files/interfaces
+       The resulting hash is set to a variable and used in ``useradd`` command parameters::
  
 -- 
 2.50.0.173.g8b6f19ccfc3a
