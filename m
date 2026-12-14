@@ -1,190 +1,259 @@
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8842.1796984362217946978
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77489.1797261640026517788
  for <docs@lists.yoctoproject.org>;
- Fri, 11 Dec 2026 02:19:22 -0800
+ Mon, 14 Dec 2026 07:20:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=MsWuB5eQ;
- spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6871040BE0;
-	Fri, 11 Dec 2026 10:19:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796984361;
-	b=Pfk6SKsdSisAmsTBlYEK/0QzD/PuHptT2QQYxAaEjuKRW01zqhTJD3MF6pqYJUT3LDMS
-	 Tho11hUufKwDmK4RQThVeH6ITrll5zII0Z/9pS71cwwoPIVr2f0368Um0jqVcD9pJaQGl
-	 DaFVnJwa0eDke9/JQPBkA/HqtapeVXWpXdAVxcvoE3zA8t9LVI6Yv+X9UaabNYbrKQLY5
-	 cMiIJxHT6pyvMa+OztJdk6+NAjzYAwHxI0zrgObfijW6sPt2QFpjruRMCYMctoFInsZ0o
-	 kjzD5LMb5nrjRb3rJiEowZuWBRA9rHHJ81OYSfVlmG+ATGMKAOxMfwfFVzgULsNv8sw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796984361;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Tqeh4hC7/7ckJVyCHd/lNn/5l5cokbSoyWqPoNSXUoo=;
-	b=gIXKolB4gCoB1YzBamTqPzJJbZ0osPvMx1dJjQ/TScwszplO63ur4CymboLsopx+oJRf
-	 cLQK0L6Ibd6kAy0+6wobfqaQlRwh52awrYp1Av2HBRAXUV090lrJMRX1C2/L7cLqqOzSV
-	 bkZRUyntoXU9J1d6R1LccH5+RgvR2XnV/mvklQAI26ScAQLe0T5DFcAmLLPPVNt0MzjAK
-	 +MyXRT0XKcvN5qyUXBLzrHUEkkcTpxDKRoPlNKhjKLQKNtJKA8esJxcFHfoe/qxoP6diq
-	 +mFWdw4R/NLkVZ/G1HgSeO5gNjXOU3aBay/LTgPKuiOH/eFvApjcAl7K1iLnlZXKbAg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B326B1F0092B;
-	Fri, 11 Dec 2026 10:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984361;
-	bh=Tqeh4hC7/7ckJVyCHd/lNn/5l5cokbSoyWqPoNSXUoo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MsWuB5eQeJuktA2ld2edT47XPhgZqLh39DZtBiklrQzCdOzDu1RLS8lDbEKeNWlqT
-	 KqrfQNiqVpbEW3QlBtyxCSsy74LWEDvRvbk2IOujeclWS1H1Z3eS6fJgJEXG//TMRM
-	 /B5a0pZ42jziqIg2d4T8wBW6knWmLCH5JvdirxgHwF6NEQNmgWY8npGEisYDYu4wT9
-	 69sp9lkkBLDhQ0gLb1HwBlXV2KoaTYnHhfZOs/WpLdTkLw9a+EMlooQY8HtRzutX6V
-	 a3EaTbUyfiGvp0I2i6+QM90+hiC1rmWl988kS5IKcDq6AEj0sRG/nCcXZONLPklriV
-	 gLdUV5+DWrQuw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 136FA52785;
-	Fri, 11 Dec 2026 10:19:20 +0000 (UTC)
-From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Fri, 11 Dec 2026 11:19:17 +0100
-Subject: [PATCH v3] contributor-guide/submit-changes.rst: document sending
- patches via B4 Relay
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=q2AGb75M;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C7D064E419B3;
+	Mon, 14 Dec 2026 15:20:37 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EE0060223;
+	Mon, 14 Dec 2026 15:20:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E0D48103C1BA2;
+	Mon, 14 Dec 2026 16:20:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797261637; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=ugGW7pHm376Iy22i0Y9B+8zhY4yrOdnCKi7v5Y3M8hY=;
+	b=q2AGb75Ma8UOqvW/ElmK0BSS5HMMcoyOISS5udMRWTPEORLd34411/1ShqqzECRs01Twi+
+	aYrA9HqvOgc2Yro/J4f8XFWI3RrvFcalkPuFWHrHR4fx2n7OaORipxsnKe8MTpVSyZWiI4
+	zb5UIJkJCeu3AqM5m25s57C2bdIRfl+9lv4+eebLd8PN3SXwENcPYgt/g9XYSsbRMW7fVA
+	+WTWcAsbF5inFjpaT7Aw2hQsRJjmfoJCt4GxCMayC2AKo0EnRbVxknn/fuBvPuNyjYoIj3
+	rwMmfYXXTludTUtDREsRO4S2BOpxJw9X/DXaQHIhtyHxQ+ZwAfrbeghIOGs8cA==
+From: Antonin Godard <antonin.godard@bootlin.com>
+Date: Mon, 14 Dec 2026 16:20:24 +0100
+Subject: [PATCH] doc: link Fetchers section from SRC_URI
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-send-v3-1-324103733d2a@ericsson.com>
-X-B4-Tracking: v=1; b=H4sIACXOG2sC/3WOzQ7CIBAGX8VwFgNb3FZPvofxUH60mAiGrUTT9
- N2FetN4/JKZ2Z0YueQdsf1qYsllTz6GMpr1ipmhDxfHvS2bgQCUIFquFScXLDeoeyWEgm0nWKH
- vyZ39cykdT59ND311Zqx6JQZPY0yv5VSWlfutZsklV7qVnUELEnaH8p4himFj4o3VcIY/KhRVt
- BYbUBZR4pc6z/MbbRiYfu4AAAA=
-X-Change-ID: 20261207-b4-send-c6ba40042580
-To: docs@lists.yoctoproject.org
-Cc: paul@pbarker.dev, Daniel Turull <daniel.turull@ericsson.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796984359; l=6583;
- i=daniel.turull@ericsson.com; s=20261207; h=from:subject:message-id;
- bh=k9kdwRjcb5lnLwFsVu3WzEMcuZktXGyPZMm0pNhzwX8=;
- b=RUgzC+VaylGMN9nfDMAi57b7z2/2MaoAs/eI8/uS2uynBersiwFPRw93lE4KXVI0msLqTN7nj
- a8R+C6zgiSsAE0U8f3wRXb0yLpDiaYXI34gzqzQ5m0VP7tr/kILtp+W
-X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
- pk=l8i3k/nkhhRRjA9MQqkvGuAzDX0l+jUmpNHcDq0yc1Q=
-X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261207
- with auth_id=1774
-X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
-Reply-To: daniel.turull@ericsson.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-dedup-fetchers-docs-v1-1-255415bb8f6a@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxG4asgz7WUZEhVroIYIP5TzAAohqoS4
+ u5N2/Eb3jvJUBRGbXNSwUtN16XC3xpK07A8wSrVFFyIPrgHC+TYOGNPE4qxrMl49DFIvMvgslA
+ tt4Ks79+16/+2Y5yR9u+KrusDj8OcoHcAAAA=
+X-Change-ID: 20261209-dedup-fetchers-docs-b162d67da0fd
+To: bitbake-devel@lists.openembedded.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8986;
+ i=antonin.godard@bootlin.com; h=from:subject:message-id;
+ bh=gJyft18L+NfASRrqixxw7CAA5miKzjeu+Sm582G2U9o=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrIAk8dEjstc5MPy0xLD6+kdE4kG7+W73FzwaRD
+ mUKC3ALc3SJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayAJPAAKCRDRgEFAKaOo
+ NrhCEACV/h6S+T5ExUiknl6Q4HzthstI+dJulx9NuwzB3v2M+63Y3atsis4e6Q6IQs2mUoWyzf/
+ cB4LJ+yMeOrIFJ4wPh34gtdJv9ZqsINWSjWnF5sihXnAGQ/x2W8kzv04TrtHPmUvCuJK+SH997Y
+ /ES2WIDJ3NT24xuwvh4Tp5xL+pgOkjobzbCM5Yb4qJBcRIiJltxfV2ZnYcTZDEqmIkQTTuBDKqi
+ wldJW5q/Hso93JPqRwd+OARUjg1tFtvMMdqJTMBPW4teM0Lch+nYgRNq0IlohAhv1wRrBcGm1xl
+ mxAtQAGcPj9AKBDj4/rABqjzeauXtoRe0pecirmddydVE9OqwHCdsWqDaDyciYWjZWFJhnkw3Es
+ vd3/3+ndh0mHXyeNvwcaDNNeWAtOjXIN2NI3rQRZhj90oeIKyNuz3cWJ1ynsbwdi+RBsfc4pC48
+ YvEdL5vzHENUsBvpPK77tGMALE61kb79EvarUEWhooQFmGtDSUX4UcZYPYPiQnAkF0zWSd0j9Gm
+ CwwTrzuz7liR7KPBTuJgbjIc4cztQtyinK/DZ4kidYO+Q6lFOjnXwUJCdnUJ2AYMF59x0UyqX0d
+ v2FQcmKLYxxM0Mbp38WCZ+mjpcD5Dz3pSAiPH9KFvqJk6qqYR6CA00XCRvg42Ip5XlIe/P8TOSn
+ sGzH7coKAvrNaSg==
+X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
+ fpr=8648725188DD401BB9A0D3FFD180414029A3A836
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Fri, 11 Dec 2026 10:19:31 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10955
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Mon, 14 Dec 2026 15:20:41 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10956
 
-From: Daniel Turull <daniel.turull@ericsson.com>
+In order to avoid duplicating documentation, let's redirect to the
+Fetchers section from the SRC_URI definition. Each fetcher should hold
+its own documentation when they define a new parameter or use an
+existing one. Some parameters are common to many fetchers, so put them
+at the beginning of the fetchers section.
 
-Contributors who cannot use git send-email, for example because their
-corporate SMTP server is unavailable or alters messages, have no documented
-alternative. Add a section pointing to the b4 documentation and to Paul
-Barker's Yocto Project Summit presentation, and describing the Yocto Project
-specifics: the .b4-config files, and --set-presubject (or --set-prefixes for
-older b4 versions) for meta-openembedded.
-
-AI-Generated: Uses Kiro CLI
-Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
-Changes in v3:
-- Make clear that the subject prefix is the name of the layer the patch is                                                                                                                                                                            
-    for, not always meta-oe: use layer-name as the general form, with                                                                                                                                                                                   
-    meta-python and meta-networking as examples, as suggested by Antonin.                                                                                                                                                                               
-- Link to v2: https://patch.msgid.link/20261207-b4-send-v2-1-07d6324d6616@ericsson.com
+ .../bitbake-user-manual-fetching.rst               | 54 ++++++++++++-
+ .../bitbake-user-manual-ref-variables.rst          | 93 +++-------------------
+ 2 files changed, 60 insertions(+), 87 deletions(-)
 
-Changes in v2:
-- Link to v1: https://patch.msgid.link/20261207-b4-send-v1-1-4b718c6d2129@ericsson.com
-- Replace the main workflow and the web relay setup with links to the b4                                                                                                                                                                              
-  documentation, as suggested by Antonin.                                                                                                                                                                                                             
-- Mention that the .b4-config files may already set the subject prefixes.                                                                                                                                                                             
-- Document --set-prefixes as the alternative to --set-presubject for b4                                                                                                                                                                               
-  older than 0.15.                                                                                                                                                                                                                                    
-- Note that format.subjectprefix does not work with b4 and link to the b4                                                                                                                                                                             
-  configuration documentation for send-presubject. put the changes in the correct place, so b4 sends it correctly.
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst b/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst
+index 9f00545d1..5e4d7ac14 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-fetching.rst
+@@ -238,8 +238,42 @@ Fetchers
+ ========
+ 
+ As mentioned earlier, the URL prefix determines which fetcher submodule
+-BitBake uses. Each submodule can support different URL parameters, which
+-are described in the following sections.
++BitBake uses. The syntax of an :term:`SRC_URI` entry should match the following
++URI definition:
++
++.. code-block:: text
++
++   <scheme>://<path>;<parameters>
++
++For example:
++
++.. code-block:: text
++
++   https://example.com/example-0.1.tar.zst
++
++Each fetcher can support different URL parameters, which are described in the
++following sections. However, these parameters are common to most fetchers:
++
++-  ``name``: Specifies a name to be used for association with
++   :term:`SRC_URI` checksums or :term:`SRCREV` when you have more than one
++   file or source control repository specified in :term:`SRC_URI`. This
++   parameter may otherwise be unused for some fetchers.
++
++   For example::
++
++      SRC_URI = "git://example.com/foo.git;branch=main;name=first \
++                 git://example.com/bar.git;branch=main;name=second \
++                 http://example.com/file.tar.gz;name=third"
++
++      SRCREV_first = "f1d2d2f924e986ac86fdf7b36c94bcdf32beec15"
++      SRCREV_second = "e242ed3bffccdf271b7fbaf34ed72d089537b42f"
++      SRC_URI[third.sha256sum] = "13550350a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de"
++
++-  ``subdir``: Places the file (or extracts its contents) into the
++   specified subdirectory. This option is useful for unusual tarballs
++   or other archives that do not have their files already in a
++   subdirectory within the archive. This path can be further modified
++   by fetcher specific parameters.
+ 
+ .. _local-file-fetcher:
+ 
+@@ -250,7 +284,21 @@ This submodule handles URLs that begin with ``file://``. The filename
+ you specify within the URL can be either an absolute or relative path to
+ a file. If the filename is relative, the contents of the
+ :term:`FILESPATH` variable is used in the same way
+-``PATH`` is used to find executables. If the file cannot be found, it is
++``PATH`` is used to find executables. Thus, the build system searches, in order,
++from the following directories, which are assumed to be subdirectories of the
++directory in which the recipe file (``.bb``) or append file (``.bbappend``)
++resides:
++
++-  ``${BPN}``: the base recipe name without any special suffix
++   or version numbers.
++
++-  ``${BP}`` - ``${BPN}-${PV}``: the base recipe name and
++   version but without any special package name suffix.
++
++-  ``files``: files within a directory, which is named ``files``
++   and is also alongside the recipe or append file.
++
++If the file cannot be found, it is
+ assumed that it is available in :term:`DL_DIR` by the
+ time the ``download()`` method is called.
+ 
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+index d05c901f4..92e1c2504 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst
+@@ -1721,96 +1721,21 @@ overview of their function and contents.
+       a custom file, the recipe or append file needs an :term:`SRC_URI`
+       variable that specifies all those sources.
+ 
+-      The following list explains the available URI protocols. URI
+-      protocols are highly dependent on particular BitBake Fetcher
+-      submodules. Depending on the fetcher BitBake uses, various URL
+-      parameters are employed. For specifics on the supported Fetchers, see
+-      the :ref:`bitbake-user-manual/bitbake-user-manual-fetching:fetchers`
+-      section.
+-
+-      -  ``az://``: Fetches files from an Azure Storage account using HTTPS.
+-
+-      -  ``ccrc://``: Fetches files from a ClearCase repository.
+-
+-      -  ``file://``: Fetches files, which are usually files shipped
+-         with the Metadata, from the local machine.
+-         The path is relative to the :term:`FILESPATH`
+-         variable. Thus, the build system searches, in order, from the
+-         following directories, which are assumed to be a subdirectories of
+-         the directory in which the recipe file (``.bb``) or append file
+-         (``.bbappend``) resides:
+-
+-         -  ``${BPN}``: the base recipe name without any special suffix
+-            or version numbers.
+-
+-         -  ``${BP}`` - ``${BPN}-${PV}``: the base recipe name and
+-            version but without any special package name suffix.
+-
+-         -  ``files``: files within a directory, which is named ``files``
+-            and is also alongside the recipe or append file.
+-
+-      -  ``ftp://``: Fetches files from the Internet using FTP.
+-
+-      -  ``git://``: Fetches files from a Git revision control
+-         repository.
+-
+-      -  ``gitsm://``: Fetches submodules from a Git revision control
+-         repository.
+-
+-      -  ``hg://``: Fetches files from a Mercurial (``hg``) revision
+-         control repository.
+-
+-      -  ``http://``: Fetches files from the Internet using HTTP.
+-
+-      -  ``https://``: Fetches files from the Internet using HTTPS.
+-
+-      -  ``npm://``: Fetches JavaScript modules from a registry.
+-
+-         .. warning::
+-
+-            The NPM fetcher is currently disabled due to security concerns. See
+-            `355cd226e0720a9ed7683bb01c8c0a58eee03664 <https://git.openembedded.org/bitbake/commit/?id=355cd226e0720a9ed7683bb01c8c0a58eee03664>`__
+-            for more information.
+-
+-      -  ``p4://``: Fetches files from a Perforce (``p4``) revision
+-         control repository.
+-
+-      -  ``repo://``: Fetches files from a repo (Git) repository.
+-
+-      -  ``ssh://``: Fetches files from a secure shell.
+-
+-      -  ``svn://``: Fetches files from a Subversion (``svn``) revision
+-         control repository.
+-
+-      Here are some additional options worth mentioning:
+-
+-      -  ``downloadfilename``: Specifies the filename used when storing
+-         the downloaded file.
++      The syntax of an :term:`SRC_URI` entry should match the following URI
++      definition:
+ 
+-      -  ``name``: Specifies a name to be used for association with
+-         :term:`SRC_URI` checksums or :term:`SRCREV` when you have more than one
+-         file or source control repository specified in :term:`SRC_URI`.
+-         For example::
++      .. code-block:: text
+ 
+-            SRC_URI = "git://example.com/foo.git;branch=main;name=first \
+-                       git://example.com/bar.git;branch=main;name=second \
+-                       http://example.com/file.tar.gz;name=third"
++         <scheme>://<path>;<parameters>
+ 
+-            SRCREV_first = "f1d2d2f924e986ac86fdf7b36c94bcdf32beec15"
+-            SRCREV_second = "e242ed3bffccdf271b7fbaf34ed72d089537b42f"
+-            SRC_URI[third.sha256sum] = "13550350a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de"
++      For example:
+ 
+-      -  ``subdir``: Places the file (or extracts its contents) into the
+-         specified subdirectory. This option is useful for unusual tarballs
+-         or other archives that do not have their files already in a
+-         subdirectory within the archive. This path can be further modified
+-         by fetcher specific parameters.
++      .. code-block:: text
+ 
+-      -  ``subpath``: Limits the checkout to a specific subpath of the
+-         tree when using the Git fetcher is used.
++         https://example.com/example-0.1.tar.zst
+ 
+-      -  ``unpack``: Controls whether or not to unpack the file if it is
+-         an archive. The default action is to unpack the file.
++      For the full list of supported schemes and parameters, see the
++      :ref:`bitbake-user-manual/bitbake-user-manual-fetching:fetchers` section.
+ 
+    :term:`SRCDATE`
+       The date of the source code used to build the package. This variable
+
 ---
- documentation/contributor-guide/submit-changes.rst | 56 ++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
-
-diff --git a/documentation/contributor-guide/submit-changes.rst b/documentation/contributor-guide/submit-changes.rst
-index 56e425043..4326317b6 100644
---- a/documentation/contributor-guide/submit-changes.rst
-+++ b/documentation/contributor-guide/submit-changes.rst
-@@ -538,6 +538,62 @@ with ``git send-email``, you can use Git configuration settings.
- 
-       $ git config --local format.subjectprefix "meta-something][PATCH"
- 
-+Sending the Patches via B4 Relay
-+================================
-+
-+If you cannot use ``git send-email`` because no SMTP server is available to
-+you, or because your mail server alters outgoing messages (re-wrapping lines
-+or adding disclaimer footers), you can use
-+`b4 <https://b4.docs.kernel.org/>`__ instead. Besides managing cover letters,
-+recipients, subject prefixes and series versions, ``b4`` can send patches over
-+HTTPS through the `B4 Relay` web endpoint run by kernel.org.
-+
-+See the b4 documentation to
-+`prepare your patch series
-+<https://b4.docs.kernel.org/en/latest/contributor/prep.html>`__ and to
-+`authenticate with the web submission endpoint
-+<https://b4.docs.kernel.org/en/latest/contributor/send.html#authenticating-with-the-web-submission-endpoint>`__.
-+Paul Barker's `Contributing with b4
-+<https://pretalx.com/media/yocto-project-summit-2026-12/question_uploads/q8157-ABF_BDRQ83L.pdf>`__
-+presentation at the Yocto Project Summit summarizes the workflow.
-+
-+Yocto Project Specifics
-+-----------------------
-+
-+Repositories such as ``bitbake``, ``openembedded-core``, ``meta-yocto`` and
-+``yocto-docs`` have a ``.b4-config`` file at their top level, which sets the
-+mailing list for your patches, and possibly the subject prefixes. You do not
-+need to pass the ``--to`` option or set the prefixes again for these
-+repositories.
-+
-+For other layers, such as the ones in
-+:oe_git:`meta-openembedded </meta-openembedded/>`, set the name of the layer
-+you are patching as the subject prefix, and follow the contribution guidelines
-+of that layer. The general form is::
-+
-+   $ b4 prep --set-presubject "[layer-name]"
-+
-+This gives subjects such as ``[layer-name][PATCH]``. For example, use
-+``[meta-python]`` for a patch to ``meta-openembedded/meta-python``, or
-+``[meta-networking]`` for a patch to ``meta-openembedded/meta-networking``::
-+
-+   $ b4 prep --set-presubject "[meta-python]"
-+   $ b4 prep --set-presubject "[meta-networking]"
-+
-+The ``format.subjectprefix`` Git option mentioned above does not work with
-+``b4``. See the `b4 configuration documentation
-+<https://b4.docs.kernel.org/en/latest/config.html#term-b4.send-presubject>`__
-+for the ``send-presubject`` setting, which you can add to a ``.b4-config`` file.
-+
-+.. note::
-+
-+   The ``--set-presubject`` option requires ``b4`` 0.15 or later. With an
-+   older ``b4``, use ``b4 prep --set-prefixes layer-name`` instead, which gives
-+   subjects such as ``[PATCH layer-name]``.
-+
-+Before sending to the mailing list for the first time, run ``b4 send --reflect``
-+to check the result in your mailbox.
-+
- Using Scripts to Push a Change Upstream and Request a Pull
- ==========================================================
- 
-
----
-base-commit: 4b719f8868b343ec7e65c6a35c1c3e2e49b6eccd
-change-id: 20261207-b4-send-c6ba40042580
-
-Best regards,
---  
-Daniel Turull <daniel.turull@ericsson.com>
-
+base-commit: d9773f7a91b09d5ebe04549d300d0937bc626aff
+change-id: 20261209-dedup-fetchers-docs-b162d67da0fd
 
