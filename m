@@ -1,84 +1,97 @@
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5537.1797368506579658847
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5540.1797368508290016155
  for <docs@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 13:01:46 -0800
+ Tue, 15 Dec 2026 13:01:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=CA+hrlaY;
- spf=pass (domain: gmail.com, ip: 209.85.208.178, mailfrom: maxin.john@gmail.com)
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so11595451fa.0
-        for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 13:01:46 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=SAeyiNb7;
+ spf=pass (domain: gmail.com, ip: 209.85.167.54, mailfrom: maxin.john@gmail.com)
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so871546e87.2
+        for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 13:01:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797368505; x=1797973305; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XATbpt/4cUcDNqaCw0lb5oMY4P3n6SRgaZrTIV/5WDw=;
-        b=CA+hrlaYVyOQBs2d0LXQfSL3HGA/rjFfrRDh/pK/I58GgwQ1guxC7q/G7JoklXeSKQ
-         TmnQUh/f+m8s5UGhf+5sFukze8KuRPWwn8e8bY8yQVuYM+YnSyhFq0n2F8ULqFzFBshx
-         BmbLxM/Mp6LWSrtc0Iu6c937LcWbwy+gW5/N3m3IC7KQbjbO1kkuNtbQH1a3d1a8AvE0
-         0Q53wbpUk91mJ615DxwIffpFDyt5MElnUE8r/oMMYEcLBS8L1Idb2zIjAYfm5FOfsHNY
-         GOkeMuEXABvFt0ib1Q5+Fm4AZdiPaQ75u5PiLQvOE40KURwQbwB19gflK9KnFRWrsNQI
-         dPKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368505; x=1797973305;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797368506; x=1797973306; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=XATbpt/4cUcDNqaCw0lb5oMY4P3n6SRgaZrTIV/5WDw=;
-        b=fHKiMaogHRwClZvtp1xGsqG95Snkm1HL7g5csSyKoxxazIVt2KQxdL+CUm/A57okQG
-         Ss1HqVVjcku54EMaLVW9uLii9BDC56c+vQoCv0b2QSnxfmF1TbZh8xJidDW9PcAxEi2O
-         xNd0exH7LDjdP7XFEEJ9ubUKeK94t1km1gD4KusF8bImdgtfS2eOylWNEGRKXAmpy62q
-         YrTBULl4jm/ohivv82ZJx+fowesY0HO3BIvYc1SLmtr8YvhowlFw13ypGtC5PbGe9Bqn
-         M42WFgH2dQGsCDSsT+OXouDBNJeUelKdsnGYcP5Zapg+cura4+rXzqVuKttcPrQTJNEp
-         PKgA==
-X-Gm-Message-State: AB4q+uFHNMoJlF4iBvIXgLDazpY4vQYVmuK3ekyX5uKyUKNU2ROAXKAR
-	+cKeFUHqITtPExHd/27ogplbknYaMPRYGYvviwA9klVGAFXKobCN5qTc1NbHJA==
-X-Gm-Gg: AZFdTZdeqK/9C+dXfVH4NEIYT/lddQoYLYDSZlgZ6y/jvsR+QKa7bJuCxaE7JnSVBcS
-	Qf4w/w9ZFoBbLPi/om43LpW7xKEU+oIzRWJp5sXIJeLLh8iUhFEC3ByulLrmToZHK3fIKnANXAA
-	czlSc6L7whkUFQO9knvpwTqaKsuwrXGUsiZSZ8ryWsqNnEwvwfPsCrlt9iwNC2jsKu3lv8wftS5
-	hnNTAyB5pmJ2HnNGFxianmD9kFzp0rfwBHNG4ljtguwpj0RELXh2xhd5y5blws4Exlb69WqEO5S
-	YXQelmjpD0hr5J1P8ptKQtmkOGKDg+hTgyrP4vcAVyoI3TyZhgrjZKH/RQTuZ01PJ0jPe7E64Mn
-	E3Ot8fCQ6wsfh6vZgT7M8vWQTBgFeZmiHl/NEhMS0BlLrWOtdDtoj6Q+76pZyFePEsHZf9RL/KA
-	4B1NxDPNFhaPFcfZIXHPD3s7oUlnhkkGliApcTM2+BwbU/yHSpuq4OC+iDFUxRRk888j5aF5R1e
-	fKXpxeCd55BjeGLtIngQeEjtWZpZggwtX0kbbN8amh4x0vu39V7JokeEAHAuatZPn1ImCedWDNA
-	VcicPkUZuuxnqMiMFn5hcycLtj/TUuV8wneqKRJyFUX958xMpkrnE/bN/kEHRvM89aBY4dVfBAO
-	/o9bJWHNq3uPs5/r5dw76Dgu8udX6GTIJovN2fhb9b7Xq
-X-Received: by 2002:a05:6512:609c:b0:5c5:14ec:cd96 with SMTP id 2adb3069b0e04-5c54bc9aa64mr133072e87.9.1797368504169;
-        Tue, 15 Dec 2026 13:01:44 -0800 (PST)
+        bh=s6aTIu3ZLUmJvqJtlG0BMSoNOJig5vh2PGHpxFQF5b4=;
+        b=SAeyiNb77/DXMh1giF+2dtlER9gmymrI66fK2ZY9bX1PQC1Druevfxcs5WulbEpZb3
+         IiS0e0RRx2LSoSWNhtvg8twbf4tYgyhS53JaBV6knsYgStLIRuEkNPrlu5gUFyQw7jPn
+         21FxZuAwxCfDHNwBDcSHwVT4nOJ7MFvzSl0WymNFap6KtGdAYa9hadEGb7VcoG3rb8YJ
+         FGGaKGvbY+OlTBjr+5e4TCTmp7zHzVFwkV0ULzsRfne6Ho+aKtoMFWK1oq81pFzWYfBM
+         /jWWfDXjGkZQggozVQ2+oUF8GkvYpgchUUS2HktxhYdYr6mnq1uqaAnPtHCsTRvwzVXE
+         9JTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797368506; x=1797973306;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=s6aTIu3ZLUmJvqJtlG0BMSoNOJig5vh2PGHpxFQF5b4=;
+        b=kSSK47EsjlEpFWydSjzpl3xqH9vNbqY0ogc6ElNw5GuUu+zRRZFvqU5oeI9iRia1GX
+         TnC4R9q+vPl1WMz9rnwZ6Brg0KvsZHx2wn84+MkyWFZCyW4n2xpGixpAailY343dzQIt
+         +LhImvDbAOZiBmc8Hej1uSD/hfZPwXBJp6gBWprSznBH2I/eUhX5v5JemC4UbZy7fJtV
+         nm/BbpaNpuZ6U21UKO5kEI3LORtkHuonHrZ8PrQex8y5Hlf/0DXEfHOanB++lKd0U4rq
+         AKDrbVgZyQYycId/B9Mnin1I2hQ5FcKGrixhAv/7iyeUtkEr1fQ2TpNUwUtSMZCValPo
+         l2Xg==
+X-Gm-Message-State: AB4q+uGId9wf/HgSJUuIigSpCdsBixXJWZODB1W8kLv2bHC4ezw2hafN
+	/W7NQXhYDw+affM0pkTmn1FVDJhPNQqphVGtLQbbCqRNPks5QphAHyoWwWqMOQ==
+X-Gm-Gg: AZFdTZenwT8i0MOnKoD53jHH2QM1CGi/449+9UPmWoTZurK4WC2PRcnkmY5YdeDtSUn
+	jNxdi12Mq6jYaOjtDSaUOcSQmr8SIhzYjE+0KsjY74ImyHvaJmDTbioyQHlkGD4G/qlgBaqPZ3T
+	hNVOJm66jHs8A49nYBBQFlRjyvQnU/KkOGLu8jBL7dtKcZxwqHNOg1t9cdF8RkJHENBXO+n+E0z
+	OpbeYfMW0yj2a/PbZjEywfs6eVK7ewtrc1eo3z7qQgVUqUpB3k4xsgwy1GGULgKoJg5NIF5oEj7
+	ptAygNdgEdX2iZVGBCUSR3EATSnXGWNVKbDzdASzBFG6ois1yrL11WXv7yd93eNcOP99xzbYpBY
+	b0kK8lRN97biieaVVmozNB/WdMhUednpSXH3ubBYJDzMNTCYaZH5/3ylRHcWipVQycIdBL+BqQh
+	ZtuR6om/1dM63mHYLRZMRhaUidfyDaFob0eoJn9jrM1SFF70H6jDFgBx2ZwELbESqTc4bOW0ElV
+	jR4xvCQWcsow1xseWdQ8g5TH6PGNR0C58RRInkHgb8e6EUYDlWWCv4zSlrydF1brb1sVHJ+4IZK
+	eVL415YqhffNmN2GEYTlv0IDhJJnSs7XdtaZgPIiZrL0neciw2pFmxxGBKD0Kjam0oexQbykSsr
+	wHGssBQfUZzQFEYqBSfV2PdfPmpiil5Gff49Uv/h3X77y
+X-Received: by 2002:a05:6512:448a:b0:5c3:ab61:26e8 with SMTP id 2adb3069b0e04-5c54bca9c51mr119192e87.6.1797368506205;
+        Tue, 15 Dec 2026 13:01:46 -0800 (PST)
 Return-Path: <maxin.john@gmail.com>
 Received: from Thor.lan (nb6bp2luucgh1ubvhqb-1.v6.elisa-laajakaista.fi. [2001:99a:a58:9b00:9119:221d:45f0:de83])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a25sm718320e87.13.2026.12.15.13.01.43
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a25sm718320e87.13.2026.12.15.13.01.44
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 13:01:43 -0800 (PST)
+        Tue, 15 Dec 2026 13:01:44 -0800 (PST)
 From: "Maxin B. John" <maxin.john@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH 0/4] ref-manual: drop documentation for classes removed from oe-core
-Date: Tue, 15 Dec 2026 23:01:38 +0200
-Message-ID: <20261215210142.206160-1-maxin.john@gmail.com>
+Subject: [PATCH 1/4] release-notes-5.1: refer to the PR service instead of prserv
+Date: Tue, 15 Dec 2026 23:01:39 +0200
+Message-ID: <20261215210142.206160-2-maxin.john@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215210142.206160-1-maxin.john@gmail.com>
+References: <20261215210142.206160-1-maxin.john@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 21:01:55 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10964
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10965
 Content-Type: text/plain; charset="utf-8"
 
-prserv, gzipnative and sdl classes no longer exist in oe-core.
-Drop their corresponding entries from the reference manual.
+The prserv class was removed from oe-core in commit 48d782322997
+("prserv.bbclass: remove it since it is null"). Since this note is
+about the PR service rather than the class, refer to the PR service
+documentation.
 
-The 5.1 release notes still reference the prserv class label.
-Point that reference at the PR service instead.
+Signed-off-by: Maxin B. John <maxin.john@gmail.com>
+---
+ documentation/migration-guides/release-notes-5.1.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Maxin B. John (4):
-  release-notes-5.1: refer to the PR service instead of prserv
-  ref-manual: classes: remove prserv bbclass
-  ref-manual: classes: remove gzipnative bbclass
-  ref-manual: classes: remove sdl bbclass
-
- .../migration-guides/release-notes-5.1.rst    |  5 +--
- documentation/ref-manual/classes.rst          | 32 -------------------
- 2 files changed, 3 insertions(+), 34 deletions(-)
-
+diff --git a/documentation/migration-guides/release-notes-5.1.rst b/documentation/migration-guides/release-notes-5.1.rst
+index dc770ebc39b6..f75bea8f22d0 100644
+--- a/documentation/migration-guides/release-notes-5.1.rst
++++ b/documentation/migration-guides/release-notes-5.1.rst
+@@ -178,8 +178,9 @@ New Features / Enhancements in 5.1
+    -  Hashserv: add a batch stream API that reduces the round trip latency on the
+       server.
+ 
+-   -  The :ref:`ref-classes-prserv` class now uses a shared sqlite3 database to
+-      allow multiple processes to access the database.
++   -  The :ref:`PR service <dev-manual/packages:working with a pr service>` now
++      uses a shared sqlite3 database to allow multiple processes to access the
++      database.
+ 
+    -  The Python codeparser now skips the checksumming of external Python
+       modules imported with ``from module import something``.
 -- 
 2.47.3
 
