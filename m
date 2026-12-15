@@ -1,100 +1,84 @@
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5543.1797368511478419383
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5537.1797368506579658847
  for <docs@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 13:01:51 -0800
+ Tue, 15 Dec 2026 13:01:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=fvlSAxdw;
- spf=pass (domain: gmail.com, ip: 209.85.208.176, mailfrom: maxin.john@gmail.com)
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b2069b8551so12244331fa.1
-        for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 13:01:51 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=CA+hrlaY;
+ spf=pass (domain: gmail.com, ip: 209.85.208.178, mailfrom: maxin.john@gmail.com)
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so11595451fa.0
+        for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 13:01:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797368510; x=1797973310; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pHXUcWXwnFvNlVS/Hqo8Il1SmiF8iKN/U4yNIEe9ISg=;
-        b=fvlSAxdwa7RkLehhOUE4RIlztHhgWBKGYtV6RAI7ASjAEpHtF7VNcei9pTAe/32/bB
-         +7XHEMQRp9uqZXTwV1CX9J1lyAJBQuO2L9Qbsrmi+cfzadzkf3ofgHGCd5sMVsPvYKA4
-         GOHqJNcWY4pF150JHur8VqC9ptfw3ggmuNRJmvUnQhaEYyQodp5WjdYc0AdiA5UWPtzx
-         jRCF9bJub/lkxM8F8wq7uY7YGn+Zo/mCfNlRKJVAX8IiUIM9NLRwTSg9DW8EHC8GQIR9
-         IPwT24qsRUwJk0C2j50F8rSsMiizmFzBsga9qsSjHb0ZHbzCrxjQO0z0U0mJ95RzwaVe
-         EL3w==
+        d=gmail.com; s=20260707; t=1797368505; x=1797973305; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XATbpt/4cUcDNqaCw0lb5oMY4P3n6SRgaZrTIV/5WDw=;
+        b=CA+hrlaYVyOQBs2d0LXQfSL3HGA/rjFfrRDh/pK/I58GgwQ1guxC7q/G7JoklXeSKQ
+         TmnQUh/f+m8s5UGhf+5sFukze8KuRPWwn8e8bY8yQVuYM+YnSyhFq0n2F8ULqFzFBshx
+         BmbLxM/Mp6LWSrtc0Iu6c937LcWbwy+gW5/N3m3IC7KQbjbO1kkuNtbQH1a3d1a8AvE0
+         0Q53wbpUk91mJ615DxwIffpFDyt5MElnUE8r/oMMYEcLBS8L1Idb2zIjAYfm5FOfsHNY
+         GOkeMuEXABvFt0ib1Q5+Fm4AZdiPaQ75u5PiLQvOE40KURwQbwB19gflK9KnFRWrsNQI
+         dPKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368510; x=1797973310;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=pHXUcWXwnFvNlVS/Hqo8Il1SmiF8iKN/U4yNIEe9ISg=;
-        b=wPE7HxVJtxLh2fmHZj427aUBXyZM3nX0urnT6UzqtSVYn2BolRUViZ+0D9V0yztBXd
-         rgn299g3RbPDjOF+CddR5xam0zx3ZPEw5h8MmK+pgeoOG2dpP8EqMit6ScqFj7uBhlme
-         9oCRRV6LfqIRNJftHkkMFHvqk6mevqTKYNFPC/cpEfacNSyi53opm1PWnAmxLDVA8cEm
-         gta1hgPRbzLWDP4Km8Kf4igSGRg8lMqn/LIeZMwrTORQvx/ywXLcIRo47HBSCwQno7VT
-         w2K+L5AOO+ehpAcOckSVx9fhcOBIMs21uQLi5kL7YH2mmJ3Dz8rvyy+YNDHA7WYjlIDy
-         zpRQ==
-X-Gm-Message-State: AB4q+uHJbBebzvUnfteEa6EeOYkuC70J1QtMyt02BaZI5o8jRUi7rDh1
-	pyP4FOHGrfA9DRk2P+8weT3ML6Ch+C7G2e3AoBD7TTDYs5HnhmHsbHCUN2x7eg==
-X-Gm-Gg: AZFdTZdl2B6jLs4nI8BoedyIRzNG+yJV4ARJ8F4pvLLME+vfIMgdx5xvmAcKJeJ31qT
-	03JOg1T/fsqeEapSZet0+cPYcyyCMeZVINIJGOozNo1VzzgtlHBQSzE8N4Q433g/+tHw57PxAko
-	QFiUtOq0IrzLSesRxDNgHsABisDy7VXcqAwlnaTuZ7dqXWJMSMt2z12Dxziuk6zKn4lB2qjl0rO
-	AfiRuAiDjzcMYT/yjbVXYM+jgZZuWvGxSjzLHi1UF65/B5ZDRLoqftqh79+GmK9bGEK+iD3EJtx
-	07M17P2QLEa5WWeLLxvSAJ1pcjnXY+UstgmesdncXB18VPeWkN4S2mtOEFKh9bO9kRw7/XWAs9o
-	Pu4kofi84r2PE8jVdOR11kwJkVyAHQthrVM4/O3A1kGewTiqf7r/ScDq/LhwXBP2Bz11x6pTTZc
-	0oUH1U/IRUg7u+oSU7e+jYC0C3s8djEWXnyMxB2Mbl/xj6twSfF7VHZGRUs81g2TJtlOgSGcIec
-	ahXPNOsh4LGItqe/RJVAZy0C/JlNaQTJdXUnZjKw5B8n346Vm0Q0/QsQJSfkQyeTIjGDUmnW1HC
-	vrWi4la9OWhQwZ+f5wrUspmF+cIv+Gyl7OTEp1oi2AiEbweTADhxmurWFM5OoyN8AyC4ncBsvhS
-	E6UwG+JwVDRYCIi0WvRtKYWc=
-X-Received: by 2002:ac2:4f16:0:b0:5c3:9eb6:2c62 with SMTP id 2adb3069b0e04-5c54ba41929mr166379e87.0.1797368509694;
-        Tue, 15 Dec 2026 13:01:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797368505; x=1797973305;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XATbpt/4cUcDNqaCw0lb5oMY4P3n6SRgaZrTIV/5WDw=;
+        b=fHKiMaogHRwClZvtp1xGsqG95Snkm1HL7g5csSyKoxxazIVt2KQxdL+CUm/A57okQG
+         Ss1HqVVjcku54EMaLVW9uLii9BDC56c+vQoCv0b2QSnxfmF1TbZh8xJidDW9PcAxEi2O
+         xNd0exH7LDjdP7XFEEJ9ubUKeK94t1km1gD4KusF8bImdgtfS2eOylWNEGRKXAmpy62q
+         YrTBULl4jm/ohivv82ZJx+fowesY0HO3BIvYc1SLmtr8YvhowlFw13ypGtC5PbGe9Bqn
+         M42WFgH2dQGsCDSsT+OXouDBNJeUelKdsnGYcP5Zapg+cura4+rXzqVuKttcPrQTJNEp
+         PKgA==
+X-Gm-Message-State: AB4q+uFHNMoJlF4iBvIXgLDazpY4vQYVmuK3ekyX5uKyUKNU2ROAXKAR
+	+cKeFUHqITtPExHd/27ogplbknYaMPRYGYvviwA9klVGAFXKobCN5qTc1NbHJA==
+X-Gm-Gg: AZFdTZdeqK/9C+dXfVH4NEIYT/lddQoYLYDSZlgZ6y/jvsR+QKa7bJuCxaE7JnSVBcS
+	Qf4w/w9ZFoBbLPi/om43LpW7xKEU+oIzRWJp5sXIJeLLh8iUhFEC3ByulLrmToZHK3fIKnANXAA
+	czlSc6L7whkUFQO9knvpwTqaKsuwrXGUsiZSZ8ryWsqNnEwvwfPsCrlt9iwNC2jsKu3lv8wftS5
+	hnNTAyB5pmJ2HnNGFxianmD9kFzp0rfwBHNG4ljtguwpj0RELXh2xhd5y5blws4Exlb69WqEO5S
+	YXQelmjpD0hr5J1P8ptKQtmkOGKDg+hTgyrP4vcAVyoI3TyZhgrjZKH/RQTuZ01PJ0jPe7E64Mn
+	E3Ot8fCQ6wsfh6vZgT7M8vWQTBgFeZmiHl/NEhMS0BlLrWOtdDtoj6Q+76pZyFePEsHZf9RL/KA
+	4B1NxDPNFhaPFcfZIXHPD3s7oUlnhkkGliApcTM2+BwbU/yHSpuq4OC+iDFUxRRk888j5aF5R1e
+	fKXpxeCd55BjeGLtIngQeEjtWZpZggwtX0kbbN8amh4x0vu39V7JokeEAHAuatZPn1ImCedWDNA
+	VcicPkUZuuxnqMiMFn5hcycLtj/TUuV8wneqKRJyFUX958xMpkrnE/bN/kEHRvM89aBY4dVfBAO
+	/o9bJWHNq3uPs5/r5dw76Dgu8udX6GTIJovN2fhb9b7Xq
+X-Received: by 2002:a05:6512:609c:b0:5c5:14ec:cd96 with SMTP id 2adb3069b0e04-5c54bc9aa64mr133072e87.9.1797368504169;
+        Tue, 15 Dec 2026 13:01:44 -0800 (PST)
 Return-Path: <maxin.john@gmail.com>
 Received: from Thor.lan (nb6bp2luucgh1ubvhqb-1.v6.elisa-laajakaista.fi. [2001:99a:a58:9b00:9119:221d:45f0:de83])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a25sm718320e87.13.2026.12.15.13.01.48
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a25sm718320e87.13.2026.12.15.13.01.43
         for <docs@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 13:01:48 -0800 (PST)
+        Tue, 15 Dec 2026 13:01:43 -0800 (PST)
 From: "Maxin B. John" <maxin.john@gmail.com>
 To: docs@lists.yoctoproject.org
-Subject: [PATCH 4/4] ref-manual: classes: remove sdl bbclass
-Date: Tue, 15 Dec 2026 23:01:42 +0200
-Message-ID: <20261215210142.206160-5-maxin.john@gmail.com>
+Subject: [PATCH 0/4] ref-manual: drop documentation for classes removed from oe-core
+Date: Tue, 15 Dec 2026 23:01:38 +0200
+Message-ID: <20261215210142.206160-1-maxin.john@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215210142.206160-1-maxin.john@gmail.com>
-References: <20261215210142.206160-1-maxin.john@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 21:01:54 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10968
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 15 Dec 2026 21:01:55 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10964
 Content-Type: text/plain; charset="utf-8"
 
-The sdl.bbclass class was removed from oe-core in commit
-b2a75aad67 ("classes/sdl: remove pointless class").
+prserv, gzipnative and sdl classes no longer exist in oe-core.
+Drop their corresponding entries from the reference manual.
 
-Remove its documentation from the reference manual.
+The 5.1 release notes still reference the prserv class label.
+Point that reference at the PR service instead.
 
-Signed-off-by: Maxin B. John <maxin.john@gmail.com>
----
- documentation/ref-manual/classes.rst | 8 --------
- 1 file changed, 8 deletions(-)
+Maxin B. John (4):
+  release-notes-5.1: refer to the PR service instead of prserv
+  ref-manual: classes: remove prserv bbclass
+  ref-manual: classes: remove gzipnative bbclass
+  ref-manual: classes: remove sdl bbclass
 
-diff --git a/documentation/ref-manual/classes.rst b/documentation/ref-manual/classes.rst
-index bd1d75514d68..072523f8d3e7 100644
---- a/documentation/ref-manual/classes.rst
-+++ b/documentation/ref-manual/classes.rst
-@@ -2754,14 +2754,6 @@ that uses the SCons build system. You can use the :term:`EXTRA_OESCONS`
- variable to specify additional configuration options you want to pass SCons
- command line.
- 
--.. _ref-classes-sdl:
--
--``sdl``
--=======
--
--The :ref:`ref-classes-sdl` class supports recipes that need to build software that uses
--the Simple DirectMedia Layer (SDL) library.
--
- .. _ref-classes-python_setuptools_build_meta:
- 
- ``python_setuptools_build_meta``
+ .../migration-guides/release-notes-5.1.rst    |  5 +--
+ documentation/ref-manual/classes.rst          | 32 -------------------
+ 2 files changed, 3 insertions(+), 34 deletions(-)
+
 -- 
 2.47.3
 
