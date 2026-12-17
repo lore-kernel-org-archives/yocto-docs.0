@@ -1,88 +1,58 @@
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10900.1797429287578903628
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18366.1797505362840827143
  for <docs@lists.yoctoproject.org>;
- Wed, 16 Dec 2026 05:54:47 -0800
+ Thu, 17 Dec 2026 03:02:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=mfY+Vuy8;
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=0z2agYJ2;
  spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id AF086C0728F;
-	Wed, 16 Dec 2026 13:55:01 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 12F55C072A0
+	for <docs@lists.yoctoproject.org>; Thu, 17 Dec 2026 11:02:58 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8474860887;
-	Wed, 16 Dec 2026 13:54:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D2266103C11F1;
-	Wed, 16 Dec 2026 14:54:38 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 889E2604ED;
+	Thu, 17 Dec 2026 11:02:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EA8A5103C1F6E;
+	Thu, 17 Dec 2026 12:02:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429280; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797505356; h=from:subject:date:message-id:to:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=hOHxplfmn0zhr0BsrHGaA/cwnODTqnQVcI3gUTXq8Qg=;
-	b=mfY+Vuy8lkv9mG7xMaRBqxnlzwXqS/qshpMMKL19HI9C1JX7G9fUFkrhLbaW+TQ9KPRbtR
-	OlfrSVbsRC1kLAd7RhW1idILuUvqfAgpiTeNDM/yA/Oek5j7ILs0F7Io1/lOzgszKPHVkC
-	p7Or3xOHuxIBjhM3BI/DW9PhPVhgXfuQsSf5gWWYw5XFuRYdvvOytShtVDm6R9xaMV8SC9
-	grUOCpTgSZIfuUNoBSWXOs3y8f9LQsok3/GyyFkKPEO2YCVKGGI6NrtyM80i6GNTNOAojA
-	zLxX+/oo6cjSLd/OYrrYKkBoL6JPlN58b7DKdAvRuNO0MkzRZHL/gBVoXKA1hQ==
-From: Antonin Godard <antonin.godard@bootlin.com>
-To: docs@lists.yoctoproject.org,
-	Trevor Woerner <twoerner@gmail.com>
-Cc: Antonin Godard <antonin.godard@bootlin.com>
-Subject: Re: [PATCH v2 00/18] docs: highlight code blocks as BitBake by default
-Date: Wed, 16 Dec 2026 14:54:33 +0100
-Message-ID: <179742910525.191337.14549179795402325095.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210021957.659483-1-twoerner@gmail.com>
-References: <20261210021957.659483-1-twoerner@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+	bh=tK0MSLwI8HrZvFJLxXcN7oMEzTKHCcKAccqvS4mcYgs=;
+	b=0z2agYJ2ePwpTHjRlF5qv9H0RS3wQ5+0Y277K7umD7axlf9i1L5Lc0wpXAsDgGs5UyDbQo
+	ea1gkdjmb0oGlkZz6FUzcw5lD7QjoYFpeolK2zJZsp9Z33eDSF1eD97WHUwWBx6Uaz+S+a
+	TwJxXFj8POhoqbATeRCPthbSGyRwgSNzfHKHn2+Ti6R5vkDWDEEXa45Pnp1/wZVoksAY3H
+	AabCSXenImCypCnBQtzg8SVb1VCi0GZePoLdvMMIcg9qBVU3M7kFJEM26HYZ/VakoznXDT
+	dbiY/A4+xSOjOBh8a1djwDQwG4bhzHqB8WlxsaOSuD9qUS+3Sx1EYJch5H3mSQ==
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 12:02:33 +0100
+Message-Id: <DNMYGVTXC2SX.1W09WGDVNJRL8@bootlin.com>
+To: <tim.orling@konsulko.com>, <docs@lists.yoctoproject.org>
+Subject: Re: [docs] [PATCH] ref-manual/qa-checks.rst: document perl-rdeps
+From: "Antonin Godard" <antonin.godard@bootlin.com>
+References: <20261130183439.2471243-1-tim.orling@konsulko.com>
+In-Reply-To: <20261130183439.2471243-1-tim.orling@konsulko.com>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 16 Dec 2026 13:54:50 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10970
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 17 Dec 2026 11:02:54 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10971
 
-Applied to master, thanks!
+On Mon Nov 30, 2026 at 7:34 PM CET, Tim Orling via docs wrote:
+> Document the opt-in perl-rdeps QA check added by the oe-core series
+> "perl: generate module dependencies with perl.req", which reports Perl
+> modules a package uses but its RDEPENDS do not provide.
+>
+> Tested with "make html": no new warnings.
+>
+> AI-Generated: Uses Claude Code (Claude Opus 5.5)
+> Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+> ---
+> NOTE: Depends on series not yet merged to oe-core
 
-[01/18] docs: show the prompt on commands that lack one
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D4eff3612184c
-[02/18] test-manual/understand-autobuilder.rst: drop trailing JSON commas
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D
-[03/18] brief-yoctoprojectqs: state the language of the blocks that are n=
-ot BitBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D8b13da7a5
-[04/18] bsp-manual: state the language of the blocks that are not BitBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Dbda4b7a041e2
-[05/18] contributor-guide: state the language of the blocks that are not =
-BitBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D61af7753c03a
-[06/18] dev-manual: state the language of the blocks that are not BitBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D5017b5498c53
-[07/18] kernel-dev: state the language of the blocks that are not BitBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D40144c06b4d2
-[08/18] migration-guides: state the language of the blocks that are not B=
-itBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Dd91e235b25c0
-[09/18] overview-manual: state the language of the blocks that are not Bi=
-tBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D4fa9ff0b0c62
-[10/18] profile-manual: state the language of the blocks that are not Bit=
-Bake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Db5e90c757c51
-[11/18] ref-manual: state the language of the blocks that are not BitBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Dce18cad0fb3c
-[12/18] security-manual: state the language of the blocks that are not Bi=
-tBake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D97e43e056
-[13/18] test-manual: state the language of the blocks that are not BitBak=
-e
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D7c0364da0320
-[14/18] toaster-manual: state the language of the blocks that are not Bit=
-Bake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Dc3d1d10d9460
-[15/18] docs: show the examples the BitBake lexer misreads as text
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D664a72eb9752
-[16/18] docs: drop the file-wide highlight directives
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Db2d160027
-[17/18] conf.py: default the highlight language to bitbake
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3D74c4124ad
-[18/18] standards: describe how a code block states its language
-        https://git.yoctoproject.org/yocto-docs/commit/?id=3Da48f8979a
+I see this hasn't made it upstream yet, which is why I held off reviewing t=
+his
+yet. Don't mind reminding me to review this patch if I miss the merge on
+OE-Core.
+
+Thanks!
+Antonin
