@@ -1,53 +1,110 @@
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.19623.1797511247786254152
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6670.1797583570789179608
  for <docs@lists.yoctoproject.org>;
- Thu, 17 Dec 2026 04:40:48 -0800
+ Fri, 18 Dec 2026 00:46:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=BEl8yjxm;
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=u+soob9X;
  spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 6033F1A1AF5
-	for <docs@lists.yoctoproject.org>; Thu, 17 Dec 2026 12:40:46 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 947EC1A1B18
+	for <docs@lists.yoctoproject.org>; Fri, 18 Dec 2026 08:46:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 365AF604ED;
-	Thu, 17 Dec 2026 12:40:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2116C103C111F;
-	Thu, 17 Dec 2026 13:40:40 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6AD166054E;
+	Fri, 18 Dec 2026 08:46:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 820D2103C1CE5;
+	Fri, 18 Dec 2026 09:46:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797511241; h=from:subject:date:message-id:to:mime-version:content-type:
+	t=1797583568; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=4d3ARd2Vc8774Mfh1Jjy6qHlIcHbpoqNh4d4NFoiTPU=;
-	b=BEl8yjxmC5SDmZi/Fq3tYm2arI64Sv2UTYwis91QdF1GP+xCB3q1yOiKfoU9KDIMy72AVI
-	2bcGuL45waYROp6uHYhoFed3fDvWkrYvQ/QxLk++QP4XpM3h+qPKziPLMTYbBX0Qjoyf40
-	7ltc6JvmSODlCH5pUKvC6Dk0yFkgi2Rhb6Vf+a/82RcNZwn2CEXEXsYKtLZ6MXeAojFhWo
-	PzRN4/6WGbZOMRUkgzL3IIMAUd/Fb2EEZAP1EAV//JA0ngYhG3jh6jLXMsjnrtEMCkn4o+
-	4ePJjD3tQqHJhU1suuQ20gYPbm5qqPU2nT1ikwAGBUkpxa/MCJ3wX5y3ZDE2gw==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 13:40:40 +0100
-Message-Id: <DNN0K05BP9F6.HD20Q8VMMU6R@bootlin.com>
-From: "Antonin Godard" <antonin.godard@bootlin.com>
-To: <maxin.john@gmail.com>, <docs@lists.yoctoproject.org>
-Subject: Re: [docs] [PATCH 0/4] ref-manual: drop documentation for classes
- removed from oe-core
-References: <20261215210142.206160-1-maxin.john@gmail.com>
-In-Reply-To: <20261215210142.206160-1-maxin.john@gmail.com>
+	bh=jTSIcrQmBjaHdhlHmYDVPEFC6zEbtLzOE57SNohmP9E=;
+	b=u+soob9XWfLc4ocQ4qP0mYVXLCHIq3JQVOKUz7Wa+tl9l6m+iMGK0j6IBchEv9Tby7I6Ns
+	zGPpIdqAxBFhEGSmbJeZ42h21ebM8LBf8yhoEcCBs05MO4nUOnfcwS1OSp/3NrHfOL1OhW
+	vLbxK33DXb+004sScGSI+s4Ltm54EmA2HETg28FacYwJLFIRnqyjMqEKiX0vR2lmK8aCRh
+	p7p9LJkoeZGlxxc/c6NvBBWIEtSaQ9P1y3lc+dR8qkDZFwKR1CEH681+HYAhU89tQbRdS8
+	1prZyhf1blcdbFfRw2vb3DOVlh9XEqUqWLJiupKTR2N8gbpJuJ1eEahmgj5aTA==
+From: Antonin Godard <antonin.godard@bootlin.com>
+Date: Fri, 18 Dec 2026 09:45:52 +0100
+Subject: [PATCH 1/3] doc/bitbake-user-manual-metadata: show bitbake-getvar
+ to get variable values
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-booleans-changes-v1-1-31fd83290bf8@bootlin.com>
+References: <20261218-booleans-changes-v1-0-31fd83290bf8@bootlin.com>
+In-Reply-To: <20261218-booleans-changes-v1-0-31fd83290bf8@bootlin.com>
+To: bitbake-devel@lists.openembedded.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ docs@lists.yoctoproject.org, Antonin Godard <antonin.godard@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1668;
+ i=antonin.godard@bootlin.com; h=from:subject:message-id;
+ bh=7LE8CjyWJVlmq3ukCfVBBCJIrUtEWQ/cZnQ3MnKUlyk=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrJPLBY5pZGM3By6u+HzEx6JgJ1mnY7u/gJTlQj
+ VGzrKf/A1yJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayTywQAKCRDRgEFAKaOo
+ Nte2D/4xAE+aTmAUgG7qNC8yAovcBViWG/hpUGD6IyVJTy1dMfygOfsCOe8SRu359sKNt2diqQe
+ kxxmTTW6Rm9/KNnMGzrjvhJnAVDXrPBsBqIrvhsAJFH6fQSZCYtaKwR++4MagQbeWlg20xFbrrW
+ neFECQOeQmQG40iNwEqMU/Rh1X4o3L4Umun+AAl2z1ZqHbWQfNVKhznuTKBaw5H24Tm4jKu3F1+
+ Q9mJk3gwIggmlOmBZbjOXQqKdjZEqfeYsD5RNzPL5YUtI8osG/AbEo0tipDg2pQ/Nr1DQTaGlxT
+ wRrO1qXRSo/swgwACJh/SN9XHQw0hfKd6Aq9vvtMrczHaZVUOL7sew93cBwiXNvGT27oGpGJX1t
+ Mt3iRMyAz7UQbLWWk1sxmTqHT4tPhPZShAFQH+Y+YaJZ5n05tUdTshLI8eZIvnwmmUwVQXDdhaC
+ sAxDKruEJ+NtVeUJfiEYLMVqtPi7+SOM2NY8sHwjDDiRv+DE9/qp4K+17DrwLSL4J0RY5+iKAF3
+ U79X0m32QPHDTXkI72slEfHcx0DblLuq7j0BSjgx64HcSJajYHh1OUddNPMAmPVmSIuYNKUZAJt
+ wpnvkbm3iyoDrdXMQsd3ojb12OdGmC/7nRJc0H0uls7xwUkcnNvyc9HH0zsBlujZKjVDxIZA3vy
+ oYo/UsDIaLih5qg==
+X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
+ fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Thu, 17 Dec 2026 12:40:55 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10974
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Fri, 18 Dec 2026 08:46:12 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10976
 
-On Tue Dec 15, 2026 at 10:01 PM CET, Maxin B. John via docs wrote:
-> prserv, gzipnative and sdl classes no longer exist in oe-core.
-> Drop their corresponding entries from the reference manual.
->
-> The 5.1 release notes still reference the prserv class label.
-> Point that reference at the PR service instead.
+This section does not show that bitbake-getvar exists, yet it is quite
+useful when fetching variables values from the environment. Add examples
+to get a value from the global scope and replace the local recipe scope
+example by bitbake-getvar (keep the bitbake -e below for completeness).
 
-Nice cleanup, thanks! We really need some kind of scripts that detects this=
-.
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+---
+ .../bitbake-user-manual-metadata.rst                  | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Applied to master-next.
+diff --git a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
+index 6af02bd72..8dee14793 100644
+--- a/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
++++ b/doc/bitbake-user-manual/bitbake-user-manual-metadata.rst
+@@ -91,14 +91,29 @@ level changes:
+       Variables that are exported to the environment are preceded by the
+       string "export" in the command's output.
+ 
++   Otherwise, use the ``bitbake-getvar`` command-line tool to get the value for
++   a specific variable:
++
++   .. code-block:: console
++
++      $ bitbake-getvar VARIABLENAME
++
+ -  To find changes to a given variable in a specific recipe, use the
+-   following::
++   following:
++
++   .. code-block:: console
+ 
+-      $ bitbake recipename -e | grep VARIABLENAME=\"
++      $ bitbake-getvar -r <recipename> VARIABLENAME
+ 
+    This command checks to see if the variable actually makes
+    it into a specific recipe.
+ 
++   Otherwise, this command can be used:
++
++   .. code-block:: console
++
++      $ bitbake -e <recipename> | grep 'VARIABLENAME="'
++
+ Line Joining
+ ------------
+ 
 
-Antonin
+-- 
+2.56.0
+
