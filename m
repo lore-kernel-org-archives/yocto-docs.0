@@ -1,73 +1,67 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.9876.1797598302504139934
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.11751.1797604352009189038
  for <docs@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 04:51:43 -0800
+ Fri, 18 Dec 2026 06:32:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=TfvTHiNF;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7084B1A1B19;
-	Fri, 18 Dec 2026 12:51:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45ED26054E;
-	Fri, 18 Dec 2026 12:51:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8B295103C196E;
-	Fri, 18 Dec 2026 13:51:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797598295; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Zt/RPGuPnNOFYxkbkxYjAP2umY57DU5GnC8UbLmMdBY=;
-	b=TfvTHiNF+8kWB5Hg2ZOlS+47gkBuLPSsRjqFKiPW+TSJ3UfqK8fNoFPeU0Kud8hVgBZRrR
-	t0gETHuhDK2cghIvrpks/lkgA/KeecrbHoVkkNbMm9Y7BYYgMN6xr16pz3AIvIFQQTmsSd
-	ScRIp+rrA8Mw6RIlFhexvLv/SHefKa+D9ca/WGCzItxZHtUKJWBXiu+oLvLX9v8IO4viAH
-	tUzQ3OTy4Fr3lnPhXPhnnxfSYA28yefzkCZks7C01O7fDc0uU7B3Pp00aiODJLJX/VSCmj
-	ag3V8yrtqKrPEzxMwAqn3q0+J0FDWiAVUshYY5WL8uTkyvSancqGwk1CamGpFA==
-Mime-Version: 1.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=rE+rg1ye;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: jon.mason@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BD72F1476;
+	Fri, 18 Dec 2026 06:32:28 -0800 (PST)
+Received: from H24V3P4C17.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 53D3B3F628;
+	Fri, 18 Dec 2026 06:32:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797604351; bh=s5hPCg2mp8VPrAmhL3ZujBlIsct7WPRIOYEDaWvg3sQ=;
+	h=From:To:Cc:Subject:Date:From;
+	b=rE+rg1yeE/VrVcjhym/wrlNzU4qBSKQikARJzf6WoBxiWx2UbpYVfJ8HQoZDai9yf
+	 rQIv0FQfp6/axwCVNCAbKcDpl5ogVgMGqcrgJ+SLCqNBASzTwYZV4qP/46xx4lq+Ud
+	 uXuyxJ8Bk3to/fnc7CTQxS8VokqoUuCZxwEV9jUs=
+From: Jon Mason <jon.mason@arm.com>
+To: docs@lists.yoctoproject.org
+Cc: Quentin Schulz <quentin.schulz@cherry.de>
+Subject: [PATCH 0/1] Document platform-specific boot architecture
+Date: Fri, 18 Dec 2026 09:32:29 -0500
+Message-ID: <20261218143230.1895-1-jon.mason@arm.com>
+X-Mailer: git-send-email 2.54.0
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 13:51:33 +0100
-Message-Id: <DNNVEVO69TMD.ULO56Z93OAK7@bootlin.com>
-Subject: Re: [docs] [PATCH 2/3] doc/bitbake-user-manual-metadata: introduce
- booleans next to string variables
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- <docs@lists.yoctoproject.org>
-From: "Antonin Godard" <antonin.godard@bootlin.com>
-To: <richard.purdie@linuxfoundation.org>,
- <bitbake-devel@lists.openembedded.org>
-References: <20261218-booleans-changes-v1-0-31fd83290bf8@bootlin.com>
- <20261218-booleans-changes-v1-2-31fd83290bf8@bootlin.com>
- <f0a07bdd0ab3c2e1d75b982d5b7a53bf5611dee3.camel@linuxfoundation.org>
-In-Reply-To: <f0a07bdd0ab3c2e1d75b982d5b7a53bf5611dee3.camel@linuxfoundation.org>
-X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Fri, 18 Dec 2026 12:51:45 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10980
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Fri, 18 Dec 2026 14:32:36 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10981
+Content-Type: text/plain; charset="utf-8"
 
-On Fri Dec 18, 2026 at 12:10 PM CET, Richard Purdie via docs wrote:
-[...]
->> @@ -187,6 +195,18 @@ assignment, ``BAR`` expands to the literal string "=
-${FOO}" as long as
->> =C2=A0
->> =C2=A0=C2=A0=C2=A0 BAR =3D "${FOO}"
->> =C2=A0
->> +For booleans, expansion is **not** supported. For example, the followin=
-g does
->> +not parse::
->> +
->> +=C2=A0=C2=A0 A =3D True
->> +=C2=A0=C2=A0 B =3D ${A}
->> +
->> +The following parses, but the resulting value of ``B`` will be the stri=
-ng
->> +``"True"``::
->> +
->> +=C2=A0=C2=A0 A =3D True
->> +=C2=A0=C2=A0 B =3D "${A}"
->
-> This may need a bit more explanation. If you do d.getVar("B"), you will
-> get a boolean as "True" gets converted to True by getVar.
+The March RFC proposed a fixed sequence of boot stages and new virtual
+targets. This patch revises the documentation in response to the review:
 
-I hesitated on this, since ``d.getVar()`` is explained a bit later in the
-document. But I can repeat it here in a note.
+https://patchwork.yoctoproject.org/project/docs/cover/20260331122924.5451=
+6-1-jon.mason%40arm.com/
 
-Antonin
+The page now describes boot-component roles and platform-dependent
+handoffs instead of prescribing one sequence per architecture. It uses
+the existing virtual/bootloader and EFI_PROVIDER settings rather than
+proposing virtual/boot-firmware and virtual/boot-manager. The FVP Base
+example shows how meta-arm selects TF-A's BL33 payload and dependencies
+separately from the preferred provider. The page also clarifies Arm
+execution states and secure versus measured boot.
+
+The original draft was based on human-authored project and firmware
+documentation. I used ChatGPT to revise it following the RFC review,
+including the Rockchip boot flow Quentin described, where U-Boot SPL
+loads TF-A, an optional OP-TEE OS payload, and U-Boot proper.
+
+This documentation-only patch is based on the yocto-6.1.1 tag and also
+applies cleanly to master (d97cfeaa55ed). The documentation built with
+Sphinx -W, and make checks and sphinx-lint passed.
+
+Jon Mason (1):
+  ref-manual: document platform-specific boot architecture
+
+ .../ref-manual/boot-architecture.rst          | 213 ++++++++++++++++++
+ documentation/ref-manual/index.rst            |   1 +
+ 2 files changed, 214 insertions(+)
+ create mode 100644 documentation/ref-manual/boot-architecture.rst
+
+--=20
+2.54.0 (Apple Git-157)
+
