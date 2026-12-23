@@ -1,96 +1,85 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.72058.1797935883750491741
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11302.1798035754120725451
  for <docs@lists.yoctoproject.org>;
- Tue, 22 Dec 2026 02:38:04 -0800
+ Wed, 23 Dec 2026 06:22:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=IxEuT4oy;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=a5yZBj3W;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 671B31A1BA8
-	for <docs@lists.yoctoproject.org>; Tue, 22 Dec 2026 10:38:02 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E298BC0D608
+	for <docs@lists.yoctoproject.org>; Wed, 23 Dec 2026 14:22:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3DE7F602E5
-	for <docs@lists.yoctoproject.org>; Tue, 22 Dec 2026 10:38:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 739B3103C2052;
-	Tue, 22 Dec 2026 11:38:01 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 98CE66088F
+	for <docs@lists.yoctoproject.org>; Wed, 23 Dec 2026 14:22:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 69E26103C1A89;
+	Wed, 23 Dec 2026 15:22:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797935881; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=q/UN6R/oCYnsNY9Q2HyVi60sJBvhRmqwkdf9Ve+5c18=;
-	b=IxEuT4oyIkOM0FaP1YNHvilwMARf2Yfhtv8QsouphC4Vdk0UcJEqjjZE/eIneJxaqfn4f4
-	d25AQV7C/OOwfBpqmwXGshvIKNNTfIQy9fTdalvpVxTFvtv0n//g6Sg/EEhQrLkmM9J5ag
-	o+vnmGj6kBqyJP0diD9Po7IaunIhFfO578xKKf05yKXGV6uOwVa88b1xw6Cfcra/WerJUw
-	79XZQajugGCWAVK9hrcm4VtqqZcPiVEA8yLM53XfmHHKOePmnVDbdMeASV+ywOPfWu591l
-	DT7MTAEHRp9HNYt9lxuWGfnO8dL4KD0ozvTXd2Rdllm6PYRIfdOm30I2dJ5ezg==
+	t=1798035747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=hdP+bprxIKyAamMfak88sGK39R2N6M1xrty962cFD2w=;
+	b=a5yZBj3WH+ZBJ4G5ndIYU7w0utK+qfkv+rR841hipPnja5riDFJ0pp0GNSjGisgCd6p1pi
+	J42ha3BNW4rRK6IcLESYi6/jmxoAXF/9t7XOL6KyIDVczZbdMyP0NpNP/E62YKXmod9VFK
+	QRgc1SnZZ7c2azcH6iiFIyhSPNXEPcgXzX6dOYPztQ2UVkRR+p6uP/gdjZe2P2wwfLUukX
+	t1kWydD/h9CLYDjHyaff9d+1N6DCBGyQI8TdO5Cywyn6RPkBOJ6q1S2e/wrYef6qkPwFsn
+	DglTDLigcIWVU6psQxhfMOVQty6x81tOGzDpZ257CrHsZ2X33p6LfL1ZTcJXGA==
 From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Tue, 22 Dec 2026 11:37:53 +0100
-Subject: [PATCH v2 5/5] standards.md: add note about document tags
+Date: Wed, 23 Dec 2026 15:22:22 +0100
+Subject: [PATCH] ref-manual/library-functions.rst: remove oe.types.boolean
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-tags-v2-5-b3ed6dc62604@bootlin.com>
-References: <20261222-tags-v2-0-b3ed6dc62604@bootlin.com>
-In-Reply-To: <20261222-tags-v2-0-b3ed6dc62604@bootlin.com>
+Message-Id: <20261223-fix-missing-library-member-v1-1-d4d8cf44d24c@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QrCMAxA0V8ZeTawxjE2f0V8aLtsRmyVZIpj7
+ N9X9fHA5a5grMIGp2oF5beYPHKBO1QQrz5PjDIUA9XUOqIjjvLBJGaSJ7xLUK8LJk6BFUdPru+
+ aEF3bQxk8lUv9m58vf9sr3DjO3yNs2w6kkjwgfgAAAA==
+X-Change-ID: 20261223-fix-missing-library-member-fa21984bc169
 To: docs@lists.yoctoproject.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Antonin Godard <antonin.godard@bootlin.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=982;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=819;
  i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=jX0Qfo45tLiXsoHMtppBP3ss+PvvNAZR1Atc6BJtPhU=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrKlMBuRONa4uS0EMe6oIogHR/qLG6biJgsXaJG
- 4BHAh1aKieJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaypTAQAKCRDRgEFAKaOo
- NmNdEACQG0FhnpURw3DjDnkhD6CUD38jDSxmUrBboZm6Nlo9sNI4rY4vuqyj5m0pty2wZguahIU
- zMUlY/jdZGepTVNr7LqSG1JrxjgiV+p1GlGfiwiyPl4m3Chh8U2mcVQ6/T0O2wlp8Q4N0rkwnln
- 0zvee8/8k4E0T4cXulua0icFvzVntKRFbPIH2fWhDzGGKqsAX2i4JNJdVMO7ng44RLJKx9Ycjnr
- DCHwHGv/ke1D/LQFq2ed9w3DnyludbxOCVakLNZydQpLGINqTI28z/Ofqsy8VYOOjhPR6Iv/g/o
- XIC5ZjQvblgOPl86ToHh01sMsnZVjbdsRa4DyioJBl95USFEdGkvVaslctyoffgIWqRegF+fmK1
- 12ZqguDTTiNzzUmv3NUeuEvMvRU+unZgFP/4oy+nVJysYjWXFImGMtF/zD+03fKS4T+Ffa695I3
- ncjEgmg2Bv3JXI4rfpnBNXjB9MBHYOkAh91dg4/fHn9+2IT4fxstwFkLdiA8BgCswJmCXb9/2Nc
- hccg0HNk0qXrRoZR9q44zUyrOTPpoXNVRYt2wohhDhN5Ti1mHVwpWA8VqmRfk9VBleBRXSOkhLX
- bb68fa5lRYHRJa/Q5wqpL7qSkmhlktVjJOmWerWJLiVQu3UPXHdOBFgv1OgPI6rgkOStBoqcAw8
- C0vqREbHvmpTxHg==
+ bh=zmfFSHJWUFZY8PXVvTM+/XeQzFc05vk1LnRIWtQLsiQ=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrK9kefIKIo67mx8aXkI7DnbRLDLYDqTTMoRthZ
+ MjA5eOd/6qJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayvZHgAKCRDRgEFAKaOo
+ Njq/EACWd8oJYDUT5S6Te3u5O3VhVeYp1BQPBfg2AJ2iksU1dr769ZyrJpq6jagoybZj3Vx7oqR
+ 7hGraP7Y8dJ4OyU1u00woX/kLL+J0eETDfdi/w1tk9bjgG/c47mrnpKvIcoRVa7cTKt592QSXYG
+ 3BsnxexqTiykJ5afEzA6WGKyvbifcIzpe+rweZnppLOOENnNGJ+/bFY3hJ6z1Cy49VKo2nYXa0D
+ FeKUMOY/FBCWWUQmFo5678OEF7WWgbtKHOCwxJlV8hLv04haoahzP1BBr2AdwmI0ylmYTGlCrDz
+ N3I7YaKHmPGTBErTzl79OooFlPRL7uls5RQf7TxjnOi1o9+KmIigDyLJxwgalb2ME1As5zFd/6C
+ sEZ1kV9tq7LniAAlud4bKKoRZTn7xEp+GDi4lW9/yhSEhB5SQzjNUfq13ssTNgrDuyXLuPGhg1J
+ P02DYgFh28KiixJOR4ZFGSBcWmCG0ISswFkn0YGdyET1gB7CaVWMQ0G8NkdIK1NT7IaFl+LLqGn
+ 0Jx+RD6nHN1l9wvW33Xcyc/Dd7m+3Cu8erZONbd4Yek1v7+ug4tz23LSqWAmPnsrHGJ4q6xetxZ
+ EIv/beeiiSEvvKfKMlPxGG5arYvdkB7elC71ccClohr3iQlp1LkWr7Vh4TmUZcc/syynzJ+rzfM
+ Y1D5qhEUb/HbxBQ==
 X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
  fpr=8648725188DD401BB9A0D3FFD180414029A3A836
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Tue, 22 Dec 2026 10:38:07 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10991
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 23 Dec 2026 14:22:41 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10992
 
-Add a note on adding tags to new documents.
+This type was removed with commit f7efa524a612 ("oe/types: Drop boolean
+type") in OE-Core.
 
 Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
 ---
- documentation/standards.md | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ documentation/ref-manual/library-functions.rst | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/documentation/standards.md b/documentation/standards.md
-index 28d61c219..d0a70d2d4 100644
---- a/documentation/standards.md
-+++ b/documentation/standards.md
-@@ -166,6 +166,21 @@ lexer is fixed:
+diff --git a/documentation/ref-manual/library-functions.rst b/documentation/ref-manual/library-functions.rst
+index a5cb66933..c494e101f 100644
+--- a/documentation/ref-manual/library-functions.rst
++++ b/documentation/ref-manual/library-functions.rst
+@@ -65,7 +65,6 @@ Reference documentation for modules in :oecore_path:`meta/lib/oe`.
  
-     .. code-block:: text
- 
-+## Tagging new sections
-+
-+When adding a new document, consider adding one or more tags at the bottom of
-+the file with the following format:
-+
-+```rst
-+.. only:: builder_html
-+
-+   .. tags:: <tag1>, <tag2>, ...
-+```
-+
-+When adding tags, try to use one or more of the existing tags (see
-+https://docs.yoctoproject.org/_tags/tagsindex.html#tagoverview), unless none of
-+these fit for the document being added, then add new one(s).
-+
- ## Adding screenshots
- 
- The preferred format for adding screenshots is
+ .. automodule:: oe.types
+    :members:
+-      boolean,
+       float,
+       integer,
+       path,
 
--- 
-2.56.0
+---
+base-commit: 05a0faf2c45af5021c419b05349a6bef259e138a
+change-id: 20261223-fix-missing-library-member-fa21984bc169
 
