@@ -1,59 +1,60 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12816.1798040170373067615
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12817.1798040170585871979
  for <docs@lists.yoctoproject.org>;
  Wed, 23 Dec 2026 07:36:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=gQSCRzu3;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=INVPyCaw;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 689CC1A1BBE
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C7CCD4E41A87
 	for <docs@lists.yoctoproject.org>; Wed, 23 Dec 2026 15:36:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3D4976088F;
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 94C746088F;
 	Wed, 23 Dec 2026 15:36:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6ED77103C1216;
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 74FAD103C1421;
 	Wed, 23 Dec 2026 16:36:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
 	t=1798040163; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=GxlBgu3+uAzzLA8kJDYWbDMfpTrU6yTc/S9P/6wki1I=;
-	b=gQSCRzu3nCs7VhKMY1uJJ7+uI2zZCeMEQrN2Q/rYLOn8xNOZYKaduq/aKhPL9p4tnvGXiW
-	DuwBCq/fi6iY2f5nzJAj6cWQCRASIzLSsMoCL1UPXsy/x5YRhotnG4PzElq9irWap+xGhw
-	qVP2OI00Ft7ZyYWQBRVSh0R0glhxJ3O/XgwBdAj0yI9SdAQOU5oNqUHmZyEi5VE6S8sn0l
-	zK4GwV4Z+BaXhTMPLBwZmRvEhWGmJpecUpiRy8KjFUQxa2a6Uts73VQxQSi1dr+WTUWZRB
-	mHJ42TSF6mWf4L+PdLVHDR9k/RfR36wtdElJE9EG98MNLWg8pftOv4TOq5llXw==
+	 content-transfer-encoding; bh=f7911hNoBQC1XJnFhRg/MTBXcCdPcjZOFh6yBimFvbI=;
+	b=INVPyCawGgxWnbvjl0ahxE8c74jSMsydZMP6AH5+9+h2Ukt9vO/acNbLHVtiZiAm32E8DS
+	CkY7U/5afrHS2pH+lGt3wLnEPUzuO7pOKM0eo7HKYEp76jtXqDi2hT2IwlpMhK9+hrzA2h
+	/ECJKo+6Ptjot4R44xnekRxyQqzG0m1E72b3rDelas5mw4mrgdnZExjoMitmuOFPqGqfKU
+	ITzunlXBIrTnB8UQKhwwVE2BBAfYVDDxR/kPaOYJGpyj1B2Y/yoPhZQtP/HS/lCvYXgzK8
+	LwLulbi4xgaFcf8kyi0kQW35XRrL5Gbe0AM18ldBvwDQchOxYNquLup1hZSP+Q==
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 23 Dec 2026 16:36:01 +0100
-Message-Id: <DNS81J20G34E.1QS1XOGDAVIMM@bootlin.com>
-Subject: [scarthgap] Pull request
+Date: Wed, 23 Dec 2026 16:36:02 +0100
+Message-Id: <DNS81JAP2U0B.2M4N8454TYI4Y@bootlin.com>
+To: "Paul Barker" <paul@pbarker.dev>
+Subject: [wrynose] Pull request
 Cc: <docs@lists.yoctoproject.org>, "Yoann Congal" <yoann.congal@smile.fr>
 From: "Antonin Godard" <antonin.godard@bootlin.com>
-To: "Paul Barker" <paul@pbarker.dev>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 23 Dec 2026 15:36:14 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10993
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Wed, 23 Dec 2026 15:36:15 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10994
 
-The following changes since commit 27ff9612266e4329d8d378de9f3be1a635557406=
+The following changes since commit 471a9cfe8607bb97bd4fc96555d371f07ba7c04b=
 :
 
   ref-manual/variables.rst: SRC_URI: fix intro phrases to bullet points (20=
-26-12-15 10:10:39 +0100)
+26-12-15 10:10:35 +0100)
 
 are available in the Git repository at:
 
-  git@push.yoctoproject.org:yocto-docs scarthgap-next
+  git@push.yoctoproject.org:yocto-docs wrynose-next
 
-for you to fetch changes up to 088ce608591beeda3b69f980c2968b332138f5a3:
+for you to fetch changes up to 28f6d9aa45f2a287d2181b9970602035d0b1adba:
 
-  ref-manual: classes: remove sdl bbclass (2026-12-23 15:38:44 +0100)
+  ref-manual: classes: remove sdl bbclass (2026-12-23 15:39:37 +0100)
 
 ----------------------------------------------------------------
 Lee Chee Yang (1):
       migration-guide: add release notes for 5.0.22
 
-Maxin B. John (3):
+Maxin B. John (4):
+      release-notes-5.1: refer to the PR service instead of prserv
       ref-manual: classes: remove prserv bbclass
       ref-manual: classes: remove gzipnative bbclass
       ref-manual: classes: remove sdl bbclass
@@ -61,6 +62,7 @@ Maxin B. John (3):
  documentation/migration-guides/release-5.0.rst     |    1 +
  .../migration-guides/release-notes-5.0.22.rst      | 1257 ++++++++++++++++=
 ++++
+ .../migration-guides/release-notes-5.1.rst         |    5 +-
  documentation/ref-manual/classes.rst               |   32 -
- 3 files changed, 1258 insertions(+), 32 deletions(-)
+ 4 files changed, 1261 insertions(+), 34 deletions(-)
  create mode 100644 documentation/migration-guides/release-notes-5.0.22.rst
