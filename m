@@ -1,230 +1,303 @@
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.32047.1798227848869320655
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.32046.1798227848304118403
  for <docs@lists.yoctoproject.org>;
- Fri, 25 Dec 2026 11:44:09 -0800
+ Fri, 25 Dec 2026 11:44:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Jyn7iRa8;
- spf=pass (domain: gmail.com, ip: 209.85.128.54, mailfrom: vgharaee@gmail.com)
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so24920615e9.3
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=wiwXIDEs;
+ spf=pass (domain: gmail.com, ip: 209.85.128.51, mailfrom: vgharaee@gmail.com)
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so34228645e9.1
         for <docs@lists.yoctoproject.org>; Fri, 25 Dec 2026 11:44:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798227847; x=1798832647; darn=lists.yoctoproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RTcMuhfhKWjt5yTSQ4PXfawPI6A/XFwWO5W5AQ7FPqY=;
-        b=Jyn7iRa8MOOYSsfk9UEgQW9bWhfZNzeo4N1G8kNNI4ll3o3AUorkM4f/CgGd6ekxaS
-         Y5ZtgzUAHUlSW6BkVTSA0mqk9TVbIbT/NihvtTZQVR/skdGSexiz/5JZawSaTkLz2IIn
-         hNAwycyhIIR8J8cXm6cmZ/zKTvur78RQhzEQxcSknbZBnOc1A+ibZm2ABObg+GOH4DQ6
-         E16mZZoQ9hweJ6RJu7Iqt2u8lMOf6WsvWThCy1KRBjMvhv0ubqyrVBwVWjwZbYU+uNiP
-         IzMsXRwYe0cKkdnr40f2W5YtwSBQUO8U8U+B4fiNZ45rLIbfaYXHypzUm4Do17YYqQdB
-         jOpw==
+        bh=4K9srfwC9+Yb7Q+IFLhhpYPIm7nFY1jECRPT44rVEJw=;
+        b=wiwXIDEskEqQ+Zymq956npcwQiRaDKRaEcuqhKyofohqhFk4cNTD9v7bqdRv5G4vc2
+         +B02VOqQnPCUj4GljxYb9qQZRr/1CluZ+zCv/hFVTHj1llQvT6PPkowz4+gP1tIbfKXt
+         uq3HCbprFfmL6LbcN8qDKbdk4G/vhbHQUtdPx7/nJ6I7Eb/zRIT1iCuesTJSEfVjf3kD
+         yj/bo6tx256h2tmP8NsOkWinOUduXvg8YctFL4YWtPGuBUxZNaEQp8TTRdJIYUwU/UNE
+         1Hs4LYaJL0NptzVsBMRTISZYQOlypg0xZV7zoBY8FzQt6rOyeLM5jyufUArWdTlSkIBe
+         uhxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798227847; x=1798832647;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RTcMuhfhKWjt5yTSQ4PXfawPI6A/XFwWO5W5AQ7FPqY=;
-        b=Scsjq2QFp475mSJnb24ug/TiyZDAhI0QCZqdvESri53KHD/eu/9y2pIbVr4BxcXSJm
-         ROl/+yY2EvG3yP5I0zpvIONVbNLOy3ftwEfrb4pzDdBxMrsvvA3lfkJ5Bpxdcg7LFqjb
-         IkQLLMiIhezsq5r7hfSeeBOYc++cT9YStejCDWkwyoJuNnHagWP1AmobSfXHfjejsPlp
-         OfNRdt3eh7O9FWUuvtehXprIrhJG/Rb74zEQe4RB16D5ZXf8I7Pmz9LhT3kTAFNN2H/k
-         vU88av7Q4A30iSedsLLZEmq2ltB/znNXBAv27CCxV1OhN9OgeZqABWSE1NcZmA75uMGr
-         Wz2Q==
-X-Gm-Message-State: AB4q+uF/LSqKirfYsA/wOKyu3+90h7Y0kMR5oT2N+SLZM1FKFp58na89
-	4PXjwfm/isred4Ucwb6T1ZjwAbU+var52Us0kZ03YpRIRDCnRQYK/6oS7rqhPQ==
-X-Gm-Gg: AZFdTZdja4C/uSms4xGj8du7c1nb72EIjSz4hUZC10ZAO5rcAoQlF6zIi016Wzy/znM
-	j7edVRf+QhcDc+YfZB2VSdixsK9pVTpSfmiCexQBgeDMb1cZT88aC2M6xhvk4AKLFCy63fDp+Q6
-	y7eqNYE3ntyrVIt88o2ikXzkcj/k/uIkpqNPSP1gDXWw97Z4Ei2lpE6AXxV8sYpjf2g4GmbhRNH
-	jiODSzrpp/3G3aF4qg+ZPwLS4do6KOfxv9q1urDBmpkrPFrH/TlCBLDJ2odE4OuDZyBiieeZBa6
-	GGe4hZjXHudbYUZHR9cIz2arWDVdXqMe8tAy/c2ZgfN0hi/BFpFnHsjHweQYPO3Y3XnZbHiGdDF
-	MFbWfrul7qZmWfR0cC2MS0J0XYWuedhlQsjtZ04X3H3KbFizAhy41gQufGgdBaAY4RENeJKZFcr
-	Vzi+pSR210LJeTgzSxH3yrXNSKIDdMHz8zznoAQTdWK8Cnmu/t/vwJrM22F6h40U9Nbk/N7owfU
-	9Ho2j3qwiLw6SR7LBlY5BRw0nHU8+LrkANz944d6ThYiyZG1LfOLGqzZvtpi3AJ112PxeLtYaDm
-	kXkvDyiSqdg72J2W7JxIoRBNrkLDAMKKcyaN5wvyVT/p2CTqFCGKqE506A0rt3GC6nmdF29J7rT
-	nRmZ4QqB/H1ZUxDFzcDN5AnLfR7iDpUt9McuPOJs9MymCtLLXoDWbvBRZvflViPMlUjYQIxDxBk
-	s=
-X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bdcf891a69mr198871265e9.9.1798227847447;
-        Fri, 25 Dec 2026 11:44:07 -0800 (PST)
+        bh=4K9srfwC9+Yb7Q+IFLhhpYPIm7nFY1jECRPT44rVEJw=;
+        b=lJAph+1Cugg1ZW2ux1BeE/30u3YgmrAzB1hxwh0m+0fL6AqGd916y0iPdQHeywDKkk
+         OSGHBxT9NVXbmd7WyfoxxgJSIfKP1CVDR6dYuGx1cj6E2iXjdoIhjQdIbMel+xZYiLK3
+         RwLvDwPdK3+5ace/yHMWFjIn17tghnfMhYh3HZEI6jPoYj5vtn+wTL9TJBHtVCpkDk+5
+         Ac67BTibHyuP2hplFSlquZ1voOZwmySshRWh2Emsaz1N2wFWsE0xyNjWyfX52t8kRxCe
+         MC9kUpkSf7LaWHe57o6FhQQ0vZ8n5N4RScgkMuBcfhz9SnAAeLlGH9+LsSn6LO+MqULi
+         ZmQA==
+X-Gm-Message-State: AB4q+uF9f/tGgLvtfwo9ojeIA5ZZCDIojerZJlmtu/WPbYC80kVnIx11
+	Sy3AoarGshs+JuW6bMNIe2iGwufSppBu+jiBjRj+7tytY8jPkVz1tyaN6SyQKg==
+X-Gm-Gg: AZFdTZdIqlbW/nPUyiZcQA0YB4PuIh+UI+c0x7u9/zas2+J7Kde8ObpthtKCIexXhlt
+	YtXfpfFJZUspc7INKqKtqHiQ/+BMoVPRGLlwmt73a1MZeQ3dj6oAch3i8TDghBHWUDDCdhUsAer
+	WY2bnkW/nU7aP070Tr3mEfIrUN7UMHchxxPcz6/21o+0b7CYTlZkCQdfkBjasSUzCGKpmYLGrRl
+	0HZTMiWw/ZIL/3Da7Xec0WuUit8p+UXHn1dctFPzK+ZNFrFlCQDF/WkLALOXLeoynUE8YzkGi4q
+	McsSdiJ/TvZjbiX5ycwqu4nEwjD6VGJETr/vlLNvnKpEAWY/klYZn/+9Qm9QMuBW4E0PCxoF8u5
+	12S7q4naU7OJp/vHz9XnzlHYCZA0xdNsFB0qE/K5kXNrXs89PpCbmR2sn5dGYpi9NMRy9Oxxv/2
+	QQJ/2UWoyMXw9nylTklOq6hGdiXZtkaPaNWn4e71vZ0ONRaV6GKZ9NWScXiwfXdXgry+jLmTChV
+	DPCsaBfgJfR2fM4AsjgXKbCgEOmyNsmmkoRLe4WPtNXfVaw4dulXYTPNvLB+FzStFasCYkLwDez
+	cc3Jn7g34nMZEdpwbjCxwHluXoz+s+zU4oyAIlsUdAmxwh1mObOHunly324iZ1qupQ9XrW5j7Uw
+	esITJLVqSYUjn3+02+58GdwsUh7vVDT8lLiKxJWqCfVYYaEsV8NFmTg==
+X-Received: by 2002:a05:600c:c4ab:b0:4bd:b9c9:52f with SMTP id 5b1f17b1804b1-4bdcf8bb3e6mr227482355e9.31.1798227846671;
+        Fri, 25 Dec 2026 11:44:06 -0800 (PST)
 Return-Path: <vgharaee@gmail.com>
 Received: from vahid-mr.fritz.box ([2001:16e0:221:d301:aa5e:52a7:c72e:77c7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm21997785f8f.18.2026.12.25.11.44.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm21997785f8f.18.2026.12.25.11.44.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:44:07 -0800 (PST)
+        Fri, 25 Dec 2026 11:44:06 -0800 (PST)
 From: vgharaee@gmail.com
 To: docs@lists.yoctoproject.org
 Cc: Vahid Gharaee <vgharaee@gmail.com>
-Subject: [PATCH 2/2] ref-manual: document multi-kernel FIT image usage
-Date: Fri, 25 Dec 2026 20:44:53 +0100
-Message-ID: <20261225194453.23953-3-vgharaee@gmail.com>
+Subject: [PATCH 1/2] ref-manual: document multi-kernel FIT image variables
+Date: Fri, 25 Dec 2026 20:44:52 +0100
+Message-ID: <20261225194453.23953-2-vgharaee@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261225194453.23953-1-vgharaee@gmail.com>
 References: <20261225194453.23953-1-vgharaee@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <docs.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Fri, 25 Dec 2026 19:44:12 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/11000
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <docs@lists.yoctoproject.org>; Fri, 25 Dec 2026 19:44:13 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/docs/message/10999
 Content-Type: text/plain; charset="utf-8"
 
 From: Vahid Gharaee <vgharaee@gmail.com>
 
-Update the kernel-fit-image class documentation to describe
-multiple kernel images and custom configurations.
-
-Add a multiconfig example demonstrating how to include both
-standard and PREEMPT_RT kernels in a single FIT image and
-select the default boot configuration.
+Document FIT_KERNELS, FIT_CONFIGS, FIT_CONF_DEFAULT and their
+associated variable flags, including default values, kernel sources
+and configuration selection.
 
 Signed-off-by: Vahid Gharaee <vgharaee@gmail.com>
 ---
- documentation/ref-manual/classes.rst | 119 +++++++++++++++++++++++----
- 1 file changed, 104 insertions(+), 15 deletions(-)
+ documentation/ref-manual/variables.rst | 184 +++++++++++++++++++++++++
+ 1 file changed, 184 insertions(+)
 
-diff --git a/documentation/ref-manual/classes.rst b/documentation/ref-manual/classes.rst
-index 7d22277b4..ce301d6bf 100644
---- a/documentation/ref-manual/classes.rst
-+++ b/documentation/ref-manual/classes.rst
-@@ -1359,14 +1359,13 @@ Its behavior is mainly controlled by the following variables:
- ``kernel-fit-image``
- ====================
+diff --git a/documentation/ref-manual/variables.rst b/documentation/ref-manual/variables.rst
+index 2be3487b2..6faa89a5e 100644
+--- a/documentation/ref-manual/variables.rst
++++ b/documentation/ref-manual/variables.rst
+@@ -3320,11 +3320,21 @@ system and gives an overview of their function and contents.
  
--The :ref:`ref-classes-kernel-fit-image` class provides support to pack a kernel image,
--device trees, a U-boot script, an :term:`Initramfs` and additional loadables into a
--single FIT image.
--In theory, a FIT image can support any number of kernels, U-boot scripts,
--:term:`Initramfs`, and device trees.
--However, :ref:`ref-classes-kernel-fit-image` currently only supports
--limited usecases: just one kernel image, an optional U-boot script,
--an optional :term:`Initramfs`, and any number of device trees and loadables.
-+The :ref:`ref-classes-kernel-fit-image` class provides support to pack one or
-+more kernel images, device trees, a U-Boot script, an :term:`Initramfs` and
-+additional loadables into a single FIT image.
-+
-+The class supports one mandatory kernel image, any number of additional
-+kernel images, an optional U-Boot script, an optional :term:`Initramfs`,
-+and any number of device trees and loadables.
+       See `more details about #address-cells <https://elinux.org/Device_Tree_Usage#How_Addressing_Works>`__.
  
- The FIT image is created by a recipe which inherits the
- :ref:`ref-classes-kernel-fit-image` class.
-@@ -1436,13 +1435,27 @@ allow configuration:
-    when creating the FIT image are specified using the
-    :term:`UBOOT_MKIMAGE_DTCOPTS` variable.
++   :term:`FIT_CONF_DEFAULT`
++      Specifies the default FIT configuration by name, without the prefix
++      defined by :term:`FIT_CONF_PREFIX`. For example, with the default prefix,
++      setting this variable to "rt" selects the ``conf-rt`` configuration.
++
++      The specified configuration must exist in the FIT image. This variable
++      takes precedence over :term:`FIT_CONF_DEFAULT_DTB` and is empty by default.
++
+    :term:`FIT_CONF_DEFAULT_DTB`
+       Specifies the default device tree binary (dtb) file for a FIT image
+       when multiple ones are provided.
  
---  Only a single kernel can be added to the FIT image created by
--   :ref:`ref-classes-kernel-fit-image` and it is a mandatory component of the
--   FIT image.
--   The address where the kernel image is to be loaded by U-Boot is
--   specified by :term:`UBOOT_LOADADDRESS` and the entrypoint by
--   :term:`UBOOT_ENTRYPOINT`. Setting :term:`FIT_ADDRESS_CELLS` to "2"
--   is necessary if such addresses are 64 bit ones.
-+-  The kernel provided by ``virtual/kernel`` is a mandatory component of
-+   the FIT image and is included as the ``kernel-1`` image node.
-+   Additional kernels can be included using :term:`FIT_KERNELS`.
-+   These kernels can be provided by other recipes, recipes in other
-+   multiconfigs, or prebuilt binaries.
-+
-+   The address where the primary kernel image is to be loaded by U-Boot
-+   is specified by :term:`UBOOT_LOADADDRESS` and the entry point by
-+   :term:`UBOOT_ENTRYPOINT`. Additional kernels can override these values
-+   using flags on :term:`FIT_KERNEL_LOADADDRESS` and
-+   :term:`FIT_KERNEL_ENTRYPOINT`, respectively.
-+   Setting :term:`FIT_ADDRESS_CELLS` to "2" is necessary if such
-+   addresses are 64-bit ones.
-+
-+   The automatically generated kernel configurations reference
-+   ``kernel-1``. Additional configurations can be defined using
-+   :term:`FIT_CONFIGS`, with the kernel and optional device tree
-+   selected using flags on :term:`FIT_CONFIG_KERNEL` and
-+   :term:`FIT_CONFIG_DTB`, respectively.
-+   The default configuration can be selected using
-+   :term:`FIT_CONF_DEFAULT`.
+       This variable is used in the :ref:`ref-classes-kernel-fit-image` class.
++      This variable is overridden by :term:`FIT_CONF_DEFAULT` when the
++      latter is set.
  
- -  Multiple device trees can be added to the FIT image created by
-    :ref:`ref-classes-kernel-fit-image` and the device tree is optional.
-@@ -1500,6 +1513,82 @@ allow configuration:
-    the :ref:`ref-classes-kernel-fit-image` class when both :term:`FIT_GENERATE_KEYS` and
-    :term:`UBOOT_SIGN_ENABLE` are set to "1".
+    :term:`FIT_CONF_MAPPINGS`
+       When inheriting the :ref:`ref-classes-kernel-fit-image`, the
+@@ -3371,6 +3381,55 @@ system and gives an overview of their function and contents.
+       When using the :ref:`ref-classes-kernel-fit-image`, this is the prefix
+       used for creating FIT configuration nodes. Its default value is "conf-".
  
-+Building a FIT image with multiple kernels
-+-------------------------------------------
++   :term:`FIT_CONFIG_DTB`
++      Specifies the device tree for a configuration defined in
++      :term:`FIT_CONFIGS`. The value is a DTB name as listed in
++      :term:`KERNEL_DEVICETREE` or a filename in
++      :term:`EXTERNAL_KERNEL_DEVICETREE`. If not specified, the configuration
++      does not reference a device tree.
 +
-+A FIT image can contain multiple kernels, allowing the bootloader to
-+select a kernel at boot time. For example, a single FIT image can contain
-+both a standard Linux kernel and a PREEMPT_RT kernel.
++      A device tree overlay cannot be combined with an explicit kernel
++      selection using :term:`FIT_CONFIG_KERNEL`.
 +
-+One way to build such an image is to use separate multiconfigs for the
-+two kernels. For more information about multiconfig builds, see the
-+:term:`BBMULTICONFIG` variable.
++      This variable is used through variable flags only. For example::
 +
-+In this example, both kernels are built for the ``qemuarm64`` machine.
-+Add the following to ``conf/local.conf``::
++         FIT_CONFIG_DTB[rt] = "am335x-boneblack.dtb"
 +
-+   BBMULTICONFIG = "kernel-a kernel-b"
-+   KERNEL_CLASSES += "kernel-fit-extra-artifacts"
++   :term:`FIT_CONFIG_KERNEL`
++      Specifies the kernel image node referenced by a configuration defined in
++      :term:`FIT_CONFIGS`. The value must be ``kernel-1`` or an entry in
++      :term:`FIT_KERNELS`. If not specified, ``kernel-1`` is used for kernel
++      configurations.
 +
-+Create ``conf/multiconfig/kernel-a.conf`` with the following content::
++      This variable is used through variable flags only. For example::
 +
-+   MACHINE = "qemuarm64"
-+   TMPDIR = "${TOPDIR}/tmp-kernel-a"
-+   PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"
++         FIT_CONFIG_KERNEL[rt] = "kernel-rt"
 +
-+   UBOOT_LOADADDRESS = "0x40400000"
-+   UBOOT_ENTRYPOINT = "0x40400000"
++   :term:`FIT_CONFIGS`
++      Space-separated list of additional configuration names to include in a FIT
++      image. Each name is prepended with :term:`FIT_CONF_PREFIX` to form the
++      configuration node name. These names must not collide with existing
++      configuration nodes.
 +
-+   FIT_KERNELS = "kernel-rt"
-+   FIT_KERNEL_MULTICONFIG[kernel-rt] = "kernel-b"
-+   FIT_KERNEL_DEPLOYDIR[kernel-rt] = "${TOPDIR}/tmp-kernel-b/deploy/images/${MACHINE}"
++      The additional configurations do not replace the automatically generated
++      configurations. The kernel and optional device tree are selected using
++      flags on :term:`FIT_CONFIG_KERNEL` and :term:`FIT_CONFIG_DTB`, respectively.
 +
-+   FIT_CONFIGS = "rt"
-+   FIT_CONFIG_KERNEL[rt] = "kernel-rt"
-+   FIT_CONF_DEFAULT = "rt"
++      For example, to add a configuration for an additional kernel defined in
++      :term:`FIT_KERNELS` and select it as the default configuration::
 +
-+Create ``conf/multiconfig/kernel-b.conf`` with the following content::
++         FIT_CONFIGS = "rt"
++         FIT_CONFIG_KERNEL[rt] = "kernel-rt"
++         FIT_CONFIG_DTB[rt] = "am335x-boneblack.dtb"
++         FIT_CONF_DEFAULT = "rt"
 +
-+   MACHINE = "qemuarm64"
-+   TMPDIR = "${TOPDIR}/tmp-kernel-b"
-+   PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
++      Additional kernel configurations reference the same initramfs, U-Boot
++      script, setup image and loadables as the automatically generated
++      kernel configurations, if these components are present.
 +
-+Build the FIT image using:
++      This variable is used by the :ref:`ref-classes-kernel-fit-image` class
++      and is empty by default.
 +
-+.. code-block:: console
-+
-+   $ bitbake mc:kernel-a:linux-yocto-fitimage
-+
-+The build automatically builds and deploys both kernels before assembling
-+the FIT image. The resulting FIT image contains two kernel image nodes:
-+
-+-  ``kernel-1``: the standard Linux kernel.
-+-  ``kernel-rt``: the PREEMPT_RT kernel.
-+
-+For this example, where no device tree is included in the FIT image,
-+the resulting configurations are:
-+
-+-  ``conf-1``: references the standard Linux kernel.
-+-  ``conf-rt``: references the PREEMPT_RT kernel.
-+
-+The ``conf-rt`` configuration is selected by default through
-+:term:`FIT_CONF_DEFAULT`.
-+
-+When booting the FIT image with U-Boot, a specific configuration can
-+be selected by appending its name to the FIT image address using
-+the ``#`` separator.
-+
-+.. note::
-+
-+   When no device tree is included in the FIT image, a suitable device
-+   tree must be provided separately at boot time.
-+
-+   The inclusion of multiple kernels in a FIT image does not
-+   automatically install the corresponding kernel modules into the
-+   root filesystem. It is the user's responsibility to ensure that
-+   the root filesystem and device tree are compatible with the
-+   selected kernel.
-+
- .. _ref-classes-kernel-fit-extra-artifacts:
+    :term:`FIT_DESC`
+       Specifies the description string encoded into a FIT image. The
+       default value is set by the :ref:`ref-classes-kernel-fit-image` class as
+@@ -3395,6 +3454,89 @@ system and gives an overview of their function and contents.
  
- ``kernel-fit-extra-artifacts``
+       This variable is used in the :ref:`ref-classes-kernel-uboot` class.
+ 
++   :term:`FIT_KERNEL_COMPRESSION`
++      Compression type of an additional kernel defined in :term:`FIT_KERNELS`.
++      The value is used for the ``compression`` property of the kernel image
++      node.
++
++      If not specified, for a recipe-built kernel whose filename is
++      ``linux.bin``, the compression type is read from the ``linux_comp`` file
++      in the same directory. For other kernels, the default is "none".
++
++      This variable is used through variable flags only. For example::
++
++         FIT_KERNEL_COMPRESSION[kernel-rt] = "gzip"
++
++      .. note::
++
++         The binary must already use the specified compression format. The
++         :ref:`ref-classes-kernel-fit-image` class does not compress the binary.
++
++   :term:`FIT_KERNEL_DEPLOYDIR`
++      Directory containing the binary for an additional kernel defined in
++      :term:`FIT_KERNELS`. Defaults to :term:`DEPLOY_DIR_IMAGE` and must be
++      explicitly specified when :term:`FIT_KERNEL_MULTICONFIG` is set for the
++      kernel.
++
++      This variable is used through variable flags only. For example::
++
++         FIT_KERNEL_DEPLOYDIR[kernel-rt] = "${DEPLOY_DIR_IMAGE}/kernel-rt"
++
++   :term:`FIT_KERNEL_DESCRIPTION`
++      Description of an additional kernel defined in :term:`FIT_KERNELS`.
++      The value is used for the ``description`` property of the kernel image
++      node and defaults to "Linux kernel".
++
++      This variable is used through variable flags only.
++
++   :term:`FIT_KERNEL_ENTRYPOINT`
++      Entry point of an additional kernel defined in :term:`FIT_KERNELS`.
++      Defaults to :term:`UBOOT_ENTRYPOINT` and is used for the ``entry``
++      property of the kernel image node. If neither value is set, the property
++      is omitted.
++
++      This variable is used through variable flags only.
++
++   :term:`FIT_KERNEL_FILENAME`
++      Filename or relative path of an additional kernel defined in
++      :term:`FIT_KERNELS`, relative to :term:`FIT_KERNEL_DEPLOYDIR`.
++      Defaults to "linux.bin" for recipe-built kernels and must be explicitly
++      specified for prebuilt kernels.
++
++      This variable is used through variable flags only. For example::
++
++         FIT_KERNEL_FILENAME[kernel-recovery] = "recovery.bin"
++
++   :term:`FIT_KERNEL_LOADADDRESS`
++      Load address of an additional kernel defined in :term:`FIT_KERNELS`.
++      Defaults to :term:`UBOOT_LOADADDRESS` and is used for the ``load``
++      property of the kernel image node. If neither value is set, the property
++      is omitted.
++
++      This variable is used through variable flags only.
++
++   :term:`FIT_KERNEL_MULTICONFIG`
++      Name of the multiconfig that builds an additional kernel defined in
++      :term:`FIT_KERNELS`. The FIT image build depends on the ``do_deploy``
++      task of :term:`FIT_KERNEL_RECIPE` in that multiconfig, or of
++      ``virtual/kernel`` if no recipe is specified.
++
++      :term:`FIT_KERNEL_DEPLOYDIR` must also be set for the kernel.
++      This variable is used through variable flags only.
++
++   :term:`FIT_KERNEL_RECIPE`
++      Recipe providing an additional kernel defined in :term:`FIT_KERNELS`.
++      The FIT image build depends on the ``do_deploy`` task of this recipe.
++      If :term:`FIT_KERNEL_MULTICONFIG` is set, the dependency is on the
++      recipe in that multiconfig instead.
++
++      If neither variable flag is set, the kernel is treated as a prebuilt
++      binary and must already be available when the FIT image is assembled.
++
++      This variable is used through variable flags only. For example::
++
++         FIT_KERNEL_RECIPE[kernel-rt] = "linux-yocto-rt"
++
+    :term:`FIT_KERNEL_SIGN_ENABLE`
+       This variable is used by the :ref:`ref-classes-kernel-fit-image` class
+       to enable or disable signing of the FIT image.
+@@ -3433,6 +3575,48 @@ system and gives an overview of their function and contents.
+       If this variable is overridden, the :term:`FIT_KERNEL_SIGN_ENABLE` and
+       :term:`FIT_KERNEL_SIGN_KEYDIR` variables should also be set appropriately.
+ 
++   :term:`FIT_KERNEL_TYPE`
++      Image type of an additional kernel defined in :term:`FIT_KERNELS`.
++      The value is used for the ``type`` property of the kernel image node
++      and defaults to ``UBOOT_MKIMAGE_KERNEL_TYPE`` (normally "kernel").
++
++      This variable is used through variable flags only.
++
++   :term:`FIT_KERNELS`
++      Space-separated list of additional kernels to include in a FIT image.
++      Each entry is used as an image node name and must be unique among all
++      image nodes. The name ``kernel-1`` is reserved for the kernel provided
++      by ``virtual/kernel``, which is always included.
++
++      Additional kernels can be provided by another recipe, a recipe in another
++      multiconfig, or a prebuilt binary. Their source is specified using
++      :term:`FIT_KERNEL_RECIPE`, :term:`FIT_KERNEL_MULTICONFIG`,
++      :term:`FIT_KERNEL_DEPLOYDIR` and :term:`FIT_KERNEL_FILENAME`.
++
++      The kernel image properties can be configured using
++      :term:`FIT_KERNEL_COMPRESSION`, :term:`FIT_KERNEL_DESCRIPTION`,
++      :term:`FIT_KERNEL_ENTRYPOINT`, :term:`FIT_KERNEL_LOADADDRESS` and
++      :term:`FIT_KERNEL_TYPE`.
++
++      For example, to include a prebuilt recovery kernel::
++
++         FIT_KERNELS = "kernel-recovery"
++         FIT_KERNEL_FILENAME[kernel-recovery] = "recovery.bin"
++
++         FIT_CONFIGS = "recovery"
++         FIT_CONFIG_KERNEL[recovery] = "kernel-recovery"
++
++      Additional kernels are only referenced by configurations explicitly
++      defined using :term:`FIT_CONFIGS`. The automatically generated kernel
++      configurations continue to reference ``kernel-1``.
++
++      All kernel image nodes use the same architecture and operating
++      system properties. The operating system is specified by
++      :term:`FIT_OS`.
++
++      This variable is used by the :ref:`ref-classes-kernel-fit-image` class
++      and is empty by default.
++
+    :term:`FIT_KEY_GENRSA_ARGS`
+       Arguments to ``openssl genrsa`` for generating a RSA private key for
+       signing the FIT image. The default value is set to "-F4" by the
 -- 
 2.56.1
 
